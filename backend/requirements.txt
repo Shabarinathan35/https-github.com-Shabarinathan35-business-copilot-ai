@@ -1,0 +1,14 @@
+# All dependencies are open source (MIT / BSD / Apache-2.0 / PSF)
+fastapi>=0.115
+uvicorn[standard]>=0.30
+sqlalchemy>=2.0
+psycopg[binary]>=3.2        # LGPL, used as a library
+pydantic-settings>=2.4
+python-multipart>=0.0.9
+PyJWT>=2.9
+argon2-cffi>=23.1
+httpx>=0.27
+pandas>=2.2
+openpyxl>=3.1
+sqlglot>=25
+pytest>=8
