@@ -10,7 +10,11 @@ class Settings(BaseSettings):
     # Open-source LLM served locally by Ollama (https://ollama.com, MIT)
     ollama_url: str = "http://localhost:11434"
     ollama_model: str = "qwen2.5:7b-instruct"
-    llm_provider: str = "ollama"  # "ollama" | "fake"
+    # OpenAI-compatible cloud API (e.g. Groq, Gemini, OpenRouter free tiers)
+    openai_base_url: str = "https://api.groq.com/openai/v1"
+    openai_api_key: str = ""
+    openai_model: str = "llama-3.3-70b-versatile"
+    llm_provider: str = "ollama"  # "ollama" | "openai" | "fake"
     sql_row_limit: int = 200
     monthly_question_limit: int = 500
 

@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
-import { BarChart3, LogOut, MessageSquareText, RefreshCw, Sparkles, Upload } from "lucide-react";
+import { BarChart3, LogOut, RefreshCw, Search, Terminal, Upload } from "lucide-react";
 import { AuthCard } from "@/components/AuthCard";
 import { CopilotChat } from "@/components/CopilotChat";
 import { DashboardView } from "@/components/DashboardView";
@@ -25,6 +25,8 @@ export default function HomePage() {
   const [inventory, setInventory] = useState<InventoryItem[]>([]);
   const [pending, setPending] = useState<PendingOrder[]>([]);
   const [history, setHistory] = useState<ChatHistoryItem[]>([]);
+  const [quickPrompt, setQuickPrompt] = useState("");
+  const [pendingQuestion, setPendingQuestion] = useState<string | null>(null);
 
   useEffect(() => {
     const savedToken = localStorage.getItem("copilot_token");
@@ -79,80 +81,129 @@ export default function HomePage() {
     setHistory([]);
   }
 
+  function handleQuickAsk(e: React.FormEvent) {
+    e.preventDefault();
+    const q = quickPrompt.trim();
+    if (!q) return;
+    setPendingQuestion(q);
+    setQuickPrompt("");
+    setTab("chat");
+  }
+
   if (!token) {
     return <AuthCard onSuccess={handleAuthSuccess} />;
   }
 
   return (
-    <div className="min-h-screen flex flex-col">
-      <header className="sticky top-0 z-20 bg-white border-b border-slate-200">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
-          <div className="flex items-center gap-2.5">
-            <div className="h-9 w-9 rounded-lg bg-indigo-600 text-white flex items-center justify-center">
-              <Sparkles className="h-5 w-5" />
+    <div className="min-h-screen flex flex-col lg:flex-row bg-[#F8FAFC]">
+      {/* Left Navigation Rail */}
+      <aside className="lg:w-64 bg-[#0F172A] text-white shrink-0 flex flex-col justify-between border-b lg:border-b-0 lg:border-r border-slate-800">
+        <div className="p-4 sm:p-5">
+          <div className="flex items-center justify-between lg:justify-start gap-2.5">
+            <div className="flex items-center gap-2.5">
+              <span className="h-2.5 w-2.5 rounded-full bg-amber-400" />
+              <span className="font-semibold tracking-tight text-sm sm:text-base">Business Copilot AI</span>
             </div>
-            <div>
-              <span className="font-bold text-slate-900 text-sm sm:text-base">Business Copilot AI</span>
-              {email && <p className="text-[11px] text-slate-500">{email}</p>}
-            </div>
-          </div>
-
-          <nav className="flex items-center gap-1 bg-slate-100 p-1 rounded-xl">
-            <TabButton
-              active={tab === "dashboard"}
-              onClick={() => setTab("dashboard")}
-              icon={<BarChart3 className="h-4 w-4" />}
-              label="Dashboard"
-            />
-            <TabButton
-              active={tab === "chat"}
-              onClick={() => setTab("chat")}
-              icon={<MessageSquareText className="h-4 w-4" />}
-              label="AI Copilot"
-            />
-            <TabButton
-              active={tab === "upload"}
-              onClick={() => setTab("upload")}
-              icon={<Upload className="h-4 w-4" />}
-              label="Upload Data"
-            />
-          </nav>
-
-          <div className="flex items-center gap-2">
-            <button
-              type="button"
-              onClick={() => refreshAll(token)}
-              title="Refresh data"
-              className="p-2 rounded-lg text-slate-500 hover:text-slate-900 hover:bg-slate-100 cursor-pointer"
-            >
-              <RefreshCw className={`h-4 w-4 ${loading ? "animate-spin" : ""}`} />
-            </button>
             <button
               type="button"
               onClick={handleLogout}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium text-slate-600 hover:text-rose-600 hover:bg-rose-50 cursor-pointer"
+              className="lg:hidden inline-flex items-center gap-1 text-xs text-slate-300 hover:text-white cursor-pointer"
             >
-              <LogOut className="h-4 w-4" />
-              <span className="hidden sm:inline">Sign Out</span>
+              <LogOut className="h-4 w-4" /> Sign Out
             </button>
           </div>
-        </div>
-      </header>
 
-      <main className="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6">
-        {tab === "dashboard" && (
-          <DashboardView sales={sales} inventory={inventory} pending={pending} loading={loading} />
-        )}
-        {tab === "chat" && (
-          <CopilotChat token={token} history={history} onNewMessage={() => refreshAll(token)} />
-        )}
-        {tab === "upload" && <UploadPanel token={token} onUploaded={() => refreshAll(token)} />}
-      </main>
+          <nav className="mt-5 grid grid-cols-3 lg:grid-cols-1 gap-1.5">
+            <NavItem
+              active={tab === "dashboard"}
+              onClick={() => setTab("dashboard")}
+              icon={<BarChart3 className="h-4 w-4" />}
+              label="Overview"
+            />
+            <NavItem
+              active={tab === "chat"}
+              onClick={() => setTab("chat")}
+              icon={<Terminal className="h-4 w-4" />}
+              label="SQL Copilot"
+            />
+            <NavItem
+              active={tab === "upload"}
+              onClick={() => setTab("upload")}
+              icon={<Upload className="h-4 w-4" />}
+              label="Data Upload"
+            />
+          </nav>
+        </div>
+
+        <div className="hidden lg:block p-5 border-t border-slate-800 space-y-3">
+          {email && (
+            <div className="text-xs">
+              <p className="text-slate-400">Signed in as</p>
+              <p className="text-slate-200 font-medium truncate mt-0.5">{email}</p>
+            </div>
+          )}
+          <button
+            type="button"
+            onClick={handleLogout}
+            className="w-full inline-flex items-center justify-center gap-2 px-3 py-2 rounded-lg border border-slate-700 text-xs font-medium text-slate-200 hover:bg-slate-800 transition cursor-pointer"
+          >
+            <LogOut className="h-3.5 w-3.5" /> Sign Out
+          </button>
+        </div>
+      </aside>
+
+      {/* Main Content Area */}
+      <div className="flex-1 flex flex-col min-w-0">
+        <header className="sticky top-0 z-10 bg-white/95 backdrop-blur border-b border-[#DBEAFE] px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+          <form onSubmit={handleQuickAsk} className="flex-1 max-w-xl relative">
+            <Search className="h-4 w-4 text-slate-400 absolute left-3 top-2.5" />
+            <input
+              type="text"
+              value={quickPrompt}
+              onChange={(e) => setQuickPrompt(e.target.value)}
+              placeholder="Ask SQL Copilot (e.g. total sales by store) and press Enter..."
+              className="w-full pl-9 pr-3 py-1.5 text-xs sm:text-sm border border-slate-300 rounded-lg bg-[#F8FAFC] focus:bg-white focus:border-[#1E40AF] focus:outline-none"
+            />
+          </form>
+
+          <button
+            type="button"
+            onClick={() => refreshAll(token)}
+            title="Refresh ledger"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[#DBEAFE] bg-white hover:bg-[#EFF6FF] text-xs font-medium text-[#1E3A8A] cursor-pointer transition shrink-0"
+          >
+            <RefreshCw className={`h-3.5 w-3.5 ${loading ? "animate-spin" : ""}`} />
+            <span className="hidden sm:inline">Refresh</span>
+          </button>
+        </header>
+
+        <main className="flex-1 max-w-7xl w-full mx-auto p-4 sm:p-6">
+          {tab === "dashboard" && (
+            <DashboardView
+              sales={sales}
+              inventory={inventory}
+              pending={pending}
+              loading={loading}
+              onGoUpload={() => setTab("upload")}
+            />
+          )}
+          {tab === "chat" && (
+            <CopilotChat
+              token={token}
+              history={history}
+              initialQuestion={pendingQuestion}
+              onConsumedInitial={() => setPendingQuestion(null)}
+              onNewMessage={() => refreshAll(token)}
+            />
+          )}
+          {tab === "upload" && <UploadPanel token={token} onUploaded={() => refreshAll(token)} />}
+        </main>
+      </div>
     </div>
   );
 }
 
-function TabButton({
+function NavItem({
   active,
   onClick,
   icon,
@@ -167,12 +218,14 @@ function TabButton({
     <button
       type="button"
       onClick={onClick}
-      className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium transition cursor-pointer ${
-        active ? "bg-white text-indigo-600 shadow-sm" : "text-slate-600 hover:text-slate-900"
+      className={`flex items-center justify-center lg:justify-start gap-2.5 px-3 py-2.5 rounded-lg text-xs font-medium transition cursor-pointer ${
+        active
+          ? "bg-[#1E40AF] text-white"
+          : "text-slate-300 hover:text-white hover:bg-slate-800/80"
       }`}
     >
       {icon}
-      <span className="hidden sm:inline">{label}</span>
+      <span>{label}</span>
     </button>
   );
 }

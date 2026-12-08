@@ -37,5 +37,14 @@ if it writes `organization_id = 2`; forced row limit. Covered by tests.
 Document RAG (pgvector), scheduled reports, billing, Alembic migrations,
 email invites. Tested on SQLite only; run the suite against PostgreSQL before deploying.
 
+## Free Cloud Deploy (Vercel + Render + Groq/Gemini)
+1. **Backend + Postgres (Render Free Tier):**
+   - Connect this GitHub repo to [Render](https://render.com) using `render.yaml` (or deploy `backend/Dockerfile` + a free Postgres DB on Render/Neon).
+   - Set `LLM_PROVIDER=openai`, `OPENAI_API_KEY` (free key from [Groq](https://console.groq.com) or [Google AI Studio](https://aistudio.google.com)), `OPENAI_BASE_URL`, and `OPENAI_MODEL`.
+   - Set `CORS_ORIGINS` to your Vercel frontend URL.
+2. **Frontend (Vercel Free Tier):**
+   - Import the repo in [Vercel](https://vercel.com) with Root Directory set to `frontend`.
+   - Set `BACKEND_URL` to your Render backend URL (e.g. `https://business-copilot-api.onrender.com`).
+
 ## Tests
 `cd backend && pytest`

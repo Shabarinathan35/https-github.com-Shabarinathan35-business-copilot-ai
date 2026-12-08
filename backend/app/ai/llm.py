@@ -40,6 +40,37 @@ class OllamaProvider:
         return r.json()["message"]["content"]
 
 
+class OpenAICompatibleProvider:
+    """OpenAI-compatible chat completions API (works with Groq, Gemini, OpenRouter, etc.)."""
+
+    name = "openai"
+
+    def __init__(self, base_url: str | None = None, api_key: str | None = None, model: str | None = None):
+        self.base_url = (base_url or settings.openai_base_url).rstrip("/")
+        self.api_key = api_key if api_key is not None else settings.openai_api_key
+        self.model = model or settings.openai_model
+
+    def complete(self, system: str, user: str) -> str:
+        headers = {"Content-Type": "application/json"}
+        if self.api_key:
+            headers["Authorization"] = f"Bearer {self.api_key}"
+        r = httpx.post(
+            f"{self.base_url}/chat/completions",
+            headers=headers,
+            json={
+                "model": self.model,
+                "temperature": 0.1,
+                "messages": [
+                    {"role": "system", "content": system},
+                    {"role": "user", "content": user},
+                ],
+            },
+            timeout=60,
+        )
+        r.raise_for_status()
+        return r.json()["choices"][0]["message"]["content"]
+
+
 class FakeProvider:
     """Deterministic provider for tests and offline demos."""
     name = "fake"
@@ -57,6 +88,8 @@ class FakeProvider:
 def get_provider() -> LLMProvider:
     if settings.llm_provider == "fake":
         return FakeProvider()
+    if settings.llm_provider == "openai":
+        return OpenAICompatibleProvider()
     return OllamaProvider()
 
 

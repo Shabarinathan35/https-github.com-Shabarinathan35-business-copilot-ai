@@ -47,7 +47,7 @@ export function UploadPanel({ token, onUploaded }: UploadPanelProps) {
     try {
       if (kind === "orders") {
         const res = await api.uploadOrders(token, file);
-        setOrdersMsg(`Added ${res.added} orders (${res.skipped} skipped/duplicate).`);
+        setOrdersMsg(`Added ${res.added} orders (${res.skipped} skipped or duplicate).`);
       } else {
         const res = await api.uploadProducts(token, file);
         setProductsMsg(`Added ${res.added} products, updated ${res.updated}.`);
@@ -61,38 +61,38 @@ export function UploadPanel({ token, onUploaded }: UploadPanelProps) {
   }
 
   return (
-    <div className="space-y-4">
+    <div className="space-y-5">
       {error && (
-        <div className="rounded-xl bg-rose-50 border border-rose-200 px-4 py-3 text-xs text-rose-700">
+        <div role="alert" className="rounded-xl bg-red-50 border border-red-200 px-4 py-3 text-xs text-red-700">
           {error}
         </div>
       )}
 
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-        <div className="rounded-xl bg-white border border-slate-200 p-6 shadow-sm space-y-4">
-          <div className="flex items-start justify-between">
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <div className="rounded-xl bg-white border border-[#DBEAFE] p-6 space-y-4">
+          <div className="flex items-start justify-between gap-2">
             <div>
-              <h3 className="text-sm font-semibold text-slate-900 flex items-center gap-2">
-                <FileSpreadsheet className="h-4 w-4 text-indigo-600" /> Upload Products (CSV / Excel)
+              <h3 className="text-sm font-semibold text-[#0F172A] flex items-center gap-2">
+                <FileSpreadsheet className="h-4 w-4 text-[#1E40AF]" /> Products Catalog
               </h3>
-              <p className="text-xs text-slate-500 mt-1">
-                Required: <code className="bg-slate-100 px-1 rounded">sku, name</code>. Optional:{" "}
-                <code className="bg-slate-100 px-1 rounded">price, stock, reorder_level</code>.
+              <p className="text-xs text-[#475569] mt-1">
+                Required: <code className="bg-[#E9EEF6] text-[#1E3A8A] px-1.5 py-0.5 rounded">sku, name</code>.
+                Optional: <code className="bg-[#E9EEF6] text-[#1E3A8A] px-1.5 py-0.5 rounded">price, stock, reorder_level</code>.
               </p>
             </div>
             <button
               type="button"
               onClick={() => downloadCsv("sample_products.csv", SAMPLE_PRODUCTS_CSV)}
-              className="inline-flex items-center gap-1 text-xs font-medium text-indigo-600 hover:text-indigo-700 cursor-pointer"
+              className="inline-flex items-center gap-1 text-xs font-medium text-[#1E40AF] hover:underline shrink-0 cursor-pointer"
             >
-              <Download className="h-3.5 w-3.5" /> Sample
+              <Download className="h-3.5 w-3.5" /> Sample CSV
             </button>
           </div>
 
-          <label className="flex flex-col items-center justify-center rounded-xl border-2 border-dashed border-slate-300 hover:border-indigo-400 bg-slate-50/70 p-6 cursor-pointer transition">
-            <Upload className="h-6 w-6 text-slate-400 mb-2" />
-            <span className="text-xs font-medium text-slate-700">
-              {busy === "products" ? "Uploading..." : "Click to choose products .csv or .xlsx (max 10 MB)"}
+          <label className="flex flex-col items-center justify-center rounded-xl border-2 border-dashed border-[#DBEAFE] hover:border-[#1E40AF] bg-[#F8FAFC] p-7 cursor-pointer transition">
+            <Upload className="h-6 w-6 text-[#3B82F6] mb-2" />
+            <span className="text-xs font-medium text-[#0F172A]">
+              {busy === "products" ? "Ingesting products..." : "Select products .csv or .xlsx (max 10 MB)"}
             </span>
             <input
               type="file"
@@ -107,36 +107,38 @@ export function UploadPanel({ token, onUploaded }: UploadPanelProps) {
           </label>
 
           {productsMsg && (
-            <p className="text-xs text-emerald-700 bg-emerald-50 border border-emerald-200 rounded-lg px-3 py-2 flex items-center gap-2">
+            <p className="text-xs text-emerald-800 bg-emerald-50 border border-emerald-200 rounded-lg px-3 py-2 flex items-center gap-2">
               <CheckCircle2 className="h-4 w-4 shrink-0" /> {productsMsg}
             </p>
           )}
         </div>
 
-        <div className="rounded-xl bg-white border border-slate-200 p-6 shadow-sm space-y-4">
-          <div className="flex items-start justify-between">
+        <div className="rounded-xl bg-white border border-[#DBEAFE] p-6 space-y-4">
+          <div className="flex items-start justify-between gap-2">
             <div>
-              <h3 className="text-sm font-semibold text-slate-900 flex items-center gap-2">
-                <FileSpreadsheet className="h-4 w-4 text-emerald-600" /> Upload Orders (CSV / Excel)
+              <h3 className="text-sm font-semibold text-[#0F172A] flex items-center gap-2">
+                <FileSpreadsheet className="h-4 w-4 text-[#D97706]" /> Orders Ledger
               </h3>
-              <p className="text-xs text-slate-500 mt-1">
+              <p className="text-xs text-[#475569] mt-1">
                 Required:{" "}
-                <code className="bg-slate-100 px-1 rounded">order_id, product_sku, amount, order_date</code>.
+                <code className="bg-[#E9EEF6] text-[#1E3A8A] px-1.5 py-0.5 rounded">
+                  order_id, product_sku, amount, order_date
+                </code>
               </p>
             </div>
             <button
               type="button"
               onClick={() => downloadCsv("sample_orders.csv", SAMPLE_ORDERS_CSV)}
-              className="inline-flex items-center gap-1 text-xs font-medium text-indigo-600 hover:text-indigo-700 cursor-pointer"
+              className="inline-flex items-center gap-1 text-xs font-medium text-[#1E40AF] hover:underline shrink-0 cursor-pointer"
             >
-              <Download className="h-3.5 w-3.5" /> Sample
+              <Download className="h-3.5 w-3.5" /> Sample CSV
             </button>
           </div>
 
-          <label className="flex flex-col items-center justify-center rounded-xl border-2 border-dashed border-slate-300 hover:border-emerald-400 bg-slate-50/70 p-6 cursor-pointer transition">
-            <Upload className="h-6 w-6 text-slate-400 mb-2" />
-            <span className="text-xs font-medium text-slate-700">
-              {busy === "orders" ? "Uploading..." : "Click to choose orders .csv or .xlsx (max 10 MB)"}
+          <label className="flex flex-col items-center justify-center rounded-xl border-2 border-dashed border-[#DBEAFE] hover:border-[#D97706] bg-[#F8FAFC] p-7 cursor-pointer transition">
+            <Upload className="h-6 w-6 text-[#D97706] mb-2" />
+            <span className="text-xs font-medium text-[#0F172A]">
+              {busy === "orders" ? "Ingesting orders..." : "Select orders .csv or .xlsx (max 10 MB)"}
             </span>
             <input
               type="file"
@@ -151,7 +153,7 @@ export function UploadPanel({ token, onUploaded }: UploadPanelProps) {
           </label>
 
           {ordersMsg && (
-            <p className="text-xs text-emerald-700 bg-emerald-50 border border-emerald-200 rounded-lg px-3 py-2 flex items-center gap-2">
+            <p className="text-xs text-emerald-800 bg-emerald-50 border border-emerald-200 rounded-lg px-3 py-2 flex items-center gap-2">
               <CheckCircle2 className="h-4 w-4 shrink-0" /> {ordersMsg}
             </p>
           )}
