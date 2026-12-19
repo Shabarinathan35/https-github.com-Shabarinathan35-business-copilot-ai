@@ -1,0 +1,1001 @@
+source_sku,source_name,source_category,source_unit,source_description,expected_master_code,expected_master_name
+TUSR-0001,650mg tab dolo,Analgesic,tab,Dolo Paracetamol 650mg Tablet,PHM-00001,Dolo 650mg Tablet
+TUSR-0002,DOLO-650MG SYP 1X10 STRIP,Analgesic,syp,Dolo Paracetamol 650mg Suspension,PHM-00002,Dolo 650mg Suspension
+TUSR-0003,dolo 650mg drops,Analgesic,drops,Dolo Paracetamol 650mg Drops,PHM-00003,Dolo 650mg Drops
+TUSR-0004,dolo 500mg,Analgesic,tabs,Dolo Paracetamol 500mg Tablet,PHM-00004,Dolo 500mg Tablet
+TUSR-0005,Dolo / 500mg [susp],Analgesic,susp,Dolo Paracetamol 500mg Suspension,PHM-00005,Dolo 500mg Suspension
+TUSR-0006,drp dolo 500mg,Analgesic,drp,Dolo Paracetamol 500mg Drops,PHM-00006,Dolo 500mg Drops
+TUSR-0007,1000mg tab dolo 10s,Analgesic,tab,Dolo Paracetamol 1000mg Tablet,PHM-00007,Dolo 1000mg Tablet
+TUSR-0008,DOLO-1000MG SYP 1X10 STRIP,Analgesic,syp,Dolo Paracetamol 1000mg Suspension,PHM-00008,Dolo 1000mg Suspension
+TUSR-0009,dolo 1000mg drops,Analgesic,drops,Dolo Paracetamol 1000mg Drops,PHM-00009,Dolo 1000mg Drops
+TUSR-0010,crocin 500mg,Analgesic,tab,Crocin Paracetamol 500mg Tablet,PHM-00010,Crocin 500mg Tablet
+TUSR-0011,Crocin / 500mg [syp],Analgesic,syp,Crocin Paracetamol 500mg Syrup,PHM-00011,Crocin 500mg Syrup
+TUSR-0012,drp crocin 500mg,Analgesic,drp,Crocin Paracetamol 500mg Drops,PHM-00012,Crocin 500mg Drops
+TUSR-0013,650mg tabs crocin strip,Analgesic,tabs,Crocin Paracetamol 650mg Tablet,PHM-00013,Crocin 650mg Tablet
+TUSR-0014,CROCIN-650MG SYP 1X10 STRIP,Analgesic,syp,Crocin Paracetamol 650mg Syrup,PHM-00014,Crocin 650mg Syrup
+TUSR-0015,crcin 650mg drop,Analgesic,drop,Crocin Paracetamol 650mg Drops,PHM-00015,Crocin 650mg Drops
+TUSR-0016,crocin 240mg,Analgesic,tabs,Crocin Paracetamol 240mg Tablet,PHM-00016,Crocin 240mg Tablet
+TUSR-0017,Crocin / 240mg [liq],Analgesic,liq,Crocin Paracetamol 240mg Syrup,PHM-00017,Crocin 240mg Syrup
+TUSR-0018,drp crocin 240mg,Analgesic,drp,Crocin Paracetamol 240mg Drops,PHM-00018,Crocin 240mg Drops
+TUSR-0019,500mg tab. calpol pack,Analgesic,tab.,Calpol Paracetamol 500mg Tablet,PHM-00019,Calpol 500mg Tablet
+TUSR-0020,CALPOL-500MG SYP 1X10 STRIP,Analgesic,syp,Calpol Paracetamol 500mg Syrup,PHM-00020,Calpol 500mg Syrup
+TUSR-0021,clpol 500mg drp,Analgesic,drp,Calpol Paracetamol 500mg Drops,PHM-00021,Calpol 500mg Drops
+TUSR-0022,calpol 650mg,Analgesic,tab.,Calpol Paracetamol 650mg Tablet,PHM-00022,Calpol 650mg Tablet
+TUSR-0023,Calpol / 650mg [syrup],Analgesic,syrup,Calpol Paracetamol 650mg Syrup,PHM-00023,Calpol 650mg Syrup
+TUSR-0024,drops calpol 650mg,Analgesic,drops,Calpol Paracetamol 650mg Drops,PHM-00024,Calpol 650mg Drops
+TUSR-0025,250mg tabs calpol strip,Analgesic,tabs,Calpol Paracetamol 250mg Tablet,PHM-00025,Calpol 250mg Tablet
+TUSR-0026,CALPOL-250MG SYRUP 1X10 STRIP,Analgesic,syrup,Calpol Paracetamol 250mg Syrup,PHM-00026,Calpol 250mg Syrup
+TUSR-0027,clpol 250mg drp,Analgesic,drp,Calpol Paracetamol 250mg Drops,PHM-00027,Calpol 250mg Drops
+TUSR-0028,augmentin 625mg,Antibiotic,tab,Augmentin Amoxicillin Clavulanate 625mg Tablet,PHM-00028,Augmentin 625mg Tablet
+TUSR-0029,Augmentin / 625mg [liq],Antibiotic,liq,Augmentin Amoxicillin Clavulanate 625mg Syrup,PHM-00029,Augmentin 625mg Syrup
+TUSR-0030,inj augmentin 625mg,Antibiotic,inj,Augmentin Amoxicillin Clavulanate 625mg Injection,PHM-00030,Augmentin 625mg Injection
+TUSR-0031,375mg tablet augmentin (b2b),Antibiotic,tablet,Augmentin Amoxicillin Clavulanate 375mg Tablet,PHM-00031,Augmentin 375mg Tablet
+TUSR-0032,AUGMENTIN-375MG SYRUP 1X10 STRIP,Antibiotic,syrup,Augmentin Amoxicillin Clavulanate 375mg Syrup,PHM-00032,Augmentin 375mg Syrup
+TUSR-0033,agmentin 375mg inj,Antibiotic,inj,Augmentin Amoxicillin Clavulanate 375mg Injection,PHM-00033,Augmentin 375mg Injection
+TUSR-0034,augmentin 1000mg,Antibiotic,tab.,Augmentin Amoxicillin Clavulanate 1000mg Tablet,PHM-00034,Augmentin 1000mg Tablet
+TUSR-0035,Augmentin / 1000mg [syp],Antibiotic,syp,Augmentin Amoxicillin Clavulanate 1000mg Syrup,PHM-00035,Augmentin 1000mg Syrup
+TUSR-0036,inj. augmentin 1000mg,Antibiotic,inj.,Augmentin Amoxicillin Clavulanate 1000mg Injection,PHM-00036,Augmentin 1000mg Injection
+TUSR-0037,500mg tab azithral pack,Antibiotic,tab,Azithral Azithromycin 500mg Tablet,PHM-00037,Azithral 500mg Tablet
+TUSR-0038,AZITHRAL-500MG SYRUP 1X10 STRIP,Antibiotic,syrup,Azithral Azithromycin 500mg Syrup,PHM-00038,Azithral 500mg Syrup
+TUSR-0039,azthral 500mg caps,Antibiotic,caps,Azithral Azithromycin 500mg Capsule,PHM-00039,Azithral 500mg Capsule
+TUSR-0040,azithral 250mg,Antibiotic,tab,Azithral Azithromycin 250mg Tablet,PHM-00040,Azithral 250mg Tablet
+TUSR-0041,Azithral / 250mg [syp],Antibiotic,syp,Azithral Azithromycin 250mg Syrup,PHM-00041,Azithral 250mg Syrup
+TUSR-0042,caps azithral 250mg,Antibiotic,caps,Azithral Azithromycin 250mg Capsule,PHM-00042,Azithral 250mg Capsule
+TUSR-0043,200mg tablet azithral 10s,Antibiotic,tablet,Azithral Azithromycin 200mg Tablet,PHM-00043,Azithral 200mg Tablet
+TUSR-0044,AZITHRAL-200MG SYR 1X10 STRIP,Antibiotic,syr,Azithral Azithromycin 200mg Syrup,PHM-00044,Azithral 200mg Syrup
+TUSR-0045,azthral 200mg cap,Antibiotic,cap,Azithral Azithromycin 200mg Capsule,PHM-00045,Azithral 200mg Capsule
+TUSR-0046,pan-d 40mg,Gastro,cap.,Pan-D Pantoprazole Domperidone 40mg Capsule,PHM-00046,Pan-D 40mg Capsule
+TUSR-0047,Pan-D / 40mg [tablet],Gastro,tablet,Pan-D Pantoprazole Domperidone 40mg Tablet,PHM-00047,Pan-D 40mg Tablet
+TUSR-0048,cap. pan-d 20mg,Gastro,cap.,Pan-D Pantoprazole Domperidone 20mg Capsule,PHM-00048,Pan-D 20mg Capsule
+TUSR-0049,20mg tablet pan-d 1x10,Gastro,tablet,Pan-D Pantoprazole Domperidone 20mg Tablet,PHM-00049,Pan-D 20mg Tablet
+TUSR-0050,PANTOCID-40MG TABLET 1X10 STRIP,Gastro,tablet,Pantocid Pantoprazole 40mg Tablet,PHM-00050,Pantocid 40mg Tablet
+TUSR-0051,pntocid 40mg capsule,Gastro,capsule,Pantocid Pantoprazole 40mg Capsule,PHM-00051,Pantocid 40mg Capsule
+TUSR-0052,pantocid 40mg,Gastro,inj,Pantocid Pantoprazole 40mg Injection,PHM-00052,Pantocid 40mg Injection
+TUSR-0053,Pantocid / 20mg [tablet],Gastro,tablet,Pantocid Pantoprazole 20mg Tablet,PHM-00053,Pantocid 20mg Tablet
+TUSR-0054,cap pantocid 20mg,Gastro,cap,Pantocid Pantoprazole 20mg Capsule,PHM-00054,Pantocid 20mg Capsule
+TUSR-0055,20mg injection pantocid 1x10,Gastro,injection,Pantocid Pantoprazole 20mg Injection,PHM-00055,Pantocid 20mg Injection
+TUSR-0056,PANTOCID-80MG TBL 1X10 STRIP,Gastro,tbl,Pantocid Pantoprazole 80mg Tablet,PHM-00056,Pantocid 80mg Tablet
+TUSR-0057,pntocid 80mg caps,Gastro,caps,Pantocid Pantoprazole 80mg Capsule,PHM-00057,Pantocid 80mg Capsule
+TUSR-0058,pantocid 80mg,Gastro,inj,Pantocid Pantoprazole 80mg Injection,PHM-00058,Pantocid 80mg Injection
+TUSR-0059,Shelcal / 500mg [tab.],Supplement,tab.,Shelcal Calcium Vitamin D3 500mg Tablet,PHM-00059,Shelcal 500mg Tablet
+TUSR-0060,liq shelcal 500mg,Supplement,liq,Shelcal Calcium Vitamin D3 500mg Syrup,PHM-00060,Shelcal 500mg Syrup
+TUSR-0061,250mg tablet shelcal strip,Supplement,tablet,Shelcal Calcium Vitamin D3 250mg Tablet,PHM-00061,Shelcal 250mg Tablet
+TUSR-0062,SHELCAL-250MG SYRUP 1X10 STRIP,Supplement,syrup,Shelcal Calcium Vitamin D3 250mg Syrup,PHM-00062,Shelcal 250mg Syrup
+TUSR-0063,mntair 10mg tab,Respiratory,tab,Montair Montelukast 10mg Tablet,PHM-00063,Montair 10mg Tablet
+TUSR-0064,montair 10mg,Respiratory,syr,Montair Montelukast 10mg Syrup,PHM-00064,Montair 10mg Syrup
+TUSR-0065,Montair / 5mg [tab],Respiratory,tab,Montair Montelukast 5mg Tablet,PHM-00065,Montair 5mg Tablet
+TUSR-0066,syrup montair 5mg,Respiratory,syrup,Montair Montelukast 5mg Syrup,PHM-00066,Montair 5mg Syrup
+TUSR-0067,4mg tab. montair pack,Respiratory,tab.,Montair Montelukast 4mg Tablet,PHM-00067,Montair 4mg Tablet
+TUSR-0068,MONTAIR-4MG SYP 1X10 STRIP,Respiratory,syp,Montair Montelukast 4mg Syrup,PHM-00068,Montair 4mg Syrup
+TUSR-0069,allgra 120mg tabs,Antihistamine,tabs,Allegra Fexofenadine 120mg Tablet,PHM-00069,Allegra 120mg Tablet
+TUSR-0070,allegra 120mg,Antihistamine,syp,Allegra Fexofenadine 120mg Suspension,PHM-00070,Allegra 120mg Suspension
+TUSR-0071,Allegra / 180mg [tablet],Antihistamine,tablet,Allegra Fexofenadine 180mg Tablet,PHM-00071,Allegra 180mg Tablet
+TUSR-0072,susp allegra 180mg,Antihistamine,susp,Allegra Fexofenadine 180mg Suspension,PHM-00072,Allegra 180mg Suspension
+TUSR-0073,30mg tab. allegra box,Antihistamine,tab.,Allegra Fexofenadine 30mg Tablet,PHM-00073,Allegra 30mg Tablet
+TUSR-0074,ALLEGRA-30MG SYP 1X10 STRIP,Antihistamine,syp,Allegra Fexofenadine 30mg Suspension,PHM-00074,Allegra 30mg Suspension
+TUSR-0075,glycmet 500mg tab.,Diabetes,tab.,Glycomet Metformin 500mg Tablet,PHM-00075,Glycomet 500mg Tablet
+TUSR-0076,glycomet 500mg,Diabetes,caps,Glycomet Metformin 500mg Capsule,PHM-00076,Glycomet 500mg Capsule
+TUSR-0077,Glycomet / 850mg [tablet],Diabetes,tablet,Glycomet Metformin 850mg Tablet,PHM-00077,Glycomet 850mg Tablet
+TUSR-0078,caps glycomet 850mg,Diabetes,caps,Glycomet Metformin 850mg Capsule,PHM-00078,Glycomet 850mg Capsule
+TUSR-0079,1000mg tabs glycomet pack,Diabetes,tabs,Glycomet Metformin 1000mg Tablet,PHM-00079,Glycomet 1000mg Tablet
+TUSR-0080,GLYCOMET-1000MG CAP. 1X10 STRIP,Diabetes,cap.,Glycomet Metformin 1000mg Capsule,PHM-00080,Glycomet 1000mg Capsule
+TUSR-0081,atrva 10mg tbl,Cardiac,tbl,Atorva Atorvastatin 10mg Tablet,PHM-00081,Atorva 10mg Tablet
+TUSR-0082,atorva 10mg,Cardiac,cap.,Atorva Atorvastatin 10mg Capsule,PHM-00082,Atorva 10mg Capsule
+TUSR-0083,Atorva / 20mg [tablet],Cardiac,tablet,Atorva Atorvastatin 20mg Tablet,PHM-00083,Atorva 20mg Tablet
+TUSR-0084,caps atorva 20mg,Cardiac,caps,Atorva Atorvastatin 20mg Capsule,PHM-00084,Atorva 20mg Capsule
+TUSR-0085,40mg tabs atorva,Cardiac,tabs,Atorva Atorvastatin 40mg Tablet,PHM-00085,Atorva 40mg Tablet
+TUSR-0086,ATORVA-40MG CAP 1X10 STRIP,Cardiac,cap,Atorva Atorvastatin 40mg Capsule,PHM-00086,Atorva 40mg Capsule
+TUSR-0087,atrva 80mg tab,Cardiac,tab,Atorva Atorvastatin 80mg Tablet,PHM-00087,Atorva 80mg Tablet
+TUSR-0088,atorva 80mg,Cardiac,cap,Atorva Atorvastatin 80mg Capsule,PHM-00088,Atorva 80mg Capsule
+TUSR-0089,Telma / 20mg [tabs],Cardiac,tabs,Telma Telmisartan 20mg Tablet,PHM-00089,Telma 20mg Tablet
+TUSR-0090,tabs telma 40mg,Cardiac,tabs,Telma Telmisartan 40mg Tablet,PHM-00090,Telma 40mg Tablet
+TUSR-0091,80mg tab. telma 10s,Cardiac,tab.,Telma Telmisartan 80mg Tablet,PHM-00091,Telma 80mg Tablet
+TUSR-0092,AMLOKIND-5MG TAB. 1X10 STRIP,Cardiac,tab.,Amlokind Amlodipine 5mg Tablet,PHM-00092,Amlokind 5mg Tablet
+TUSR-0093,amlkind 10mg tab.,Cardiac,tab.,Amlokind Amlodipine 10mg Tablet,PHM-00093,Amlokind 10mg Tablet
+TUSR-0094,amlokind 2.5mg,Cardiac,tbl,Amlokind Amlodipine 2.5mg Tablet,PHM-00094,Amlokind 2.5mg Tablet
+TUSR-0095,Ecosprin / 75mg [tab.],Cardiac,tab.,Ecosprin Aspirin 75mg Tablet,PHM-00095,Ecosprin 75mg Tablet
+TUSR-0096,capsule ecosprin 75mg,Cardiac,capsule,Ecosprin Aspirin 75mg Capsule,PHM-00096,Ecosprin 75mg Capsule
+TUSR-0097,150mg tbl ecosprin,Cardiac,tbl,Ecosprin Aspirin 150mg Tablet,PHM-00097,Ecosprin 150mg Tablet
+TUSR-0098,ECOSPRIN-150MG CAP 1X10 STRIP,Cardiac,cap,Ecosprin Aspirin 150mg Capsule,PHM-00098,Ecosprin 150mg Capsule
+TUSR-0099,ecsprin 325mg tbl,Cardiac,tbl,Ecosprin Aspirin 325mg Tablet,PHM-00099,Ecosprin 325mg Tablet
+TUSR-0100,ecosprin 325mg,Cardiac,capsule,Ecosprin Aspirin 325mg Capsule,PHM-00100,Ecosprin 325mg Capsule
+TUSR-0101,Thyronorm / 25mcg [tablet],Thyroid,tablet,Thyronorm Levothyroxine 25mcg Tablet,PHM-00101,Thyronorm 25mcg Tablet
+TUSR-0102,tab thyronorm 50mcg,Thyroid,tab,Thyronorm Levothyroxine 50mcg Tablet,PHM-00102,Thyronorm 50mcg Tablet
+TUSR-0103,75mcg tablet thyronorm box,Thyroid,tablet,Thyronorm Levothyroxine 75mcg Tablet,PHM-00103,Thyronorm 75mcg Tablet
+TUSR-0104,THYRONORM-100MCG TABS 1X10 STRIP,Thyroid,tabs,Thyronorm Levothyroxine 100mcg Tablet,PHM-00104,Thyronorm 100mcg Tablet
+TUSR-0105,zncovit 100mg tab.,Supplement,tab.,Zincovit Multivitamin Zinc 100mg Tablet,PHM-00105,Zincovit 100mg Tablet
+TUSR-0106,zincovit 100mg,Supplement,syp,Zincovit Multivitamin Zinc 100mg Syrup,PHM-00106,Zincovit 100mg Syrup
+TUSR-0107,Zincovit / 100mg [drop],Supplement,drop,Zincovit Multivitamin Zinc 100mg Drops,PHM-00107,Zincovit 100mg Drops
+TUSR-0108,tablet zincovit 50mg,Supplement,tablet,Zincovit Multivitamin Zinc 50mg Tablet,PHM-00108,Zincovit 50mg Tablet
+TUSR-0109,50mg syr zincovit 10s,Supplement,syr,Zincovit Multivitamin Zinc 50mg Syrup,PHM-00109,Zincovit 50mg Syrup
+TUSR-0110,ZINCOVIT-50MG DROP 1X10 STRIP,Supplement,drop,Zincovit Multivitamin Zinc 50mg Drops,PHM-00110,Zincovit 50mg Drops
+TUSR-0111,bcosules 100mg capsule,Supplement,capsule,Becosules Vitamin B Complex 100mg Capsule,PHM-00111,Becosules 100mg Capsule
+TUSR-0112,becosules 100mg,Supplement,syr,Becosules Vitamin B Complex 100mg Syrup,PHM-00112,Becosules 100mg Syrup
+TUSR-0113,Becosules / 50mg [caps],Supplement,caps,Becosules Vitamin B Complex 50mg Capsule,PHM-00113,Becosules 50mg Capsule
+TUSR-0114,syrup becosules 50mg,Supplement,syrup,Becosules Vitamin B Complex 50mg Syrup,PHM-00114,Becosules 50mg Syrup
+TUSR-0115,100ml syr ascoril,Respiratory,syr,Ascoril Ambroxol Terbutaline 100ml Syrup,PHM-00115,Ascoril 100ml Syrup
+TUSR-0116,ASCORIL-100ML DROP 1X10 STRIP,Respiratory,drop,Ascoril Ambroxol Terbutaline 100ml Drops,PHM-00116,Ascoril 100ml Drops
+TUSR-0117,ascril 60ml syrup,Respiratory,syrup,Ascoril Ambroxol Terbutaline 60ml Syrup,PHM-00117,Ascoril 60ml Syrup
+TUSR-0118,ascoril 60ml,Respiratory,drops,Ascoril Ambroxol Terbutaline 60ml Drops,PHM-00118,Ascoril 60ml Drops
+TUSR-0119,Ascoril / 200ml [syp],Respiratory,syp,Ascoril Ambroxol Terbutaline 200ml Syrup,PHM-00119,Ascoril 200ml Syrup
+TUSR-0120,drp ascoril 200ml,Respiratory,drp,Ascoril Ambroxol Terbutaline 200ml Drops,PHM-00120,Ascoril 200ml Drops
+TUSR-0121,100ml syrup benadryl pack,Respiratory,syrup,Benadryl Diphenhydramine 100ml Syrup,PHM-00121,Benadryl 100ml Syrup
+TUSR-0122,BENADRYL-100ML CAPS 1X10 STRIP,Respiratory,caps,Benadryl Diphenhydramine 100ml Capsule,PHM-00122,Benadryl 100ml Capsule
+TUSR-0123,bnadryl 150ml syp,Respiratory,syp,Benadryl Diphenhydramine 150ml Syrup,PHM-00123,Benadryl 150ml Syrup
+TUSR-0124,benadryl 150ml,Respiratory,caps,Benadryl Diphenhydramine 150ml Capsule,PHM-00124,Benadryl 150ml Capsule
+TUSR-0125,Benadryl / 50ml [syp],Respiratory,syp,Benadryl Diphenhydramine 50ml Syrup,PHM-00125,Benadryl 50ml Syrup
+TUSR-0126,cap benadryl 50ml,Respiratory,cap,Benadryl Diphenhydramine 50ml Capsule,PHM-00126,Benadryl 50ml Capsule
+TUSR-0127,30g oint volini 10s,Pain Relief,oint,Volini Diclofenac 30g Gel,PHM-00127,Volini 30g Gel
+TUSR-0128,VOLINI-30G SPRAY 1X10 STRIP,Pain Relief,spray,Volini Diclofenac 30g Spray,PHM-00128,Volini 30g Spray
+TUSR-0129,vlini 75g gel,Pain Relief,gel,Volini Diclofenac 75g Gel,PHM-00129,Volini 75g Gel
+TUSR-0130,volini 75g,Pain Relief,spr,Volini Diclofenac 75g Spray,PHM-00130,Volini 75g Spray
+TUSR-0131,Volini / 50ml [gel],Pain Relief,gel,Volini Diclofenac 50ml Gel,PHM-00131,Volini 50ml Gel
+TUSR-0132,spr volini 50ml,Pain Relief,spr,Volini Diclofenac 50ml Spray,PHM-00132,Volini 50ml Spray
+TUSR-0133,15g cream betadine box,Antiseptic,cream,Betadine Povidone Iodine 15g Ointment,PHM-00133,Betadine 15g Ointment
+TUSR-0134,BETADINE-15G SOL 1X10 STRIP,Antiseptic,sol,Betadine Povidone Iodine 15g Solution,PHM-00134,Betadine 15g Solution
+TUSR-0135,btadine 50g cream,Antiseptic,cream,Betadine Povidone Iodine 50g Ointment,PHM-00135,Betadine 50g Ointment
+TUSR-0136,betadine 50g,Antiseptic,solution,Betadine Povidone Iodine 50g Solution,PHM-00136,Betadine 50g Solution
+TUSR-0137,Betadine / 100ml [cream],Antiseptic,cream,Betadine Povidone Iodine 100ml Ointment,PHM-00137,Betadine 100ml Ointment
+TUSR-0138,sol betadine 100ml,Antiseptic,sol,Betadine Povidone Iodine 100ml Solution,PHM-00138,Betadine 100ml Solution
+TUSR-0139,400mg tablet combiflam box,Analgesic,tablet,Combiflam Ibuprofen Paracetamol 400mg Tablet,PHM-00139,Combiflam 400mg Tablet
+TUSR-0140,COMBIFLAM-400MG SYP 1X10 STRIP,Analgesic,syp,Combiflam Ibuprofen Paracetamol 400mg Suspension,PHM-00140,Combiflam 400mg Suspension
+TUSR-0141,cmbiflam 200mg tablet,Analgesic,tablet,Combiflam Ibuprofen Paracetamol 200mg Tablet,PHM-00141,Combiflam 200mg Tablet
+TUSR-0142,combiflam 200mg,Analgesic,suspension,Combiflam Ibuprofen Paracetamol 200mg Suspension,PHM-00142,Combiflam 200mg Suspension
+TUSR-0143,Ciprofloxacin / 500mg [tbl],Antibiotic,tbl,Ciprofloxacin Ciplox 500mg Tablet,PHM-00143,Ciprofloxacin 500mg Tablet
+TUSR-0144,drops ciprofloxacin 500mg,Antibiotic,drops,Ciprofloxacin Ciplox 500mg Drops,PHM-00144,Ciprofloxacin 500mg Drops
+TUSR-0145,500mg inj ciprofloxacin strip,Antibiotic,inj,Ciprofloxacin Ciplox 500mg Injection,PHM-00145,Ciprofloxacin 500mg Injection
+TUSR-0146,CIPROFLOXACIN-250MG TABS 1X10 STRIP,Antibiotic,tabs,Ciprofloxacin Ciplox 250mg Tablet,PHM-00146,Ciprofloxacin 250mg Tablet
+TUSR-0147,cprofloxacin 250mg drp,Antibiotic,drp,Ciprofloxacin Ciplox 250mg Drops,PHM-00147,Ciprofloxacin 250mg Drops
+TUSR-0148,ciprofloxacin 250mg,Antibiotic,inj.,Ciprofloxacin Ciplox 250mg Injection,PHM-00148,Ciprofloxacin 250mg Injection
+TUSR-0149,Ciprofloxacin / 750mg [tab],Antibiotic,tab,Ciprofloxacin Ciplox 750mg Tablet,PHM-00149,Ciprofloxacin 750mg Tablet
+TUSR-0150,drop ciprofloxacin 750mg,Antibiotic,drop,Ciprofloxacin Ciplox 750mg Drops,PHM-00150,Ciprofloxacin 750mg Drops
+TUSR-0151,750mg injection ciprofloxacin strip,Antibiotic,injection,Ciprofloxacin Ciplox 750mg Injection,PHM-00151,Ciprofloxacin 750mg Injection
+TUSR-0152,TAXIM-O-200MG TBL 1X10 STRIP,Antibiotic,tbl,Taxim-O Cefixime 200mg Tablet,PHM-00152,Taxim-O 200mg Tablet
+TUSR-0153,txim-o 200mg syr,Antibiotic,syr,Taxim-O Cefixime 200mg Syrup,PHM-00153,Taxim-O 200mg Syrup
+TUSR-0154,taxim-o 200mg,Antibiotic,drp,Taxim-O Cefixime 200mg Drops,PHM-00154,Taxim-O 200mg Drops
+TUSR-0155,Taxim-O / 100mg [tab],Antibiotic,tab,Taxim-O Cefixime 100mg Tablet,PHM-00155,Taxim-O 100mg Tablet
+TUSR-0156,syp taxim-o 100mg,Antibiotic,syp,Taxim-O Cefixime 100mg Syrup,PHM-00156,Taxim-O 100mg Syrup
+TUSR-0157,100mg drp taxim-o 10s,Antibiotic,drp,Taxim-O Cefixime 100mg Drops,PHM-00157,Taxim-O 100mg Drops
+TUSR-0158,TAXIM-O-50MG TAB 1X10 STRIP,Antibiotic,tab,Taxim-O Cefixime 50mg Tablet,PHM-00158,Taxim-O 50mg Tablet
+TUSR-0159,txim-o 50mg syrup,Antibiotic,syrup,Taxim-O Cefixime 50mg Syrup,PHM-00159,Taxim-O 50mg Syrup
+TUSR-0160,taxim-o 50mg,Antibiotic,drp,Taxim-O Cefixime 50mg Drops,PHM-00160,Taxim-O 50mg Drops
+TUSR-0161,Dolo / Plus - 650mg - Tablet [tbl],Analgesic,tbl,Dolo Plus Paracetamol 650mg Tablet 10s,PHM-00161,Dolo Plus 650mg Tablet (10s)
+TUSR-0162,tabs dolo plus 650mg 15s,Analgesic,tabs,Dolo Plus Paracetamol 650mg Tablet 15s,PHM-00162,Dolo Plus 650mg Tablet (15s)
+TUSR-0163,Plus 650mg 20s tablet dolo,Analgesic,tablet,Dolo Plus Paracetamol 650mg Tablet 20s,PHM-00163,Dolo Plus 650mg Tablet (20s)
+TUSR-0164,DOLO-PLUS 650MG TABLET TABS 1X10 STRIP,Analgesic,tabs,Dolo Plus Paracetamol 650mg Tablet 30s,PHM-00164,Dolo Plus 650mg Tablet (30s)
+TUSR-0165,dolo plus 650mg tablet tbl,Analgesic,tbl,Dolo Plus Paracetamol 650mg Tablet 1s,PHM-00165,Dolo Plus 650mg Tablet (1s)
+TUSR-0166,dolo plus 650mg 10s,Analgesic,susp,Dolo Plus Paracetamol 650mg Suspension 10s,PHM-00166,Dolo Plus 650mg Suspension (10s)
+TUSR-0167,Dolo / Plus - 650mg - Suspension [syp],Analgesic,syp,Dolo Plus Paracetamol 650mg Suspension 15s,PHM-00167,Dolo Plus 650mg Suspension (15s)
+TUSR-0168,syp dolo plus 650mg 20s,Analgesic,syp,Dolo Plus Paracetamol 650mg Suspension 20s,PHM-00168,Dolo Plus 650mg Suspension (20s)
+TUSR-0169,Plus 650mg 30s syp dolo,Analgesic,syp,Dolo Plus Paracetamol 650mg Suspension 30s,PHM-00169,Dolo Plus 650mg Suspension (30s)
+TUSR-0170,DOLO-PLUS 650MG SUSPENSION SUSP 1X10 STRIP,Analgesic,susp,Dolo Plus Paracetamol 650mg Suspension 1s,PHM-00170,Dolo Plus 650mg Suspension (1s)
+TUSR-0171,dolo plus 650mg drops drops,Analgesic,drops,Dolo Plus Paracetamol 650mg Drops 10s,PHM-00171,Dolo Plus 650mg Drops (10s)
+TUSR-0172,dolo plus 650mg 15s,Analgesic,drops,Dolo Plus Paracetamol 650mg Drops 15s,PHM-00172,Dolo Plus 650mg Drops (15s)
+TUSR-0173,Dolo / Plus - 650mg - Drops [drp],Analgesic,drp,Dolo Plus Paracetamol 650mg Drops 20s,PHM-00173,Dolo Plus 650mg Drops (20s)
+TUSR-0174,drp dolo plus 650mg 30s,Analgesic,drp,Dolo Plus Paracetamol 650mg Drops 30s,PHM-00174,Dolo Plus 650mg Drops (30s)
+TUSR-0175,Plus 650mg 1s drp dolo box,Analgesic,drp,Dolo Plus Paracetamol 650mg Drops 1s,PHM-00175,Dolo Plus 650mg Drops (1s)
+TUSR-0176,DOLO-PLUS 500MG TABLET TABLET 1X10 STRIP,Analgesic,tablet,Dolo Plus Paracetamol 500mg Tablet 10s,PHM-00176,Dolo Plus 500mg Tablet (10s)
+TUSR-0177,dolo plus 500mg tablet tab.,Analgesic,tab.,Dolo Plus Paracetamol 500mg Tablet 15s,PHM-00177,Dolo Plus 500mg Tablet (15s)
+TUSR-0178,dolo plus 500mg 20s,Analgesic,tab.,Dolo Plus Paracetamol 500mg Tablet 20s,PHM-00178,Dolo Plus 500mg Tablet (20s)
+TUSR-0179,Dolo / Plus - 500mg - Tablet [tab.],Analgesic,tab.,Dolo Plus Paracetamol 500mg Tablet 30s,PHM-00179,Dolo Plus 500mg Tablet (30s)
+TUSR-0180,tab dolo plus 500mg 1s,Analgesic,tab,Dolo Plus Paracetamol 500mg Tablet 1s,PHM-00180,Dolo Plus 500mg Tablet (1s)
+TUSR-0181,Plus 500mg 10s syp dolo 10s,Analgesic,syp,Dolo Plus Paracetamol 500mg Suspension 10s,PHM-00181,Dolo Plus 500mg Suspension (10s)
+TUSR-0182,DOLO-PLUS 500MG SUSPENSION SUSP 1X10 STRIP,Analgesic,susp,Dolo Plus Paracetamol 500mg Suspension 15s,PHM-00182,Dolo Plus 500mg Suspension (15s)
+TUSR-0183,dolo plus 500mg suspension suspension,Analgesic,suspension,Dolo Plus Paracetamol 500mg Suspension 20s,PHM-00183,Dolo Plus 500mg Suspension (20s)
+TUSR-0184,dolo plus 500mg 30s,Analgesic,syp,Dolo Plus Paracetamol 500mg Suspension 30s,PHM-00184,Dolo Plus 500mg Suspension (30s)
+TUSR-0185,Dolo / Plus - 500mg - Suspension [suspension],Analgesic,suspension,Dolo Plus Paracetamol 500mg Suspension 1s,PHM-00185,Dolo Plus 500mg Suspension (1s)
+TUSR-0186,drp dolo plus 500mg 10s,Analgesic,drp,Dolo Plus Paracetamol 500mg Drops 10s,PHM-00186,Dolo Plus 500mg Drops (10s)
+TUSR-0187,Plus 500mg 15s drp dolo strip,Analgesic,drp,Dolo Plus Paracetamol 500mg Drops 15s,PHM-00187,Dolo Plus 500mg Drops (15s)
+TUSR-0188,DOLO-PLUS 500MG DROPS DRP 1X10 STRIP,Analgesic,drp,Dolo Plus Paracetamol 500mg Drops 20s,PHM-00188,Dolo Plus 500mg Drops (20s)
+TUSR-0189,dolo plus 500mg drops drop,Analgesic,drop,Dolo Plus Paracetamol 500mg Drops 30s,PHM-00189,Dolo Plus 500mg Drops (30s)
+TUSR-0190,dolo plus 500mg 1s,Analgesic,drops,Dolo Plus Paracetamol 500mg Drops 1s,PHM-00190,Dolo Plus 500mg Drops (1s)
+TUSR-0191,Dolo / Plus - 1000mg - Tablet [tabs],Analgesic,tabs,Dolo Plus Paracetamol 1000mg Tablet 10s,PHM-00191,Dolo Plus 1000mg Tablet (10s)
+TUSR-0192,tab. dolo plus 1000mg 15s,Analgesic,tab.,Dolo Plus Paracetamol 1000mg Tablet 15s,PHM-00192,Dolo Plus 1000mg Tablet (15s)
+TUSR-0193,Plus 1000mg 20s tabs dolo pack,Analgesic,tabs,Dolo Plus Paracetamol 1000mg Tablet 20s,PHM-00193,Dolo Plus 1000mg Tablet (20s)
+TUSR-0194,DOLO-PLUS 1000MG TABLET TAB. 1X10 STRIP,Analgesic,tab.,Dolo Plus Paracetamol 1000mg Tablet 30s,PHM-00194,Dolo Plus 1000mg Tablet (30s)
+TUSR-0195,dolo plus 1000mg tablet tabs,Analgesic,tabs,Dolo Plus Paracetamol 1000mg Tablet 1s,PHM-00195,Dolo Plus 1000mg Tablet (1s)
+TUSR-0196,dolo plus 1000mg 10s,Analgesic,susp,Dolo Plus Paracetamol 1000mg Suspension 10s,PHM-00196,Dolo Plus 1000mg Suspension (10s)
+TUSR-0197,Dolo / Plus - 1000mg - Suspension [suspension],Analgesic,suspension,Dolo Plus Paracetamol 1000mg Suspension 15s,PHM-00197,Dolo Plus 1000mg Suspension (15s)
+TUSR-0198,syp dolo plus 1000mg 20s,Analgesic,syp,Dolo Plus Paracetamol 1000mg Suspension 20s,PHM-00198,Dolo Plus 1000mg Suspension (20s)
+TUSR-0199,Plus 1000mg 30s susp dolo,Analgesic,susp,Dolo Plus Paracetamol 1000mg Suspension 30s,PHM-00199,Dolo Plus 1000mg Suspension (30s)
+TUSR-0200,DOLO-PLUS 1000MG SUSPENSION SYP 1X10 STRIP,Analgesic,syp,Dolo Plus Paracetamol 1000mg Suspension 1s,PHM-00200,Dolo Plus 1000mg Suspension (1s)
+TUSR-0201,dolo plus 1000mg drops drop,Analgesic,drop,Dolo Plus Paracetamol 1000mg Drops 10s,PHM-00201,Dolo Plus 1000mg Drops (10s)
+TUSR-0202,dolo plus 1000mg 15s,Analgesic,drp,Dolo Plus Paracetamol 1000mg Drops 15s,PHM-00202,Dolo Plus 1000mg Drops (15s)
+TUSR-0203,Dolo / Plus - 1000mg - Drops [drp],Analgesic,drp,Dolo Plus Paracetamol 1000mg Drops 20s,PHM-00203,Dolo Plus 1000mg Drops (20s)
+TUSR-0204,drp dolo plus 1000mg 30s,Analgesic,drp,Dolo Plus Paracetamol 1000mg Drops 30s,PHM-00204,Dolo Plus 1000mg Drops (30s)
+TUSR-0205,Plus 1000mg 1s drp dolo box,Analgesic,drp,Dolo Plus Paracetamol 1000mg Drops 1s,PHM-00205,Dolo Plus 1000mg Drops (1s)
+TUSR-0206,CROCIN-PLUS 500MG TABLET TAB. 1X10 STRIP,Analgesic,tab.,Crocin Plus Paracetamol 500mg Tablet 10s,PHM-00206,Crocin Plus 500mg Tablet (10s)
+TUSR-0207,crcin plus 500mg tablet tab.,Analgesic,tab.,Crocin Plus Paracetamol 500mg Tablet 15s,PHM-00207,Crocin Plus 500mg Tablet (15s)
+TUSR-0208,crocin plus 500mg 20s,Analgesic,tabs,Crocin Plus Paracetamol 500mg Tablet 20s,PHM-00208,Crocin Plus 500mg Tablet (20s)
+TUSR-0209,Crocin / Plus - 500mg - Tablet [tab.],Analgesic,tab.,Crocin Plus Paracetamol 500mg Tablet 30s,PHM-00209,Crocin Plus 500mg Tablet (30s)
+TUSR-0210,tab crocin plus 500mg 1s,Analgesic,tab,Crocin Plus Paracetamol 500mg Tablet 1s,PHM-00210,Crocin Plus 500mg Tablet (1s)
+TUSR-0211,Plus 500mg 10s syr crocin box,Analgesic,syr,Crocin Plus Paracetamol 500mg Syrup 10s,PHM-00211,Crocin Plus 500mg Syrup (10s)
+TUSR-0212,CROCIN-PLUS 500MG SYRUP SYP 1X10 STRIP,Analgesic,syp,Crocin Plus Paracetamol 500mg Syrup 15s,PHM-00212,Crocin Plus 500mg Syrup (15s)
+TUSR-0213,crcin plus 500mg syrup liq,Analgesic,liq,Crocin Plus Paracetamol 500mg Syrup 20s,PHM-00213,Crocin Plus 500mg Syrup (20s)
+TUSR-0214,crocin plus 500mg 30s,Analgesic,syrup,Crocin Plus Paracetamol 500mg Syrup 30s,PHM-00214,Crocin Plus 500mg Syrup (30s)
+TUSR-0215,Crocin / Plus - 500mg - Syrup [liq],Analgesic,liq,Crocin Plus Paracetamol 500mg Syrup 1s,PHM-00215,Crocin Plus 500mg Syrup (1s)
+TUSR-0216,drops crocin plus 500mg 10s,Analgesic,drops,Crocin Plus Paracetamol 500mg Drops 10s,PHM-00216,Crocin Plus 500mg Drops (10s)
+TUSR-0217,Plus 500mg 15s drops crocin,Analgesic,drops,Crocin Plus Paracetamol 500mg Drops 15s,PHM-00217,Crocin Plus 500mg Drops (15s)
+TUSR-0218,CROCIN-PLUS 500MG DROPS DRP 1X10 STRIP,Analgesic,drp,Crocin Plus Paracetamol 500mg Drops 20s,PHM-00218,Crocin Plus 500mg Drops (20s)
+TUSR-0219,crcin plus 500mg drops drp,Analgesic,drp,Crocin Plus Paracetamol 500mg Drops 30s,PHM-00219,Crocin Plus 500mg Drops (30s)
+TUSR-0220,crocin plus 500mg 1s,Analgesic,drops,Crocin Plus Paracetamol 500mg Drops 1s,PHM-00220,Crocin Plus 500mg Drops (1s)
+TUSR-0221,Crocin / Plus - 650mg - Tablet [tabs],Analgesic,tabs,Crocin Plus Paracetamol 650mg Tablet 10s,PHM-00221,Crocin Plus 650mg Tablet (10s)
+TUSR-0222,tab crocin plus 650mg 15s,Analgesic,tab,Crocin Plus Paracetamol 650mg Tablet 15s,PHM-00222,Crocin Plus 650mg Tablet (15s)
+TUSR-0223,Plus 650mg 20s tbl crocin,Analgesic,tbl,Crocin Plus Paracetamol 650mg Tablet 20s,PHM-00223,Crocin Plus 650mg Tablet (20s)
+TUSR-0224,CROCIN-PLUS 650MG TABLET TABLET 1X10 STRIP,Analgesic,tablet,Crocin Plus Paracetamol 650mg Tablet 30s,PHM-00224,Crocin Plus 650mg Tablet (30s)
+TUSR-0225,crcin plus 650mg tablet tab,Analgesic,tab,Crocin Plus Paracetamol 650mg Tablet 1s,PHM-00225,Crocin Plus 650mg Tablet (1s)
+TUSR-0226,crocin plus 650mg 10s,Analgesic,syp,Crocin Plus Paracetamol 650mg Syrup 10s,PHM-00226,Crocin Plus 650mg Syrup (10s)
+TUSR-0227,Crocin / Plus - 650mg - Syrup [liq],Analgesic,liq,Crocin Plus Paracetamol 650mg Syrup 15s,PHM-00227,Crocin Plus 650mg Syrup (15s)
+TUSR-0228,syr crocin plus 650mg 20s,Analgesic,syr,Crocin Plus Paracetamol 650mg Syrup 20s,PHM-00228,Crocin Plus 650mg Syrup (20s)
+TUSR-0229,Plus 650mg 30s syp crocin 10s,Analgesic,syp,Crocin Plus Paracetamol 650mg Syrup 30s,PHM-00229,Crocin Plus 650mg Syrup (30s)
+TUSR-0230,CROCIN-PLUS 650MG SYRUP SYR 1X10 STRIP,Analgesic,syr,Crocin Plus Paracetamol 650mg Syrup 1s,PHM-00230,Crocin Plus 650mg Syrup (1s)
+TUSR-0231,crcin plus 650mg drops drp,Analgesic,drp,Crocin Plus Paracetamol 650mg Drops 10s,PHM-00231,Crocin Plus 650mg Drops (10s)
+TUSR-0232,crocin plus 650mg 15s,Analgesic,drop,Crocin Plus Paracetamol 650mg Drops 15s,PHM-00232,Crocin Plus 650mg Drops (15s)
+TUSR-0233,Crocin / Plus - 650mg - Drops [drp],Analgesic,drp,Crocin Plus Paracetamol 650mg Drops 20s,PHM-00233,Crocin Plus 650mg Drops (20s)
+TUSR-0234,drop crocin plus 650mg 30s,Analgesic,drop,Crocin Plus Paracetamol 650mg Drops 30s,PHM-00234,Crocin Plus 650mg Drops (30s)
+TUSR-0235,Plus 650mg 1s drp crocin box,Analgesic,drp,Crocin Plus Paracetamol 650mg Drops 1s,PHM-00235,Crocin Plus 650mg Drops (1s)
+TUSR-0236,CROCIN-PLUS 240MG TABLET TAB 1X10 STRIP,Analgesic,tab,Crocin Plus Paracetamol 240mg Tablet 10s,PHM-00236,Crocin Plus 240mg Tablet (10s)
+TUSR-0237,crcin plus 240mg tablet tbl,Analgesic,tbl,Crocin Plus Paracetamol 240mg Tablet 15s,PHM-00237,Crocin Plus 240mg Tablet (15s)
+TUSR-0238,crocin plus 240mg 20s,Analgesic,tabs,Crocin Plus Paracetamol 240mg Tablet 20s,PHM-00238,Crocin Plus 240mg Tablet (20s)
+TUSR-0239,Crocin / Plus - 240mg - Tablet [tbl],Analgesic,tbl,Crocin Plus Paracetamol 240mg Tablet 30s,PHM-00239,Crocin Plus 240mg Tablet (30s)
+TUSR-0240,tbl crocin plus 240mg 1s,Analgesic,tbl,Crocin Plus Paracetamol 240mg Tablet 1s,PHM-00240,Crocin Plus 240mg Tablet (1s)
+TUSR-0241,Plus 240mg 10s syp crocin 10s,Analgesic,syp,Crocin Plus Paracetamol 240mg Syrup 10s,PHM-00241,Crocin Plus 240mg Syrup (10s)
+TUSR-0242,CROCIN-PLUS 240MG SYRUP LIQ 1X10 STRIP,Analgesic,liq,Crocin Plus Paracetamol 240mg Syrup 15s,PHM-00242,Crocin Plus 240mg Syrup (15s)
+TUSR-0243,crcin plus 240mg syrup syrup,Analgesic,syrup,Crocin Plus Paracetamol 240mg Syrup 20s,PHM-00243,Crocin Plus 240mg Syrup (20s)
+TUSR-0244,crocin plus 240mg 30s,Analgesic,syrup,Crocin Plus Paracetamol 240mg Syrup 30s,PHM-00244,Crocin Plus 240mg Syrup (30s)
+TUSR-0245,Crocin / Plus - 240mg - Syrup [syr],Analgesic,syr,Crocin Plus Paracetamol 240mg Syrup 1s,PHM-00245,Crocin Plus 240mg Syrup (1s)
+TUSR-0246,drop crocin plus 240mg 10s,Analgesic,drop,Crocin Plus Paracetamol 240mg Drops 10s,PHM-00246,Crocin Plus 240mg Drops (10s)
+TUSR-0247,Plus 240mg 15s drop crocin (b2b),Analgesic,drop,Crocin Plus Paracetamol 240mg Drops 15s,PHM-00247,Crocin Plus 240mg Drops (15s)
+TUSR-0248,CROCIN-PLUS 240MG DROPS DRP 1X10 STRIP,Analgesic,drp,Crocin Plus Paracetamol 240mg Drops 20s,PHM-00248,Crocin Plus 240mg Drops (20s)
+TUSR-0249,crcin plus 240mg drops drops,Analgesic,drops,Crocin Plus Paracetamol 240mg Drops 30s,PHM-00249,Crocin Plus 240mg Drops (30s)
+TUSR-0250,crocin plus 240mg 1s,Analgesic,drops,Crocin Plus Paracetamol 240mg Drops 1s,PHM-00250,Crocin Plus 240mg Drops (1s)
+TUSR-0251,Calpol / Plus - 500mg - Tablet [tabs],Analgesic,tabs,Calpol Plus Paracetamol 500mg Tablet 10s,PHM-00251,Calpol Plus 500mg Tablet (10s)
+TUSR-0252,tablet calpol plus 500mg 15s,Analgesic,tablet,Calpol Plus Paracetamol 500mg Tablet 15s,PHM-00252,Calpol Plus 500mg Tablet (15s)
+TUSR-0253,Plus 500mg 20s tab. calpol (b2b),Analgesic,tab.,Calpol Plus Paracetamol 500mg Tablet 20s,PHM-00253,Calpol Plus 500mg Tablet (20s)
+TUSR-0254,CALPOL-PLUS 500MG TABLET TAB 1X10 STRIP,Analgesic,tab,Calpol Plus Paracetamol 500mg Tablet 30s,PHM-00254,Calpol Plus 500mg Tablet (30s)
+TUSR-0255,clpol plus 500mg tablet tab,Analgesic,tab,Calpol Plus Paracetamol 500mg Tablet 1s,PHM-00255,Calpol Plus 500mg Tablet (1s)
+TUSR-0256,calpol plus 500mg 10s,Analgesic,liq,Calpol Plus Paracetamol 500mg Syrup 10s,PHM-00256,Calpol Plus 500mg Syrup (10s)
+TUSR-0257,Calpol / Plus - 500mg - Syrup [syp],Analgesic,syp,Calpol Plus Paracetamol 500mg Syrup 15s,PHM-00257,Calpol Plus 500mg Syrup (15s)
+TUSR-0258,syp calpol plus 500mg 20s,Analgesic,syp,Calpol Plus Paracetamol 500mg Syrup 20s,PHM-00258,Calpol Plus 500mg Syrup (20s)
+TUSR-0259,Plus 500mg 30s syr calpol pack,Analgesic,syr,Calpol Plus Paracetamol 500mg Syrup 30s,PHM-00259,Calpol Plus 500mg Syrup (30s)
+TUSR-0260,CALPOL-PLUS 500MG SYRUP SYR 1X10 STRIP,Analgesic,syr,Calpol Plus Paracetamol 500mg Syrup 1s,PHM-00260,Calpol Plus 500mg Syrup (1s)
+TUSR-0261,clpol plus 500mg drops drops,Analgesic,drops,Calpol Plus Paracetamol 500mg Drops 10s,PHM-00261,Calpol Plus 500mg Drops (10s)
+TUSR-0262,calpol plus 500mg 15s,Analgesic,drp,Calpol Plus Paracetamol 500mg Drops 15s,PHM-00262,Calpol Plus 500mg Drops (15s)
+TUSR-0263,Calpol / Plus - 500mg - Drops [drp],Analgesic,drp,Calpol Plus Paracetamol 500mg Drops 20s,PHM-00263,Calpol Plus 500mg Drops (20s)
+TUSR-0264,drops calpol plus 500mg 30s,Analgesic,drops,Calpol Plus Paracetamol 500mg Drops 30s,PHM-00264,Calpol Plus 500mg Drops (30s)
+TUSR-0265,Plus 500mg 1s drops calpol 1x10,Analgesic,drops,Calpol Plus Paracetamol 500mg Drops 1s,PHM-00265,Calpol Plus 500mg Drops (1s)
+TUSR-0266,CALPOL-PLUS 650MG TABLET TAB. 1X10 STRIP,Analgesic,tab.,Calpol Plus Paracetamol 650mg Tablet 10s,PHM-00266,Calpol Plus 650mg Tablet (10s)
+TUSR-0267,clpol plus 650mg tablet tbl,Analgesic,tbl,Calpol Plus Paracetamol 650mg Tablet 15s,PHM-00267,Calpol Plus 650mg Tablet (15s)
+TUSR-0268,calpol plus 650mg 20s,Analgesic,tablet,Calpol Plus Paracetamol 650mg Tablet 20s,PHM-00268,Calpol Plus 650mg Tablet (20s)
+TUSR-0269,Calpol / Plus - 650mg - Tablet [tbl],Analgesic,tbl,Calpol Plus Paracetamol 650mg Tablet 30s,PHM-00269,Calpol Plus 650mg Tablet (30s)
+TUSR-0270,tbl calpol plus 650mg 1s,Analgesic,tbl,Calpol Plus Paracetamol 650mg Tablet 1s,PHM-00270,Calpol Plus 650mg Tablet (1s)
+TUSR-0271,Plus 650mg 10s syp calpol pack,Analgesic,syp,Calpol Plus Paracetamol 650mg Syrup 10s,PHM-00271,Calpol Plus 650mg Syrup (10s)
+TUSR-0272,CALPOL-PLUS 650MG SYRUP SYP 1X10 STRIP,Analgesic,syp,Calpol Plus Paracetamol 650mg Syrup 15s,PHM-00272,Calpol Plus 650mg Syrup (15s)
+TUSR-0273,clpol plus 650mg syrup syr,Analgesic,syr,Calpol Plus Paracetamol 650mg Syrup 20s,PHM-00273,Calpol Plus 650mg Syrup (20s)
+TUSR-0274,calpol plus 650mg 30s,Analgesic,syrup,Calpol Plus Paracetamol 650mg Syrup 30s,PHM-00274,Calpol Plus 650mg Syrup (30s)
+TUSR-0275,Calpol / Plus - 650mg - Syrup [syp],Analgesic,syp,Calpol Plus Paracetamol 650mg Syrup 1s,PHM-00275,Calpol Plus 650mg Syrup (1s)
+TUSR-0276,drp calpol plus 650mg 10s,Analgesic,drp,Calpol Plus Paracetamol 650mg Drops 10s,PHM-00276,Calpol Plus 650mg Drops (10s)
+TUSR-0277,Plus 650mg 15s drop calpol 1x10,Analgesic,drop,Calpol Plus Paracetamol 650mg Drops 15s,PHM-00277,Calpol Plus 650mg Drops (15s)
+TUSR-0278,CALPOL-PLUS 650MG DROPS DROPS 1X10 STRIP,Analgesic,drops,Calpol Plus Paracetamol 650mg Drops 20s,PHM-00278,Calpol Plus 650mg Drops (20s)
+TUSR-0279,clpol plus 650mg drops drops,Analgesic,drops,Calpol Plus Paracetamol 650mg Drops 30s,PHM-00279,Calpol Plus 650mg Drops (30s)
+TUSR-0280,calpol plus 650mg 1s,Analgesic,drop,Calpol Plus Paracetamol 650mg Drops 1s,PHM-00280,Calpol Plus 650mg Drops (1s)
+TUSR-0281,Calpol / Plus - 250mg - Tablet [tabs],Analgesic,tabs,Calpol Plus Paracetamol 250mg Tablet 10s,PHM-00281,Calpol Plus 250mg Tablet (10s)
+TUSR-0282,tablet calpol plus 250mg 15s,Analgesic,tablet,Calpol Plus Paracetamol 250mg Tablet 15s,PHM-00282,Calpol Plus 250mg Tablet (15s)
+TUSR-0283,Plus 250mg 20s tabs calpol pack,Analgesic,tabs,Calpol Plus Paracetamol 250mg Tablet 20s,PHM-00283,Calpol Plus 250mg Tablet (20s)
+TUSR-0284,CALPOL-PLUS 250MG TABLET TBL 1X10 STRIP,Analgesic,tbl,Calpol Plus Paracetamol 250mg Tablet 30s,PHM-00284,Calpol Plus 250mg Tablet (30s)
+TUSR-0285,clpol plus 250mg tablet tab.,Analgesic,tab.,Calpol Plus Paracetamol 250mg Tablet 1s,PHM-00285,Calpol Plus 250mg Tablet (1s)
+TUSR-0286,calpol plus 250mg 10s,Analgesic,syrup,Calpol Plus Paracetamol 250mg Syrup 10s,PHM-00286,Calpol Plus 250mg Syrup (10s)
+TUSR-0287,Calpol / Plus - 250mg - Syrup [syp],Analgesic,syp,Calpol Plus Paracetamol 250mg Syrup 15s,PHM-00287,Calpol Plus 250mg Syrup (15s)
+TUSR-0288,syp calpol plus 250mg 20s,Analgesic,syp,Calpol Plus Paracetamol 250mg Syrup 20s,PHM-00288,Calpol Plus 250mg Syrup (20s)
+TUSR-0289,Plus 250mg 30s liq calpol pack,Analgesic,liq,Calpol Plus Paracetamol 250mg Syrup 30s,PHM-00289,Calpol Plus 250mg Syrup (30s)
+TUSR-0290,CALPOL-PLUS 250MG SYRUP SYP 1X10 STRIP,Analgesic,syp,Calpol Plus Paracetamol 250mg Syrup 1s,PHM-00290,Calpol Plus 250mg Syrup (1s)
+TUSR-0291,clpol plus 250mg drops drp,Analgesic,drp,Calpol Plus Paracetamol 250mg Drops 10s,PHM-00291,Calpol Plus 250mg Drops (10s)
+TUSR-0292,calpol plus 250mg 15s,Analgesic,drops,Calpol Plus Paracetamol 250mg Drops 15s,PHM-00292,Calpol Plus 250mg Drops (15s)
+TUSR-0293,Calpol / Plus - 250mg - Drops [drp],Analgesic,drp,Calpol Plus Paracetamol 250mg Drops 20s,PHM-00293,Calpol Plus 250mg Drops (20s)
+TUSR-0294,drop calpol plus 250mg 30s,Analgesic,drop,Calpol Plus Paracetamol 250mg Drops 30s,PHM-00294,Calpol Plus 250mg Drops (30s)
+TUSR-0295,Plus 250mg 1s drops calpol 1x10,Analgesic,drops,Calpol Plus Paracetamol 250mg Drops 1s,PHM-00295,Calpol Plus 250mg Drops (1s)
+TUSR-0296,AUGMENTIN-PLUS 625MG TABLET TAB. 1X10 STRIP,Antibiotic,tab.,Augmentin Plus Amoxicillin Clavulanate 625mg Tablet 10s,PHM-00296,Augmentin Plus 625mg Tablet (10s)
+TUSR-0297,agmentin plus 625mg tablet tbl,Antibiotic,tbl,Augmentin Plus Amoxicillin Clavulanate 625mg Tablet 15s,PHM-00297,Augmentin Plus 625mg Tablet (15s)
+TUSR-0298,augmentin plus 625mg 20s,Antibiotic,tab.,Augmentin Plus Amoxicillin Clavulanate 625mg Tablet 20s,PHM-00298,Augmentin Plus 625mg Tablet (20s)
+TUSR-0299,Augmentin / Plus - 625mg - Tablet [tbl],Antibiotic,tbl,Augmentin Plus Amoxicillin Clavulanate 625mg Tablet 30s,PHM-00299,Augmentin Plus 625mg Tablet (30s)
+TUSR-0300,tab augmentin plus 625mg 1s,Antibiotic,tab,Augmentin Plus Amoxicillin Clavulanate 625mg Tablet 1s,PHM-00300,Augmentin Plus 625mg Tablet (1s)
+TUSR-0301,Plus 625mg 10s syp augmentin 10s,Antibiotic,syp,Augmentin Plus Amoxicillin Clavulanate 625mg Syrup 10s,PHM-00301,Augmentin Plus 625mg Syrup (10s)
+TUSR-0302,AUGMENTIN-PLUS 625MG SYRUP SYR 1X10 STRIP,Antibiotic,syr,Augmentin Plus Amoxicillin Clavulanate 625mg Syrup 15s,PHM-00302,Augmentin Plus 625mg Syrup (15s)
+TUSR-0303,agmentin plus 625mg syrup syp,Antibiotic,syp,Augmentin Plus Amoxicillin Clavulanate 625mg Syrup 20s,PHM-00303,Augmentin Plus 625mg Syrup (20s)
+TUSR-0304,augmentin plus 625mg 30s,Antibiotic,syrup,Augmentin Plus Amoxicillin Clavulanate 625mg Syrup 30s,PHM-00304,Augmentin Plus 625mg Syrup (30s)
+TUSR-0305,Augmentin / Plus - 625mg - Syrup [syr],Antibiotic,syr,Augmentin Plus Amoxicillin Clavulanate 625mg Syrup 1s,PHM-00305,Augmentin Plus 625mg Syrup (1s)
+TUSR-0306,inj. augmentin plus 625mg 10s,Antibiotic,inj.,Augmentin Plus Amoxicillin Clavulanate 625mg Injection 10s,PHM-00306,Augmentin Plus 625mg Injection (10s)
+TUSR-0307,Plus 625mg 15s inj augmentin,Antibiotic,inj,Augmentin Plus Amoxicillin Clavulanate 625mg Injection 15s,PHM-00307,Augmentin Plus 625mg Injection (15s)
+TUSR-0308,AUGMENTIN-PLUS 625MG INJECTION INJ. 1X10 STRIP,Antibiotic,inj.,Augmentin Plus Amoxicillin Clavulanate 625mg Injection 20s,PHM-00308,Augmentin Plus 625mg Injection (20s)
+TUSR-0309,agmentin plus 625mg injection inj.,Antibiotic,inj.,Augmentin Plus Amoxicillin Clavulanate 625mg Injection 30s,PHM-00309,Augmentin Plus 625mg Injection (30s)
+TUSR-0310,augmentin plus 625mg 1s,Antibiotic,inj,Augmentin Plus Amoxicillin Clavulanate 625mg Injection 1s,PHM-00310,Augmentin Plus 625mg Injection (1s)
+TUSR-0311,Augmentin / Plus - 375mg - Tablet [tablet],Antibiotic,tablet,Augmentin Plus Amoxicillin Clavulanate 375mg Tablet 10s,PHM-00311,Augmentin Plus 375mg Tablet (10s)
+TUSR-0312,tabs augmentin plus 375mg 15s,Antibiotic,tabs,Augmentin Plus Amoxicillin Clavulanate 375mg Tablet 15s,PHM-00312,Augmentin Plus 375mg Tablet (15s)
+TUSR-0313,Plus 375mg 20s tabs augmentin 10s,Antibiotic,tabs,Augmentin Plus Amoxicillin Clavulanate 375mg Tablet 20s,PHM-00313,Augmentin Plus 375mg Tablet (20s)
+TUSR-0314,AUGMENTIN-PLUS 375MG TABLET TABLET 1X10 STRIP,Antibiotic,tablet,Augmentin Plus Amoxicillin Clavulanate 375mg Tablet 30s,PHM-00314,Augmentin Plus 375mg Tablet (30s)
+TUSR-0315,agmentin plus 375mg tablet tbl,Antibiotic,tbl,Augmentin Plus Amoxicillin Clavulanate 375mg Tablet 1s,PHM-00315,Augmentin Plus 375mg Tablet (1s)
+TUSR-0316,augmentin plus 375mg 10s,Antibiotic,liq,Augmentin Plus Amoxicillin Clavulanate 375mg Syrup 10s,PHM-00316,Augmentin Plus 375mg Syrup (10s)
+TUSR-0317,Augmentin / Plus - 375mg - Syrup [syr],Antibiotic,syr,Augmentin Plus Amoxicillin Clavulanate 375mg Syrup 15s,PHM-00317,Augmentin Plus 375mg Syrup (15s)
+TUSR-0318,syr augmentin plus 375mg 20s,Antibiotic,syr,Augmentin Plus Amoxicillin Clavulanate 375mg Syrup 20s,PHM-00318,Augmentin Plus 375mg Syrup (20s)
+TUSR-0319,Plus 375mg 30s syr augmentin 1x10,Antibiotic,syr,Augmentin Plus Amoxicillin Clavulanate 375mg Syrup 30s,PHM-00319,Augmentin Plus 375mg Syrup (30s)
+TUSR-0320,AUGMENTIN-PLUS 375MG SYRUP LIQ 1X10 STRIP,Antibiotic,liq,Augmentin Plus Amoxicillin Clavulanate 375mg Syrup 1s,PHM-00320,Augmentin Plus 375mg Syrup (1s)
+TUSR-0321,agmentin plus 375mg injection inj,Antibiotic,inj,Augmentin Plus Amoxicillin Clavulanate 375mg Injection 10s,PHM-00321,Augmentin Plus 375mg Injection (10s)
+TUSR-0322,augmentin plus 375mg 15s,Antibiotic,inj,Augmentin Plus Amoxicillin Clavulanate 375mg Injection 15s,PHM-00322,Augmentin Plus 375mg Injection (15s)
+TUSR-0323,Augmentin / Plus - 375mg - Injection [injection],Antibiotic,injection,Augmentin Plus Amoxicillin Clavulanate 375mg Injection 20s,PHM-00323,Augmentin Plus 375mg Injection (20s)
+TUSR-0324,inj. augmentin plus 375mg 30s,Antibiotic,inj.,Augmentin Plus Amoxicillin Clavulanate 375mg Injection 30s,PHM-00324,Augmentin Plus 375mg Injection (30s)
+TUSR-0325,Plus 375mg 1s inj. augmentin strip,Antibiotic,inj.,Augmentin Plus Amoxicillin Clavulanate 375mg Injection 1s,PHM-00325,Augmentin Plus 375mg Injection (1s)
+TUSR-0326,AUGMENTIN-PLUS 1000MG TABLET TABLET 1X10 STRIP,Antibiotic,tablet,Augmentin Plus Amoxicillin Clavulanate 1000mg Tablet 10s,PHM-00326,Augmentin Plus 1000mg Tablet (10s)
+TUSR-0327,agmentin plus 1000mg tablet tabs,Antibiotic,tabs,Augmentin Plus Amoxicillin Clavulanate 1000mg Tablet 15s,PHM-00327,Augmentin Plus 1000mg Tablet (15s)
+TUSR-0328,augmentin plus 1000mg 20s,Antibiotic,tab,Augmentin Plus Amoxicillin Clavulanate 1000mg Tablet 20s,PHM-00328,Augmentin Plus 1000mg Tablet (20s)
+TUSR-0329,Augmentin / Plus - 1000mg - Tablet [tab.],Antibiotic,tab.,Augmentin Plus Amoxicillin Clavulanate 1000mg Tablet 30s,PHM-00329,Augmentin Plus 1000mg Tablet (30s)
+TUSR-0330,tab augmentin plus 1000mg 1s,Antibiotic,tab,Augmentin Plus Amoxicillin Clavulanate 1000mg Tablet 1s,PHM-00330,Augmentin Plus 1000mg Tablet (1s)
+TUSR-0331,Plus 1000mg 10s liq augmentin strip,Antibiotic,liq,Augmentin Plus Amoxicillin Clavulanate 1000mg Syrup 10s,PHM-00331,Augmentin Plus 1000mg Syrup (10s)
+TUSR-0332,AUGMENTIN-PLUS 1000MG SYRUP SYR 1X10 STRIP,Antibiotic,syr,Augmentin Plus Amoxicillin Clavulanate 1000mg Syrup 15s,PHM-00332,Augmentin Plus 1000mg Syrup (15s)
+TUSR-0333,agmentin plus 1000mg syrup liq,Antibiotic,liq,Augmentin Plus Amoxicillin Clavulanate 1000mg Syrup 20s,PHM-00333,Augmentin Plus 1000mg Syrup (20s)
+TUSR-0334,augmentin plus 1000mg 30s,Antibiotic,syrup,Augmentin Plus Amoxicillin Clavulanate 1000mg Syrup 30s,PHM-00334,Augmentin Plus 1000mg Syrup (30s)
+TUSR-0335,Augmentin / Plus - 1000mg - Syrup [syrup],Antibiotic,syrup,Augmentin Plus Amoxicillin Clavulanate 1000mg Syrup 1s,PHM-00335,Augmentin Plus 1000mg Syrup (1s)
+TUSR-0336,inj augmentin plus 1000mg 10s,Antibiotic,inj,Augmentin Plus Amoxicillin Clavulanate 1000mg Injection 10s,PHM-00336,Augmentin Plus 1000mg Injection (10s)
+TUSR-0337,Plus 1000mg 15s inj augmentin,Antibiotic,inj,Augmentin Plus Amoxicillin Clavulanate 1000mg Injection 15s,PHM-00337,Augmentin Plus 1000mg Injection (15s)
+TUSR-0338,AUGMENTIN-PLUS 1000MG INJECTION INJECTION 1X10 STRIP,Antibiotic,injection,Augmentin Plus Amoxicillin Clavulanate 1000mg Injection 20s,PHM-00338,Augmentin Plus 1000mg Injection (20s)
+TUSR-0339,agmentin plus 1000mg injection inj,Antibiotic,inj,Augmentin Plus Amoxicillin Clavulanate 1000mg Injection 30s,PHM-00339,Augmentin Plus 1000mg Injection (30s)
+TUSR-0340,augmentin plus 1000mg 1s,Antibiotic,inj.,Augmentin Plus Amoxicillin Clavulanate 1000mg Injection 1s,PHM-00340,Augmentin Plus 1000mg Injection (1s)
+TUSR-0341,Azithral / Plus - 500mg - Tablet [tablet],Antibiotic,tablet,Azithral Plus Azithromycin 500mg Tablet 10s,PHM-00341,Azithral Plus 500mg Tablet (10s)
+TUSR-0342,tablet azithral plus 500mg 15s,Antibiotic,tablet,Azithral Plus Azithromycin 500mg Tablet 15s,PHM-00342,Azithral Plus 500mg Tablet (15s)
+TUSR-0343,Plus 500mg 20s tab azithral pack,Antibiotic,tab,Azithral Plus Azithromycin 500mg Tablet 20s,PHM-00343,Azithral Plus 500mg Tablet (20s)
+TUSR-0344,AZITHRAL-PLUS 500MG TABLET TABLET 1X10 STRIP,Antibiotic,tablet,Azithral Plus Azithromycin 500mg Tablet 30s,PHM-00344,Azithral Plus 500mg Tablet (30s)
+TUSR-0345,azthral plus 500mg tablet tbl,Antibiotic,tbl,Azithral Plus Azithromycin 500mg Tablet 1s,PHM-00345,Azithral Plus 500mg Tablet (1s)
+TUSR-0346,azithral plus 500mg 10s,Antibiotic,liq,Azithral Plus Azithromycin 500mg Syrup 10s,PHM-00346,Azithral Plus 500mg Syrup (10s)
+TUSR-0347,Azithral / Plus - 500mg - Syrup [syrup],Antibiotic,syrup,Azithral Plus Azithromycin 500mg Syrup 15s,PHM-00347,Azithral Plus 500mg Syrup (15s)
+TUSR-0348,syp azithral plus 500mg 20s,Antibiotic,syp,Azithral Plus Azithromycin 500mg Syrup 20s,PHM-00348,Azithral Plus 500mg Syrup (20s)
+TUSR-0349,Plus 500mg 30s syp azithral pack,Antibiotic,syp,Azithral Plus Azithromycin 500mg Syrup 30s,PHM-00349,Azithral Plus 500mg Syrup (30s)
+TUSR-0350,AZITHRAL-PLUS 500MG SYRUP SYR 1X10 STRIP,Antibiotic,syr,Azithral Plus Azithromycin 500mg Syrup 1s,PHM-00350,Azithral Plus 500mg Syrup (1s)
+TUSR-0351,azthral plus 500mg capsule capsule,Antibiotic,capsule,Azithral Plus Azithromycin 500mg Capsule 10s,PHM-00351,Azithral Plus 500mg Capsule (10s)
+TUSR-0352,azithral plus 500mg 15s,Antibiotic,cap,Azithral Plus Azithromycin 500mg Capsule 15s,PHM-00352,Azithral Plus 500mg Capsule (15s)
+TUSR-0353,Azithral / Plus - 500mg - Capsule [cap],Antibiotic,cap,Azithral Plus Azithromycin 500mg Capsule 20s,PHM-00353,Azithral Plus 500mg Capsule (20s)
+TUSR-0354,cap. azithral plus 500mg 30s,Antibiotic,cap.,Azithral Plus Azithromycin 500mg Capsule 30s,PHM-00354,Azithral Plus 500mg Capsule (30s)
+TUSR-0355,Plus 500mg 1s capsule azithral (b2b),Antibiotic,capsule,Azithral Plus Azithromycin 500mg Capsule 1s,PHM-00355,Azithral Plus 500mg Capsule (1s)
+TUSR-0356,AZITHRAL-PLUS 250MG TABLET TAB. 1X10 STRIP,Antibiotic,tab.,Azithral Plus Azithromycin 250mg Tablet 10s,PHM-00356,Azithral Plus 250mg Tablet (10s)
+TUSR-0357,azthral plus 250mg tablet tbl,Antibiotic,tbl,Azithral Plus Azithromycin 250mg Tablet 15s,PHM-00357,Azithral Plus 250mg Tablet (15s)
+TUSR-0358,azithral plus 250mg 20s,Antibiotic,tbl,Azithral Plus Azithromycin 250mg Tablet 20s,PHM-00358,Azithral Plus 250mg Tablet (20s)
+TUSR-0359,Azithral / Plus - 250mg - Tablet [tab],Antibiotic,tab,Azithral Plus Azithromycin 250mg Tablet 30s,PHM-00359,Azithral Plus 250mg Tablet (30s)
+TUSR-0360,tab. azithral plus 250mg 1s,Antibiotic,tab.,Azithral Plus Azithromycin 250mg Tablet 1s,PHM-00360,Azithral Plus 250mg Tablet (1s)
+TUSR-0361,Plus 250mg 10s syr azithral pack,Antibiotic,syr,Azithral Plus Azithromycin 250mg Syrup 10s,PHM-00361,Azithral Plus 250mg Syrup (10s)
+TUSR-0362,AZITHRAL-PLUS 250MG SYRUP SYP 1X10 STRIP,Antibiotic,syp,Azithral Plus Azithromycin 250mg Syrup 15s,PHM-00362,Azithral Plus 250mg Syrup (15s)
+TUSR-0363,azthral plus 250mg syrup liq,Antibiotic,liq,Azithral Plus Azithromycin 250mg Syrup 20s,PHM-00363,Azithral Plus 250mg Syrup (20s)
+TUSR-0364,azithral plus 250mg 30s,Antibiotic,syp,Azithral Plus Azithromycin 250mg Syrup 30s,PHM-00364,Azithral Plus 250mg Syrup (30s)
+TUSR-0365,Azithral / Plus - 250mg - Syrup [syr],Antibiotic,syr,Azithral Plus Azithromycin 250mg Syrup 1s,PHM-00365,Azithral Plus 250mg Syrup (1s)
+TUSR-0366,capsule azithral plus 250mg 10s,Antibiotic,capsule,Azithral Plus Azithromycin 250mg Capsule 10s,PHM-00366,Azithral Plus 250mg Capsule (10s)
+TUSR-0367,Plus 250mg 15s cap. azithral 10s,Antibiotic,cap.,Azithral Plus Azithromycin 250mg Capsule 15s,PHM-00367,Azithral Plus 250mg Capsule (15s)
+TUSR-0368,AZITHRAL-PLUS 250MG CAPSULE CAPSULE 1X10 STRIP,Antibiotic,capsule,Azithral Plus Azithromycin 250mg Capsule 20s,PHM-00368,Azithral Plus 250mg Capsule (20s)
+TUSR-0369,azthral plus 250mg capsule capsule,Antibiotic,capsule,Azithral Plus Azithromycin 250mg Capsule 30s,PHM-00369,Azithral Plus 250mg Capsule (30s)
+TUSR-0370,azithral plus 250mg 1s,Antibiotic,cap,Azithral Plus Azithromycin 250mg Capsule 1s,PHM-00370,Azithral Plus 250mg Capsule (1s)
+TUSR-0371,Azithral / Plus - 200mg - Tablet [tablet],Antibiotic,tablet,Azithral Plus Azithromycin 200mg Tablet 10s,PHM-00371,Azithral Plus 200mg Tablet (10s)
+TUSR-0372,tbl azithral plus 200mg 15s,Antibiotic,tbl,Azithral Plus Azithromycin 200mg Tablet 15s,PHM-00372,Azithral Plus 200mg Tablet (15s)
+TUSR-0373,Plus 200mg 20s tablet azithral box,Antibiotic,tablet,Azithral Plus Azithromycin 200mg Tablet 20s,PHM-00373,Azithral Plus 200mg Tablet (20s)
+TUSR-0374,AZITHRAL-PLUS 200MG TABLET TABLET 1X10 STRIP,Antibiotic,tablet,Azithral Plus Azithromycin 200mg Tablet 30s,PHM-00374,Azithral Plus 200mg Tablet (30s)
+TUSR-0375,azthral plus 200mg tablet tab.,Antibiotic,tab.,Azithral Plus Azithromycin 200mg Tablet 1s,PHM-00375,Azithral Plus 200mg Tablet (1s)
+TUSR-0376,azithral plus 200mg 10s,Antibiotic,syrup,Azithral Plus Azithromycin 200mg Syrup 10s,PHM-00376,Azithral Plus 200mg Syrup (10s)
+TUSR-0377,Azithral / Plus - 200mg - Syrup [syr],Antibiotic,syr,Azithral Plus Azithromycin 200mg Syrup 15s,PHM-00377,Azithral Plus 200mg Syrup (15s)
+TUSR-0378,syr azithral plus 200mg 20s,Antibiotic,syr,Azithral Plus Azithromycin 200mg Syrup 20s,PHM-00378,Azithral Plus 200mg Syrup (20s)
+TUSR-0379,Plus 200mg 30s liq azithral box,Antibiotic,liq,Azithral Plus Azithromycin 200mg Syrup 30s,PHM-00379,Azithral Plus 200mg Syrup (30s)
+TUSR-0380,AZITHRAL-PLUS 200MG SYRUP SYR 1X10 STRIP,Antibiotic,syr,Azithral Plus Azithromycin 200mg Syrup 1s,PHM-00380,Azithral Plus 200mg Syrup (1s)
+TUSR-0381,azthral plus 200mg capsule capsule,Antibiotic,capsule,Azithral Plus Azithromycin 200mg Capsule 10s,PHM-00381,Azithral Plus 200mg Capsule (10s)
+TUSR-0382,azithral plus 200mg 15s,Antibiotic,cap.,Azithral Plus Azithromycin 200mg Capsule 15s,PHM-00382,Azithral Plus 200mg Capsule (15s)
+TUSR-0383,Azithral / Plus - 200mg - Capsule [cap],Antibiotic,cap,Azithral Plus Azithromycin 200mg Capsule 20s,PHM-00383,Azithral Plus 200mg Capsule (20s)
+TUSR-0384,capsule azithral plus 200mg 30s,Antibiotic,capsule,Azithral Plus Azithromycin 200mg Capsule 30s,PHM-00384,Azithral Plus 200mg Capsule (30s)
+TUSR-0385,Plus 200mg 1s capsule azithral strip,Antibiotic,capsule,Azithral Plus Azithromycin 200mg Capsule 1s,PHM-00385,Azithral Plus 200mg Capsule (1s)
+TUSR-0386,PAN-D-PLUS 40MG CAPSULE CAP. 1X10 STRIP,Gastro,cap.,Pan-D Plus Pantoprazole Domperidone 40mg Capsule 10s,PHM-00386,Pan-D Plus 40mg Capsule (10s)
+TUSR-0387,pn-d plus 40mg capsule capsule,Gastro,capsule,Pan-D Plus Pantoprazole Domperidone 40mg Capsule 15s,PHM-00387,Pan-D Plus 40mg Capsule (15s)
+TUSR-0388,pan-d plus 40mg 20s,Gastro,cap.,Pan-D Plus Pantoprazole Domperidone 40mg Capsule 20s,PHM-00388,Pan-D Plus 40mg Capsule (20s)
+TUSR-0389,Pan-D / Plus - 40mg - Capsule [cap.],Gastro,cap.,Pan-D Plus Pantoprazole Domperidone 40mg Capsule 30s,PHM-00389,Pan-D Plus 40mg Capsule (30s)
+TUSR-0390,cap. pan-d plus 40mg 1s,Gastro,cap.,Pan-D Plus Pantoprazole Domperidone 40mg Capsule 1s,PHM-00390,Pan-D Plus 40mg Capsule (1s)
+TUSR-0391,Plus 40mg 10s tabs pan-d,Gastro,tabs,Pan-D Plus Pantoprazole Domperidone 40mg Tablet 10s,PHM-00391,Pan-D Plus 40mg Tablet (10s)
+TUSR-0392,PAN-D-PLUS 40MG TABLET TABS 1X10 STRIP,Gastro,tabs,Pan-D Plus Pantoprazole Domperidone 40mg Tablet 15s,PHM-00392,Pan-D Plus 40mg Tablet (15s)
+TUSR-0393,pn-d plus 40mg tablet tab,Gastro,tab,Pan-D Plus Pantoprazole Domperidone 40mg Tablet 20s,PHM-00393,Pan-D Plus 40mg Tablet (20s)
+TUSR-0394,pan-d plus 40mg 30s,Gastro,tablet,Pan-D Plus Pantoprazole Domperidone 40mg Tablet 30s,PHM-00394,Pan-D Plus 40mg Tablet (30s)
+TUSR-0395,Pan-D / Plus - 40mg - Tablet [tbl],Gastro,tbl,Pan-D Plus Pantoprazole Domperidone 40mg Tablet 1s,PHM-00395,Pan-D Plus 40mg Tablet (1s)
+TUSR-0396,capsule pan-d plus 20mg 10s,Gastro,capsule,Pan-D Plus Pantoprazole Domperidone 20mg Capsule 10s,PHM-00396,Pan-D Plus 20mg Capsule (10s)
+TUSR-0397,Plus 20mg 15s cap pan-d strip,Gastro,cap,Pan-D Plus Pantoprazole Domperidone 20mg Capsule 15s,PHM-00397,Pan-D Plus 20mg Capsule (15s)
+TUSR-0398,PAN-D-PLUS 20MG CAPSULE CAPSULE 1X10 STRIP,Gastro,capsule,Pan-D Plus Pantoprazole Domperidone 20mg Capsule 20s,PHM-00398,Pan-D Plus 20mg Capsule (20s)
+TUSR-0399,pn-d plus 20mg capsule caps,Gastro,caps,Pan-D Plus Pantoprazole Domperidone 20mg Capsule 30s,PHM-00399,Pan-D Plus 20mg Capsule (30s)
+TUSR-0400,pan-d plus 20mg 1s,Gastro,caps,Pan-D Plus Pantoprazole Domperidone 20mg Capsule 1s,PHM-00400,Pan-D Plus 20mg Capsule (1s)
+TUSR-0401,Dolo / 650mg [tabs],Analgesic,tabs,Dolo Paracetamol 650mg Tablet,PHM-00001,Dolo 650mg Tablet
+TUSR-0402,susp dolo 650mg,Analgesic,susp,Dolo Paracetamol 650mg Suspension,PHM-00002,Dolo 650mg Suspension
+TUSR-0403,650mg drp dolo strip,Analgesic,drp,Dolo Paracetamol 650mg Drops,PHM-00003,Dolo 650mg Drops
+TUSR-0404,DOLO-500MG TAB. 1X10 STRIP,Analgesic,tab.,Dolo Paracetamol 500mg Tablet,PHM-00004,Dolo 500mg Tablet
+TUSR-0405,dolo 500mg syp,Analgesic,syp,Dolo Paracetamol 500mg Suspension,PHM-00005,Dolo 500mg Suspension
+TUSR-0406,dolo 500mg,Analgesic,drp,Dolo Paracetamol 500mg Drops,PHM-00006,Dolo 500mg Drops
+TUSR-0407,Dolo / 1000mg [tab.],Analgesic,tab.,Dolo Paracetamol 1000mg Tablet,PHM-00007,Dolo 1000mg Tablet
+TUSR-0408,suspension dolo 1000mg,Analgesic,suspension,Dolo Paracetamol 1000mg Suspension,PHM-00008,Dolo 1000mg Suspension
+TUSR-0409,1000mg drop dolo strip,Analgesic,drop,Dolo Paracetamol 1000mg Drops,PHM-00009,Dolo 1000mg Drops
+TUSR-0410,CROCIN-500MG TAB. 1X10 STRIP,Analgesic,tab.,Crocin Paracetamol 500mg Tablet,PHM-00010,Crocin 500mg Tablet
+TUSR-0411,crcin 500mg liq,Analgesic,liq,Crocin Paracetamol 500mg Syrup,PHM-00011,Crocin 500mg Syrup
+TUSR-0412,crocin 500mg,Analgesic,drops,Crocin Paracetamol 500mg Drops,PHM-00012,Crocin 500mg Drops
+TUSR-0413,Crocin / 650mg [tabs],Analgesic,tabs,Crocin Paracetamol 650mg Tablet,PHM-00013,Crocin 650mg Tablet
+TUSR-0414,syr crocin 650mg,Analgesic,syr,Crocin Paracetamol 650mg Syrup,PHM-00014,Crocin 650mg Syrup
+TUSR-0415,650mg drop crocin,Analgesic,drop,Crocin Paracetamol 650mg Drops,PHM-00015,Crocin 650mg Drops
+TUSR-0416,CROCIN-240MG TAB 1X10 STRIP,Analgesic,tab,Crocin Paracetamol 240mg Tablet,PHM-00016,Crocin 240mg Tablet
+TUSR-0417,crcin 240mg liq,Analgesic,liq,Crocin Paracetamol 240mg Syrup,PHM-00017,Crocin 240mg Syrup
+TUSR-0418,crocin 240mg,Analgesic,drp,Crocin Paracetamol 240mg Drops,PHM-00018,Crocin 240mg Drops
+TUSR-0419,Calpol / 500mg [tabs],Analgesic,tabs,Calpol Paracetamol 500mg Tablet,PHM-00019,Calpol 500mg Tablet
+TUSR-0420,liq calpol 500mg,Analgesic,liq,Calpol Paracetamol 500mg Syrup,PHM-00020,Calpol 500mg Syrup
+TUSR-0421,500mg drp calpol strip,Analgesic,drp,Calpol Paracetamol 500mg Drops,PHM-00021,Calpol 500mg Drops
+TUSR-0422,CALPOL-650MG TAB 1X10 STRIP,Analgesic,tab,Calpol Paracetamol 650mg Tablet,PHM-00022,Calpol 650mg Tablet
+TUSR-0423,clpol 650mg liq,Analgesic,liq,Calpol Paracetamol 650mg Syrup,PHM-00023,Calpol 650mg Syrup
+TUSR-0424,calpol 650mg,Analgesic,drp,Calpol Paracetamol 650mg Drops,PHM-00024,Calpol 650mg Drops
+TUSR-0425,Calpol / 250mg [tab.],Analgesic,tab.,Calpol Paracetamol 250mg Tablet,PHM-00025,Calpol 250mg Tablet
+TUSR-0426,syrup calpol 250mg,Analgesic,syrup,Calpol Paracetamol 250mg Syrup,PHM-00026,Calpol 250mg Syrup
+TUSR-0427,250mg drops calpol box,Analgesic,drops,Calpol Paracetamol 250mg Drops,PHM-00027,Calpol 250mg Drops
+TUSR-0428,AUGMENTIN-625MG TBL 1X10 STRIP,Antibiotic,tbl,Augmentin Amoxicillin Clavulanate 625mg Tablet,PHM-00028,Augmentin 625mg Tablet
+TUSR-0429,agmentin 625mg liq,Antibiotic,liq,Augmentin Amoxicillin Clavulanate 625mg Syrup,PHM-00029,Augmentin 625mg Syrup
+TUSR-0430,augmentin 625mg,Antibiotic,inj,Augmentin Amoxicillin Clavulanate 625mg Injection,PHM-00030,Augmentin 625mg Injection
+TUSR-0431,Augmentin / 375mg [tab.],Antibiotic,tab.,Augmentin Amoxicillin Clavulanate 375mg Tablet,PHM-00031,Augmentin 375mg Tablet
+TUSR-0432,liq augmentin 375mg,Antibiotic,liq,Augmentin Amoxicillin Clavulanate 375mg Syrup,PHM-00032,Augmentin 375mg Syrup
+TUSR-0433,375mg inj. augmentin strip,Antibiotic,inj.,Augmentin Amoxicillin Clavulanate 375mg Injection,PHM-00033,Augmentin 375mg Injection
+TUSR-0434,AUGMENTIN-1000MG TABLET 1X10 STRIP,Antibiotic,tablet,Augmentin Amoxicillin Clavulanate 1000mg Tablet,PHM-00034,Augmentin 1000mg Tablet
+TUSR-0435,agmentin 1000mg liq,Antibiotic,liq,Augmentin Amoxicillin Clavulanate 1000mg Syrup,PHM-00035,Augmentin 1000mg Syrup
+TUSR-0436,augmentin 1000mg,Antibiotic,injection,Augmentin Amoxicillin Clavulanate 1000mg Injection,PHM-00036,Augmentin 1000mg Injection
+TUSR-0437,Azithral / 500mg [tabs],Antibiotic,tabs,Azithral Azithromycin 500mg Tablet,PHM-00037,Azithral 500mg Tablet
+TUSR-0438,syrup azithral 500mg,Antibiotic,syrup,Azithral Azithromycin 500mg Syrup,PHM-00038,Azithral 500mg Syrup
+TUSR-0439,500mg cap. azithral 10s,Antibiotic,cap.,Azithral Azithromycin 500mg Capsule,PHM-00039,Azithral 500mg Capsule
+TUSR-0440,AZITHRAL-250MG TABLET 1X10 STRIP,Antibiotic,tablet,Azithral Azithromycin 250mg Tablet,PHM-00040,Azithral 250mg Tablet
+TUSR-0441,azthral 250mg syr,Antibiotic,syr,Azithral Azithromycin 250mg Syrup,PHM-00041,Azithral 250mg Syrup
+TUSR-0442,azithral 250mg,Antibiotic,capsule,Azithral Azithromycin 250mg Capsule,PHM-00042,Azithral 250mg Capsule
+TUSR-0443,Azithral / 200mg [tablet],Antibiotic,tablet,Azithral Azithromycin 200mg Tablet,PHM-00043,Azithral 200mg Tablet
+TUSR-0444,syrup azithral 200mg,Antibiotic,syrup,Azithral Azithromycin 200mg Syrup,PHM-00044,Azithral 200mg Syrup
+TUSR-0445,200mg cap azithral 1x10,Antibiotic,cap,Azithral Azithromycin 200mg Capsule,PHM-00045,Azithral 200mg Capsule
+TUSR-0446,PAN-D-40MG CAPS 1X10 STRIP,Gastro,caps,Pan-D Pantoprazole Domperidone 40mg Capsule,PHM-00046,Pan-D 40mg Capsule
+TUSR-0447,pn-d 40mg tabs,Gastro,tabs,Pan-D Pantoprazole Domperidone 40mg Tablet,PHM-00047,Pan-D 40mg Tablet
+TUSR-0448,pan-d 20mg,Gastro,cap.,Pan-D Pantoprazole Domperidone 20mg Capsule,PHM-00048,Pan-D 20mg Capsule
+TUSR-0449,Pan-D / 20mg [tabs],Gastro,tabs,Pan-D Pantoprazole Domperidone 20mg Tablet,PHM-00049,Pan-D 20mg Tablet
+TUSR-0450,tabs pantocid 40mg,Gastro,tabs,Pantocid Pantoprazole 40mg Tablet,PHM-00050,Pantocid 40mg Tablet
+TUSR-0451,40mg cap pantocid box,Gastro,cap,Pantocid Pantoprazole 40mg Capsule,PHM-00051,Pantocid 40mg Capsule
+TUSR-0452,PANTOCID-40MG INJ. 1X10 STRIP,Gastro,inj.,Pantocid Pantoprazole 40mg Injection,PHM-00052,Pantocid 40mg Injection
+TUSR-0453,pntocid 20mg tablet,Gastro,tablet,Pantocid Pantoprazole 20mg Tablet,PHM-00053,Pantocid 20mg Tablet
+TUSR-0454,pantocid 20mg,Gastro,cap.,Pantocid Pantoprazole 20mg Capsule,PHM-00054,Pantocid 20mg Capsule
+TUSR-0455,Pantocid / 20mg [inj.],Gastro,inj.,Pantocid Pantoprazole 20mg Injection,PHM-00055,Pantocid 20mg Injection
+TUSR-0456,tab pantocid 80mg,Gastro,tab,Pantocid Pantoprazole 80mg Tablet,PHM-00056,Pantocid 80mg Tablet
+TUSR-0457,80mg caps pantocid box,Gastro,caps,Pantocid Pantoprazole 80mg Capsule,PHM-00057,Pantocid 80mg Capsule
+TUSR-0458,PANTOCID-80MG INJ. 1X10 STRIP,Gastro,inj.,Pantocid Pantoprazole 80mg Injection,PHM-00058,Pantocid 80mg Injection
+TUSR-0459,shlcal 500mg tbl,Supplement,tbl,Shelcal Calcium Vitamin D3 500mg Tablet,PHM-00059,Shelcal 500mg Tablet
+TUSR-0460,shelcal 500mg,Supplement,syp,Shelcal Calcium Vitamin D3 500mg Syrup,PHM-00060,Shelcal 500mg Syrup
+TUSR-0461,Shelcal / 250mg [tbl],Supplement,tbl,Shelcal Calcium Vitamin D3 250mg Tablet,PHM-00061,Shelcal 250mg Tablet
+TUSR-0462,liq shelcal 250mg,Supplement,liq,Shelcal Calcium Vitamin D3 250mg Syrup,PHM-00062,Shelcal 250mg Syrup
+TUSR-0463,10mg tab. montair,Respiratory,tab.,Montair Montelukast 10mg Tablet,PHM-00063,Montair 10mg Tablet
+TUSR-0464,MONTAIR-10MG SYRUP 1X10 STRIP,Respiratory,syrup,Montair Montelukast 10mg Syrup,PHM-00064,Montair 10mg Syrup
+TUSR-0465,mntair 5mg tablet,Respiratory,tablet,Montair Montelukast 5mg Tablet,PHM-00065,Montair 5mg Tablet
+TUSR-0466,montair 5mg,Respiratory,liq,Montair Montelukast 5mg Syrup,PHM-00066,Montair 5mg Syrup
+TUSR-0467,Montair / 4mg [tab.],Respiratory,tab.,Montair Montelukast 4mg Tablet,PHM-00067,Montair 4mg Tablet
+TUSR-0468,syr montair 4mg,Respiratory,syr,Montair Montelukast 4mg Syrup,PHM-00068,Montair 4mg Syrup
+TUSR-0469,120mg tab. allegra strip,Antihistamine,tab.,Allegra Fexofenadine 120mg Tablet,PHM-00069,Allegra 120mg Tablet
+TUSR-0470,ALLEGRA-120MG SUSPENSION 1X10 STRIP,Antihistamine,suspension,Allegra Fexofenadine 120mg Suspension,PHM-00070,Allegra 120mg Suspension
+TUSR-0471,allgra 180mg tab.,Antihistamine,tab.,Allegra Fexofenadine 180mg Tablet,PHM-00071,Allegra 180mg Tablet
+TUSR-0472,allegra 180mg,Antihistamine,suspension,Allegra Fexofenadine 180mg Suspension,PHM-00072,Allegra 180mg Suspension
+TUSR-0473,Allegra / 30mg [tab],Antihistamine,tab,Allegra Fexofenadine 30mg Tablet,PHM-00073,Allegra 30mg Tablet
+TUSR-0474,suspension allegra 30mg,Antihistamine,suspension,Allegra Fexofenadine 30mg Suspension,PHM-00074,Allegra 30mg Suspension
+TUSR-0475,500mg tablet glycomet box,Diabetes,tablet,Glycomet Metformin 500mg Tablet,PHM-00075,Glycomet 500mg Tablet
+TUSR-0476,GLYCOMET-500MG CAPS 1X10 STRIP,Diabetes,caps,Glycomet Metformin 500mg Capsule,PHM-00076,Glycomet 500mg Capsule
+TUSR-0477,glycmet 850mg tab.,Diabetes,tab.,Glycomet Metformin 850mg Tablet,PHM-00077,Glycomet 850mg Tablet
+TUSR-0478,glycomet 850mg,Diabetes,caps,Glycomet Metformin 850mg Capsule,PHM-00078,Glycomet 850mg Capsule
+TUSR-0479,Glycomet / 1000mg [tbl],Diabetes,tbl,Glycomet Metformin 1000mg Tablet,PHM-00079,Glycomet 1000mg Tablet
+TUSR-0480,cap glycomet 1000mg,Diabetes,cap,Glycomet Metformin 1000mg Capsule,PHM-00080,Glycomet 1000mg Capsule
+TUSR-0481,10mg tab. atorva,Cardiac,tab.,Atorva Atorvastatin 10mg Tablet,PHM-00081,Atorva 10mg Tablet
+TUSR-0482,ATORVA-10MG CAP 1X10 STRIP,Cardiac,cap,Atorva Atorvastatin 10mg Capsule,PHM-00082,Atorva 10mg Capsule
+TUSR-0483,atrva 20mg tab.,Cardiac,tab.,Atorva Atorvastatin 20mg Tablet,PHM-00083,Atorva 20mg Tablet
+TUSR-0484,atorva 20mg,Cardiac,caps,Atorva Atorvastatin 20mg Capsule,PHM-00084,Atorva 20mg Capsule
+TUSR-0485,Atorva / 40mg [tab.],Cardiac,tab.,Atorva Atorvastatin 40mg Tablet,PHM-00085,Atorva 40mg Tablet
+TUSR-0486,caps atorva 40mg,Cardiac,caps,Atorva Atorvastatin 40mg Capsule,PHM-00086,Atorva 40mg Capsule
+TUSR-0487,80mg tab atorva pack,Cardiac,tab,Atorva Atorvastatin 80mg Tablet,PHM-00087,Atorva 80mg Tablet
+TUSR-0488,ATORVA-80MG CAP. 1X10 STRIP,Cardiac,cap.,Atorva Atorvastatin 80mg Capsule,PHM-00088,Atorva 80mg Capsule
+TUSR-0489,tlma 20mg tablet,Cardiac,tablet,Telma Telmisartan 20mg Tablet,PHM-00089,Telma 20mg Tablet
+TUSR-0490,telma 40mg,Cardiac,tabs,Telma Telmisartan 40mg Tablet,PHM-00090,Telma 40mg Tablet
+TUSR-0491,Telma / 80mg [tab.],Cardiac,tab.,Telma Telmisartan 80mg Tablet,PHM-00091,Telma 80mg Tablet
+TUSR-0492,tablet amlokind 5mg,Cardiac,tablet,Amlokind Amlodipine 5mg Tablet,PHM-00092,Amlokind 5mg Tablet
+TUSR-0493,10mg tablet amlokind box,Cardiac,tablet,Amlokind Amlodipine 10mg Tablet,PHM-00093,Amlokind 10mg Tablet
+TUSR-0494,AMLOKIND-2.5MG TABLET 1X10 STRIP,Cardiac,tablet,Amlokind Amlodipine 2.5mg Tablet,PHM-00094,Amlokind 2.5mg Tablet
+TUSR-0495,ecsprin 75mg tab.,Cardiac,tab.,Ecosprin Aspirin 75mg Tablet,PHM-00095,Ecosprin 75mg Tablet
+TUSR-0496,ecosprin 75mg,Cardiac,capsule,Ecosprin Aspirin 75mg Capsule,PHM-00096,Ecosprin 75mg Capsule
+TUSR-0497,Ecosprin / 150mg [tab],Cardiac,tab,Ecosprin Aspirin 150mg Tablet,PHM-00097,Ecosprin 150mg Tablet
+TUSR-0498,cap. ecosprin 150mg,Cardiac,cap.,Ecosprin Aspirin 150mg Capsule,PHM-00098,Ecosprin 150mg Capsule
+TUSR-0499,325mg tab ecosprin,Cardiac,tab,Ecosprin Aspirin 325mg Tablet,PHM-00099,Ecosprin 325mg Tablet
+TUSR-0500,ECOSPRIN-325MG CAPSULE 1X10 STRIP,Cardiac,capsule,Ecosprin Aspirin 325mg Capsule,PHM-00100,Ecosprin 325mg Capsule
+TUSR-0501,thyrnorm 25mcg tabs,Thyroid,tabs,Thyronorm Levothyroxine 25mcg Tablet,PHM-00101,Thyronorm 25mcg Tablet
+TUSR-0502,thyronorm 50mcg,Thyroid,tab,Thyronorm Levothyroxine 50mcg Tablet,PHM-00102,Thyronorm 50mcg Tablet
+TUSR-0503,Thyronorm / 75mcg [tab],Thyroid,tab,Thyronorm Levothyroxine 75mcg Tablet,PHM-00103,Thyronorm 75mcg Tablet
+TUSR-0504,tab thyronorm 100mcg,Thyroid,tab,Thyronorm Levothyroxine 100mcg Tablet,PHM-00104,Thyronorm 100mcg Tablet
+TUSR-0505,100mg tabs zincovit strip,Supplement,tabs,Zincovit Multivitamin Zinc 100mg Tablet,PHM-00105,Zincovit 100mg Tablet
+TUSR-0506,ZINCOVIT-100MG SYP 1X10 STRIP,Supplement,syp,Zincovit Multivitamin Zinc 100mg Syrup,PHM-00106,Zincovit 100mg Syrup
+TUSR-0507,zncovit 100mg drop,Supplement,drop,Zincovit Multivitamin Zinc 100mg Drops,PHM-00107,Zincovit 100mg Drops
+TUSR-0508,zincovit 50mg,Supplement,tabs,Zincovit Multivitamin Zinc 50mg Tablet,PHM-00108,Zincovit 50mg Tablet
+TUSR-0509,Zincovit / 50mg [syr],Supplement,syr,Zincovit Multivitamin Zinc 50mg Syrup,PHM-00109,Zincovit 50mg Syrup
+TUSR-0510,drp zincovit 50mg,Supplement,drp,Zincovit Multivitamin Zinc 50mg Drops,PHM-00110,Zincovit 50mg Drops
+TUSR-0511,100mg cap. becosules 10s,Supplement,cap.,Becosules Vitamin B Complex 100mg Capsule,PHM-00111,Becosules 100mg Capsule
+TUSR-0512,BECOSULES-100MG SYR 1X10 STRIP,Supplement,syr,Becosules Vitamin B Complex 100mg Syrup,PHM-00112,Becosules 100mg Syrup
+TUSR-0513,bcosules 50mg cap.,Supplement,cap.,Becosules Vitamin B Complex 50mg Capsule,PHM-00113,Becosules 50mg Capsule
+TUSR-0514,becosules 50mg,Supplement,syrup,Becosules Vitamin B Complex 50mg Syrup,PHM-00114,Becosules 50mg Syrup
+TUSR-0515,Ascoril / 100ml [syrup],Respiratory,syrup,Ascoril Ambroxol Terbutaline 100ml Syrup,PHM-00115,Ascoril 100ml Syrup
+TUSR-0516,drp ascoril 100ml,Respiratory,drp,Ascoril Ambroxol Terbutaline 100ml Drops,PHM-00116,Ascoril 100ml Drops
+TUSR-0517,60ml syp ascoril 1x10,Respiratory,syp,Ascoril Ambroxol Terbutaline 60ml Syrup,PHM-00117,Ascoril 60ml Syrup
+TUSR-0518,ASCORIL-60ML DROPS 1X10 STRIP,Respiratory,drops,Ascoril Ambroxol Terbutaline 60ml Drops,PHM-00118,Ascoril 60ml Drops
+TUSR-0519,ascril 200ml syp,Respiratory,syp,Ascoril Ambroxol Terbutaline 200ml Syrup,PHM-00119,Ascoril 200ml Syrup
+TUSR-0520,ascoril 200ml,Respiratory,drop,Ascoril Ambroxol Terbutaline 200ml Drops,PHM-00120,Ascoril 200ml Drops
+TUSR-0521,Benadryl / 100ml [syp],Respiratory,syp,Benadryl Diphenhydramine 100ml Syrup,PHM-00121,Benadryl 100ml Syrup
+TUSR-0522,capsule benadryl 100ml,Respiratory,capsule,Benadryl Diphenhydramine 100ml Capsule,PHM-00122,Benadryl 100ml Capsule
+TUSR-0523,150ml liq benadryl box,Respiratory,liq,Benadryl Diphenhydramine 150ml Syrup,PHM-00123,Benadryl 150ml Syrup
+TUSR-0524,BENADRYL-150ML CAPS 1X10 STRIP,Respiratory,caps,Benadryl Diphenhydramine 150ml Capsule,PHM-00124,Benadryl 150ml Capsule
+TUSR-0525,bnadryl 50ml syp,Respiratory,syp,Benadryl Diphenhydramine 50ml Syrup,PHM-00125,Benadryl 50ml Syrup
+TUSR-0526,benadryl 50ml,Respiratory,caps,Benadryl Diphenhydramine 50ml Capsule,PHM-00126,Benadryl 50ml Capsule
+TUSR-0527,Volini / 30g [gel],Pain Relief,gel,Volini Diclofenac 30g Gel,PHM-00127,Volini 30g Gel
+TUSR-0528,spr volini 30g,Pain Relief,spr,Volini Diclofenac 30g Spray,PHM-00128,Volini 30g Spray
+TUSR-0529,75g gel volini,Pain Relief,gel,Volini Diclofenac 75g Gel,PHM-00129,Volini 75g Gel
+TUSR-0530,VOLINI-75G SPR 1X10 STRIP,Pain Relief,spr,Volini Diclofenac 75g Spray,PHM-00130,Volini 75g Spray
+TUSR-0531,vlini 50ml oint,Pain Relief,oint,Volini Diclofenac 50ml Gel,PHM-00131,Volini 50ml Gel
+TUSR-0532,volini 50ml,Pain Relief,spr,Volini Diclofenac 50ml Spray,PHM-00132,Volini 50ml Spray
+TUSR-0533,Betadine / 15g [oint],Antiseptic,oint,Betadine Povidone Iodine 15g Ointment,PHM-00133,Betadine 15g Ointment
+TUSR-0534,solution betadine 15g,Antiseptic,solution,Betadine Povidone Iodine 15g Solution,PHM-00134,Betadine 15g Solution
+TUSR-0535,50g cream betadine (b2b),Antiseptic,cream,Betadine Povidone Iodine 50g Ointment,PHM-00135,Betadine 50g Ointment
+TUSR-0536,BETADINE-50G SOL 1X10 STRIP,Antiseptic,sol,Betadine Povidone Iodine 50g Solution,PHM-00136,Betadine 50g Solution
+TUSR-0537,btadine 100ml ointment,Antiseptic,ointment,Betadine Povidone Iodine 100ml Ointment,PHM-00137,Betadine 100ml Ointment
+TUSR-0538,betadine 100ml,Antiseptic,soln,Betadine Povidone Iodine 100ml Solution,PHM-00138,Betadine 100ml Solution
+TUSR-0539,Combiflam / 400mg [tab],Analgesic,tab,Combiflam Ibuprofen Paracetamol 400mg Tablet,PHM-00139,Combiflam 400mg Tablet
+TUSR-0540,suspension combiflam 400mg,Analgesic,suspension,Combiflam Ibuprofen Paracetamol 400mg Suspension,PHM-00140,Combiflam 400mg Suspension
+TUSR-0541,200mg tablet combiflam,Analgesic,tablet,Combiflam Ibuprofen Paracetamol 200mg Tablet,PHM-00141,Combiflam 200mg Tablet
+TUSR-0542,COMBIFLAM-200MG SYP 1X10 STRIP,Analgesic,syp,Combiflam Ibuprofen Paracetamol 200mg Suspension,PHM-00142,Combiflam 200mg Suspension
+TUSR-0543,cprofloxacin 500mg tabs,Antibiotic,tabs,Ciprofloxacin Ciplox 500mg Tablet,PHM-00143,Ciprofloxacin 500mg Tablet
+TUSR-0544,ciprofloxacin 500mg,Antibiotic,drops,Ciprofloxacin Ciplox 500mg Drops,PHM-00144,Ciprofloxacin 500mg Drops
+TUSR-0545,Ciprofloxacin / 500mg [inj],Antibiotic,inj,Ciprofloxacin Ciplox 500mg Injection,PHM-00145,Ciprofloxacin 500mg Injection
+TUSR-0546,tbl ciprofloxacin 250mg,Antibiotic,tbl,Ciprofloxacin Ciplox 250mg Tablet,PHM-00146,Ciprofloxacin 250mg Tablet
+TUSR-0547,250mg drop ciprofloxacin pack,Antibiotic,drop,Ciprofloxacin Ciplox 250mg Drops,PHM-00147,Ciprofloxacin 250mg Drops
+TUSR-0548,CIPROFLOXACIN-250MG INJECTION 1X10 STRIP,Antibiotic,injection,Ciprofloxacin Ciplox 250mg Injection,PHM-00148,Ciprofloxacin 250mg Injection
+TUSR-0549,cprofloxacin 750mg tbl,Antibiotic,tbl,Ciprofloxacin Ciplox 750mg Tablet,PHM-00149,Ciprofloxacin 750mg Tablet
+TUSR-0550,ciprofloxacin 750mg,Antibiotic,drops,Ciprofloxacin Ciplox 750mg Drops,PHM-00150,Ciprofloxacin 750mg Drops
+TUSR-0551,Ciprofloxacin / 750mg [inj.],Antibiotic,inj.,Ciprofloxacin Ciplox 750mg Injection,PHM-00151,Ciprofloxacin 750mg Injection
+TUSR-0552,tab. taxim-o 200mg,Antibiotic,tab.,Taxim-O Cefixime 200mg Tablet,PHM-00152,Taxim-O 200mg Tablet
+TUSR-0553,200mg syrup taxim-o (b2b),Antibiotic,syrup,Taxim-O Cefixime 200mg Syrup,PHM-00153,Taxim-O 200mg Syrup
+TUSR-0554,TAXIM-O-200MG DRP 1X10 STRIP,Antibiotic,drp,Taxim-O Cefixime 200mg Drops,PHM-00154,Taxim-O 200mg Drops
+TUSR-0555,txim-o 100mg tab,Antibiotic,tab,Taxim-O Cefixime 100mg Tablet,PHM-00155,Taxim-O 100mg Tablet
+TUSR-0556,taxim-o 100mg,Antibiotic,syrup,Taxim-O Cefixime 100mg Syrup,PHM-00156,Taxim-O 100mg Syrup
+TUSR-0557,Taxim-O / 100mg [drops],Antibiotic,drops,Taxim-O Cefixime 100mg Drops,PHM-00157,Taxim-O 100mg Drops
+TUSR-0558,tabs taxim-o 50mg,Antibiotic,tabs,Taxim-O Cefixime 50mg Tablet,PHM-00158,Taxim-O 50mg Tablet
+TUSR-0559,50mg liq taxim-o box,Antibiotic,liq,Taxim-O Cefixime 50mg Syrup,PHM-00159,Taxim-O 50mg Syrup
+TUSR-0560,TAXIM-O-50MG DROPS 1X10 STRIP,Antibiotic,drops,Taxim-O Cefixime 50mg Drops,PHM-00160,Taxim-O 50mg Drops
+TUSR-0561,dolo plus 650mg tablet tab,Analgesic,tab,Dolo Plus Paracetamol 650mg Tablet 10s,PHM-00161,Dolo Plus 650mg Tablet (10s)
+TUSR-0562,dolo plus 650mg 15s,Analgesic,tab.,Dolo Plus Paracetamol 650mg Tablet 15s,PHM-00162,Dolo Plus 650mg Tablet (15s)
+TUSR-0563,Dolo / Plus - 650mg - Tablet [tablet],Analgesic,tablet,Dolo Plus Paracetamol 650mg Tablet 20s,PHM-00163,Dolo Plus 650mg Tablet (20s)
+TUSR-0564,tabs dolo plus 650mg 30s,Analgesic,tabs,Dolo Plus Paracetamol 650mg Tablet 30s,PHM-00164,Dolo Plus 650mg Tablet (30s)
+TUSR-0565,Plus 650mg 1s tab. dolo strip,Analgesic,tab.,Dolo Plus Paracetamol 650mg Tablet 1s,PHM-00165,Dolo Plus 650mg Tablet (1s)
+TUSR-0566,DOLO-PLUS 650MG SUSPENSION SUSPENSION 1X10 STRIP,Analgesic,suspension,Dolo Plus Paracetamol 650mg Suspension 10s,PHM-00166,Dolo Plus 650mg Suspension (10s)
+TUSR-0567,dolo plus 650mg suspension suspension,Analgesic,suspension,Dolo Plus Paracetamol 650mg Suspension 15s,PHM-00167,Dolo Plus 650mg Suspension (15s)
+TUSR-0568,dolo plus 650mg 20s,Analgesic,suspension,Dolo Plus Paracetamol 650mg Suspension 20s,PHM-00168,Dolo Plus 650mg Suspension (20s)
+TUSR-0569,Dolo / Plus - 650mg - Suspension [suspension],Analgesic,suspension,Dolo Plus Paracetamol 650mg Suspension 30s,PHM-00169,Dolo Plus 650mg Suspension (30s)
+TUSR-0570,syp dolo plus 650mg 1s,Analgesic,syp,Dolo Plus Paracetamol 650mg Suspension 1s,PHM-00170,Dolo Plus 650mg Suspension (1s)
+TUSR-0571,Plus 650mg 10s drop dolo pack,Analgesic,drop,Dolo Plus Paracetamol 650mg Drops 10s,PHM-00171,Dolo Plus 650mg Drops (10s)
+TUSR-0572,DOLO-PLUS 650MG DROPS DROP 1X10 STRIP,Analgesic,drop,Dolo Plus Paracetamol 650mg Drops 15s,PHM-00172,Dolo Plus 650mg Drops (15s)
+TUSR-0573,dolo plus 650mg drops drp,Analgesic,drp,Dolo Plus Paracetamol 650mg Drops 20s,PHM-00173,Dolo Plus 650mg Drops (20s)
+TUSR-0574,dolo plus 650mg 30s,Analgesic,drop,Dolo Plus Paracetamol 650mg Drops 30s,PHM-00174,Dolo Plus 650mg Drops (30s)
+TUSR-0575,Dolo / Plus - 650mg - Drops [drp],Analgesic,drp,Dolo Plus Paracetamol 650mg Drops 1s,PHM-00175,Dolo Plus 650mg Drops (1s)
+TUSR-0576,tab dolo plus 500mg 10s,Analgesic,tab,Dolo Plus Paracetamol 500mg Tablet 10s,PHM-00176,Dolo Plus 500mg Tablet (10s)
+TUSR-0577,Plus 500mg 15s tabs dolo box,Analgesic,tabs,Dolo Plus Paracetamol 500mg Tablet 15s,PHM-00177,Dolo Plus 500mg Tablet (15s)
+TUSR-0578,DOLO-PLUS 500MG TABLET TAB. 1X10 STRIP,Analgesic,tab.,Dolo Plus Paracetamol 500mg Tablet 20s,PHM-00178,Dolo Plus 500mg Tablet (20s)
+TUSR-0579,dolo plus 500mg tablet tbl,Analgesic,tbl,Dolo Plus Paracetamol 500mg Tablet 30s,PHM-00179,Dolo Plus 500mg Tablet (30s)
+TUSR-0580,dolo plus 500mg 1s,Analgesic,tabs,Dolo Plus Paracetamol 500mg Tablet 1s,PHM-00180,Dolo Plus 500mg Tablet (1s)
+TUSR-0581,Dolo / Plus - 500mg - Suspension [syp],Analgesic,syp,Dolo Plus Paracetamol 500mg Suspension 10s,PHM-00181,Dolo Plus 500mg Suspension (10s)
+TUSR-0582,suspension dolo plus 500mg 15s,Analgesic,suspension,Dolo Plus Paracetamol 500mg Suspension 15s,PHM-00182,Dolo Plus 500mg Suspension (15s)
+TUSR-0583,Plus 500mg 20s syp dolo,Analgesic,syp,Dolo Plus Paracetamol 500mg Suspension 20s,PHM-00183,Dolo Plus 500mg Suspension (20s)
+TUSR-0584,DOLO-PLUS 500MG SUSPENSION SUSPENSION 1X10 STRIP,Analgesic,suspension,Dolo Plus Paracetamol 500mg Suspension 30s,PHM-00184,Dolo Plus 500mg Suspension (30s)
+TUSR-0585,dolo plus 500mg suspension susp,Analgesic,susp,Dolo Plus Paracetamol 500mg Suspension 1s,PHM-00185,Dolo Plus 500mg Suspension (1s)
+TUSR-0586,dolo plus 500mg 10s,Analgesic,drp,Dolo Plus Paracetamol 500mg Drops 10s,PHM-00186,Dolo Plus 500mg Drops (10s)
+TUSR-0587,Dolo / Plus - 500mg - Drops [drops],Analgesic,drops,Dolo Plus Paracetamol 500mg Drops 15s,PHM-00187,Dolo Plus 500mg Drops (15s)
+TUSR-0588,drp dolo plus 500mg 20s,Analgesic,drp,Dolo Plus Paracetamol 500mg Drops 20s,PHM-00188,Dolo Plus 500mg Drops (20s)
+TUSR-0589,Plus 500mg 30s drops dolo strip,Analgesic,drops,Dolo Plus Paracetamol 500mg Drops 30s,PHM-00189,Dolo Plus 500mg Drops (30s)
+TUSR-0590,DOLO-PLUS 500MG DROPS DROPS 1X10 STRIP,Analgesic,drops,Dolo Plus Paracetamol 500mg Drops 1s,PHM-00190,Dolo Plus 500mg Drops (1s)
+TUSR-0591,dolo plus 1000mg tablet tbl,Analgesic,tbl,Dolo Plus Paracetamol 1000mg Tablet 10s,PHM-00191,Dolo Plus 1000mg Tablet (10s)
+TUSR-0592,dolo plus 1000mg 15s,Analgesic,tablet,Dolo Plus Paracetamol 1000mg Tablet 15s,PHM-00192,Dolo Plus 1000mg Tablet (15s)
+TUSR-0593,Dolo / Plus - 1000mg - Tablet [tab.],Analgesic,tab.,Dolo Plus Paracetamol 1000mg Tablet 20s,PHM-00193,Dolo Plus 1000mg Tablet (20s)
+TUSR-0594,tbl dolo plus 1000mg 30s,Analgesic,tbl,Dolo Plus Paracetamol 1000mg Tablet 30s,PHM-00194,Dolo Plus 1000mg Tablet (30s)
+TUSR-0595,Plus 1000mg 1s tbl dolo (b2b),Analgesic,tbl,Dolo Plus Paracetamol 1000mg Tablet 1s,PHM-00195,Dolo Plus 1000mg Tablet (1s)
+TUSR-0596,DOLO-PLUS 1000MG SUSPENSION SUSPENSION 1X10 STRIP,Analgesic,suspension,Dolo Plus Paracetamol 1000mg Suspension 10s,PHM-00196,Dolo Plus 1000mg Suspension (10s)
+TUSR-0597,dolo plus 1000mg suspension syp,Analgesic,syp,Dolo Plus Paracetamol 1000mg Suspension 15s,PHM-00197,Dolo Plus 1000mg Suspension (15s)
+TUSR-0598,dolo plus 1000mg 20s,Analgesic,syp,Dolo Plus Paracetamol 1000mg Suspension 20s,PHM-00198,Dolo Plus 1000mg Suspension (20s)
+TUSR-0599,Dolo / Plus - 1000mg - Suspension [suspension],Analgesic,suspension,Dolo Plus Paracetamol 1000mg Suspension 30s,PHM-00199,Dolo Plus 1000mg Suspension (30s)
+TUSR-0600,suspension dolo plus 1000mg 1s,Analgesic,suspension,Dolo Plus Paracetamol 1000mg Suspension 1s,PHM-00200,Dolo Plus 1000mg Suspension (1s)
+TUSR-0601,Plus 1000mg 10s drop dolo,Analgesic,drop,Dolo Plus Paracetamol 1000mg Drops 10s,PHM-00201,Dolo Plus 1000mg Drops (10s)
+TUSR-0602,DOLO-PLUS 1000MG DROPS DROPS 1X10 STRIP,Analgesic,drops,Dolo Plus Paracetamol 1000mg Drops 15s,PHM-00202,Dolo Plus 1000mg Drops (15s)
+TUSR-0603,dolo plus 1000mg drops drops,Analgesic,drops,Dolo Plus Paracetamol 1000mg Drops 20s,PHM-00203,Dolo Plus 1000mg Drops (20s)
+TUSR-0604,dolo plus 1000mg 30s,Analgesic,drops,Dolo Plus Paracetamol 1000mg Drops 30s,PHM-00204,Dolo Plus 1000mg Drops (30s)
+TUSR-0605,Dolo / Plus - 1000mg - Drops [drp],Analgesic,drp,Dolo Plus Paracetamol 1000mg Drops 1s,PHM-00205,Dolo Plus 1000mg Drops (1s)
+TUSR-0606,tab crocin plus 500mg 10s,Analgesic,tab,Crocin Plus Paracetamol 500mg Tablet 10s,PHM-00206,Crocin Plus 500mg Tablet (10s)
+TUSR-0607,Plus 500mg 15s tabs crocin (b2b),Analgesic,tabs,Crocin Plus Paracetamol 500mg Tablet 15s,PHM-00207,Crocin Plus 500mg Tablet (15s)
+TUSR-0608,CROCIN-PLUS 500MG TABLET TAB 1X10 STRIP,Analgesic,tab,Crocin Plus Paracetamol 500mg Tablet 20s,PHM-00208,Crocin Plus 500mg Tablet (20s)
+TUSR-0609,crcin plus 500mg tablet tbl,Analgesic,tbl,Crocin Plus Paracetamol 500mg Tablet 30s,PHM-00209,Crocin Plus 500mg Tablet (30s)
+TUSR-0610,crocin plus 500mg 1s,Analgesic,tabs,Crocin Plus Paracetamol 500mg Tablet 1s,PHM-00210,Crocin Plus 500mg Tablet (1s)
+TUSR-0611,Crocin / Plus - 500mg - Syrup [syr],Analgesic,syr,Crocin Plus Paracetamol 500mg Syrup 10s,PHM-00211,Crocin Plus 500mg Syrup (10s)
+TUSR-0612,syr crocin plus 500mg 15s,Analgesic,syr,Crocin Plus Paracetamol 500mg Syrup 15s,PHM-00212,Crocin Plus 500mg Syrup (15s)
+TUSR-0613,Plus 500mg 20s liq crocin pack,Analgesic,liq,Crocin Plus Paracetamol 500mg Syrup 20s,PHM-00213,Crocin Plus 500mg Syrup (20s)
+TUSR-0614,CROCIN-PLUS 500MG SYRUP SYRUP 1X10 STRIP,Analgesic,syrup,Crocin Plus Paracetamol 500mg Syrup 30s,PHM-00214,Crocin Plus 500mg Syrup (30s)
+TUSR-0615,crcin plus 500mg syrup syp,Analgesic,syp,Crocin Plus Paracetamol 500mg Syrup 1s,PHM-00215,Crocin Plus 500mg Syrup (1s)
+TUSR-0616,crocin plus 500mg 10s,Analgesic,drp,Crocin Plus Paracetamol 500mg Drops 10s,PHM-00216,Crocin Plus 500mg Drops (10s)
+TUSR-0617,Crocin / Plus - 500mg - Drops [drops],Analgesic,drops,Crocin Plus Paracetamol 500mg Drops 15s,PHM-00217,Crocin Plus 500mg Drops (15s)
+TUSR-0618,drp crocin plus 500mg 20s,Analgesic,drp,Crocin Plus Paracetamol 500mg Drops 20s,PHM-00218,Crocin Plus 500mg Drops (20s)
+TUSR-0619,Plus 500mg 30s drops crocin 1x10,Analgesic,drops,Crocin Plus Paracetamol 500mg Drops 30s,PHM-00219,Crocin Plus 500mg Drops (30s)
+TUSR-0620,CROCIN-PLUS 500MG DROPS DROPS 1X10 STRIP,Analgesic,drops,Crocin Plus Paracetamol 500mg Drops 1s,PHM-00220,Crocin Plus 500mg Drops (1s)
+TUSR-0621,crcin plus 650mg tablet tab,Analgesic,tab,Crocin Plus Paracetamol 650mg Tablet 10s,PHM-00221,Crocin Plus 650mg Tablet (10s)
+TUSR-0622,crocin plus 650mg 15s,Analgesic,tbl,Crocin Plus Paracetamol 650mg Tablet 15s,PHM-00222,Crocin Plus 650mg Tablet (15s)
+TUSR-0623,Crocin / Plus - 650mg - Tablet [tabs],Analgesic,tabs,Crocin Plus Paracetamol 650mg Tablet 20s,PHM-00223,Crocin Plus 650mg Tablet (20s)
+TUSR-0624,tablet crocin plus 650mg 30s,Analgesic,tablet,Crocin Plus Paracetamol 650mg Tablet 30s,PHM-00224,Crocin Plus 650mg Tablet (30s)
+TUSR-0625,Plus 650mg 1s tab crocin,Analgesic,tab,Crocin Plus Paracetamol 650mg Tablet 1s,PHM-00225,Crocin Plus 650mg Tablet (1s)
+TUSR-0626,CROCIN-PLUS 650MG SYRUP SYRUP 1X10 STRIP,Analgesic,syrup,Crocin Plus Paracetamol 650mg Syrup 10s,PHM-00226,Crocin Plus 650mg Syrup (10s)
+TUSR-0627,crcin plus 650mg syrup syr,Analgesic,syr,Crocin Plus Paracetamol 650mg Syrup 15s,PHM-00227,Crocin Plus 650mg Syrup (15s)
+TUSR-0628,crocin plus 650mg 20s,Analgesic,liq,Crocin Plus Paracetamol 650mg Syrup 20s,PHM-00228,Crocin Plus 650mg Syrup (20s)
+TUSR-0629,Crocin / Plus - 650mg - Syrup [syp],Analgesic,syp,Crocin Plus Paracetamol 650mg Syrup 30s,PHM-00229,Crocin Plus 650mg Syrup (30s)
+TUSR-0630,syp crocin plus 650mg 1s,Analgesic,syp,Crocin Plus Paracetamol 650mg Syrup 1s,PHM-00230,Crocin Plus 650mg Syrup (1s)
+TUSR-0631,Plus 650mg 10s drop crocin pack,Analgesic,drop,Crocin Plus Paracetamol 650mg Drops 10s,PHM-00231,Crocin Plus 650mg Drops (10s)
+TUSR-0632,CROCIN-PLUS 650MG DROPS DROPS 1X10 STRIP,Analgesic,drops,Crocin Plus Paracetamol 650mg Drops 15s,PHM-00232,Crocin Plus 650mg Drops (15s)
+TUSR-0633,crcin plus 650mg drops drops,Analgesic,drops,Crocin Plus Paracetamol 650mg Drops 20s,PHM-00233,Crocin Plus 650mg Drops (20s)
+TUSR-0634,crocin plus 650mg 30s,Analgesic,drops,Crocin Plus Paracetamol 650mg Drops 30s,PHM-00234,Crocin Plus 650mg Drops (30s)
+TUSR-0635,Crocin / Plus - 650mg - Drops [drops],Analgesic,drops,Crocin Plus Paracetamol 650mg Drops 1s,PHM-00235,Crocin Plus 650mg Drops (1s)
+TUSR-0636,tabs crocin plus 240mg 10s,Analgesic,tabs,Crocin Plus Paracetamol 240mg Tablet 10s,PHM-00236,Crocin Plus 240mg Tablet (10s)
+TUSR-0637,Plus 240mg 15s tab crocin pack,Analgesic,tab,Crocin Plus Paracetamol 240mg Tablet 15s,PHM-00237,Crocin Plus 240mg Tablet (15s)
+TUSR-0638,CROCIN-PLUS 240MG TABLET TAB. 1X10 STRIP,Analgesic,tab.,Crocin Plus Paracetamol 240mg Tablet 20s,PHM-00238,Crocin Plus 240mg Tablet (20s)
+TUSR-0639,crcin plus 240mg tablet tab,Analgesic,tab,Crocin Plus Paracetamol 240mg Tablet 30s,PHM-00239,Crocin Plus 240mg Tablet (30s)
+TUSR-0640,crocin plus 240mg 1s,Analgesic,tab,Crocin Plus Paracetamol 240mg Tablet 1s,PHM-00240,Crocin Plus 240mg Tablet (1s)
+TUSR-0641,Crocin / Plus - 240mg - Syrup [liq],Analgesic,liq,Crocin Plus Paracetamol 240mg Syrup 10s,PHM-00241,Crocin Plus 240mg Syrup (10s)
+TUSR-0642,liq crocin plus 240mg 15s,Analgesic,liq,Crocin Plus Paracetamol 240mg Syrup 15s,PHM-00242,Crocin Plus 240mg Syrup (15s)
+TUSR-0643,Plus 240mg 20s syp crocin,Analgesic,syp,Crocin Plus Paracetamol 240mg Syrup 20s,PHM-00243,Crocin Plus 240mg Syrup (20s)
+TUSR-0644,CROCIN-PLUS 240MG SYRUP SYR 1X10 STRIP,Analgesic,syr,Crocin Plus Paracetamol 240mg Syrup 30s,PHM-00244,Crocin Plus 240mg Syrup (30s)
+TUSR-0645,crcin plus 240mg syrup syr,Analgesic,syr,Crocin Plus Paracetamol 240mg Syrup 1s,PHM-00245,Crocin Plus 240mg Syrup (1s)
+TUSR-0646,crocin plus 240mg 10s,Analgesic,drop,Crocin Plus Paracetamol 240mg Drops 10s,PHM-00246,Crocin Plus 240mg Drops (10s)
+TUSR-0647,Crocin / Plus - 240mg - Drops [drops],Analgesic,drops,Crocin Plus Paracetamol 240mg Drops 15s,PHM-00247,Crocin Plus 240mg Drops (15s)
+TUSR-0648,drp crocin plus 240mg 20s,Analgesic,drp,Crocin Plus Paracetamol 240mg Drops 20s,PHM-00248,Crocin Plus 240mg Drops (20s)
+TUSR-0649,Plus 240mg 30s drp crocin 10s,Analgesic,drp,Crocin Plus Paracetamol 240mg Drops 30s,PHM-00249,Crocin Plus 240mg Drops (30s)
+TUSR-0650,CROCIN-PLUS 240MG DROPS DROP 1X10 STRIP,Analgesic,drop,Crocin Plus Paracetamol 240mg Drops 1s,PHM-00250,Crocin Plus 240mg Drops (1s)
+TUSR-0651,clpol plus 500mg tablet tab.,Analgesic,tab.,Calpol Plus Paracetamol 500mg Tablet 10s,PHM-00251,Calpol Plus 500mg Tablet (10s)
+TUSR-0652,calpol plus 500mg 15s,Analgesic,tbl,Calpol Plus Paracetamol 500mg Tablet 15s,PHM-00252,Calpol Plus 500mg Tablet (15s)
+TUSR-0653,Calpol / Plus - 500mg - Tablet [tbl],Analgesic,tbl,Calpol Plus Paracetamol 500mg Tablet 20s,PHM-00253,Calpol Plus 500mg Tablet (20s)
+TUSR-0654,tbl calpol plus 500mg 30s,Analgesic,tbl,Calpol Plus Paracetamol 500mg Tablet 30s,PHM-00254,Calpol Plus 500mg Tablet (30s)
+TUSR-0655,Plus 500mg 1s tabs calpol box,Analgesic,tabs,Calpol Plus Paracetamol 500mg Tablet 1s,PHM-00255,Calpol Plus 500mg Tablet (1s)
+TUSR-0656,CALPOL-PLUS 500MG SYRUP LIQ 1X10 STRIP,Analgesic,liq,Calpol Plus Paracetamol 500mg Syrup 10s,PHM-00256,Calpol Plus 500mg Syrup (10s)
+TUSR-0657,clpol plus 500mg syrup liq,Analgesic,liq,Calpol Plus Paracetamol 500mg Syrup 15s,PHM-00257,Calpol Plus 500mg Syrup (15s)
+TUSR-0658,calpol plus 500mg 20s,Analgesic,syrup,Calpol Plus Paracetamol 500mg Syrup 20s,PHM-00258,Calpol Plus 500mg Syrup (20s)
+TUSR-0659,Calpol / Plus - 500mg - Syrup [liq],Analgesic,liq,Calpol Plus Paracetamol 500mg Syrup 30s,PHM-00259,Calpol Plus 500mg Syrup (30s)
+TUSR-0660,syrup calpol plus 500mg 1s,Analgesic,syrup,Calpol Plus Paracetamol 500mg Syrup 1s,PHM-00260,Calpol Plus 500mg Syrup (1s)
+TUSR-0661,Plus 500mg 10s drop calpol,Analgesic,drop,Calpol Plus Paracetamol 500mg Drops 10s,PHM-00261,Calpol Plus 500mg Drops (10s)
+TUSR-0662,CALPOL-PLUS 500MG DROPS DROP 1X10 STRIP,Analgesic,drop,Calpol Plus Paracetamol 500mg Drops 15s,PHM-00262,Calpol Plus 500mg Drops (15s)
+TUSR-0663,clpol plus 500mg drops drop,Analgesic,drop,Calpol Plus Paracetamol 500mg Drops 20s,PHM-00263,Calpol Plus 500mg Drops (20s)
+TUSR-0664,calpol plus 500mg 30s,Analgesic,drp,Calpol Plus Paracetamol 500mg Drops 30s,PHM-00264,Calpol Plus 500mg Drops (30s)
+TUSR-0665,Calpol / Plus - 500mg - Drops [drp],Analgesic,drp,Calpol Plus Paracetamol 500mg Drops 1s,PHM-00265,Calpol Plus 500mg Drops (1s)
+TUSR-0666,tabs calpol plus 650mg 10s,Analgesic,tabs,Calpol Plus Paracetamol 650mg Tablet 10s,PHM-00266,Calpol Plus 650mg Tablet (10s)
+TUSR-0667,Plus 650mg 15s tablet calpol 10s,Analgesic,tablet,Calpol Plus Paracetamol 650mg Tablet 15s,PHM-00267,Calpol Plus 650mg Tablet (15s)
+TUSR-0668,CALPOL-PLUS 650MG TABLET TABS 1X10 STRIP,Analgesic,tabs,Calpol Plus Paracetamol 650mg Tablet 20s,PHM-00268,Calpol Plus 650mg Tablet (20s)
+TUSR-0669,clpol plus 650mg tablet tabs,Analgesic,tabs,Calpol Plus Paracetamol 650mg Tablet 30s,PHM-00269,Calpol Plus 650mg Tablet (30s)
+TUSR-0670,calpol plus 650mg 1s,Analgesic,tabs,Calpol Plus Paracetamol 650mg Tablet 1s,PHM-00270,Calpol Plus 650mg Tablet (1s)
+TUSR-0671,Calpol / Plus - 650mg - Syrup [syp],Analgesic,syp,Calpol Plus Paracetamol 650mg Syrup 10s,PHM-00271,Calpol Plus 650mg Syrup (10s)
+TUSR-0672,syr calpol plus 650mg 15s,Analgesic,syr,Calpol Plus Paracetamol 650mg Syrup 15s,PHM-00272,Calpol Plus 650mg Syrup (15s)
+TUSR-0673,Plus 650mg 20s syp calpol box,Analgesic,syp,Calpol Plus Paracetamol 650mg Syrup 20s,PHM-00273,Calpol Plus 650mg Syrup (20s)
+TUSR-0674,CALPOL-PLUS 650MG SYRUP LIQ 1X10 STRIP,Analgesic,liq,Calpol Plus Paracetamol 650mg Syrup 30s,PHM-00274,Calpol Plus 650mg Syrup (30s)
+TUSR-0675,clpol plus 650mg syrup liq,Analgesic,liq,Calpol Plus Paracetamol 650mg Syrup 1s,PHM-00275,Calpol Plus 650mg Syrup (1s)
+TUSR-0676,calpol plus 650mg 10s,Analgesic,drops,Calpol Plus Paracetamol 650mg Drops 10s,PHM-00276,Calpol Plus 650mg Drops (10s)
+TUSR-0677,Calpol / Plus - 650mg - Drops [drp],Analgesic,drp,Calpol Plus Paracetamol 650mg Drops 15s,PHM-00277,Calpol Plus 650mg Drops (15s)
+TUSR-0678,drp calpol plus 650mg 20s,Analgesic,drp,Calpol Plus Paracetamol 650mg Drops 20s,PHM-00278,Calpol Plus 650mg Drops (20s)
+TUSR-0679,Plus 650mg 30s drops calpol pack,Analgesic,drops,Calpol Plus Paracetamol 650mg Drops 30s,PHM-00279,Calpol Plus 650mg Drops (30s)
+TUSR-0680,CALPOL-PLUS 650MG DROPS DROP 1X10 STRIP,Analgesic,drop,Calpol Plus Paracetamol 650mg Drops 1s,PHM-00280,Calpol Plus 650mg Drops (1s)
+TUSR-0681,clpol plus 250mg tablet tab.,Analgesic,tab.,Calpol Plus Paracetamol 250mg Tablet 10s,PHM-00281,Calpol Plus 250mg Tablet (10s)
+TUSR-0682,calpol plus 250mg 15s,Analgesic,tab,Calpol Plus Paracetamol 250mg Tablet 15s,PHM-00282,Calpol Plus 250mg Tablet (15s)
+TUSR-0683,Calpol / Plus - 250mg - Tablet [tabs],Analgesic,tabs,Calpol Plus Paracetamol 250mg Tablet 20s,PHM-00283,Calpol Plus 250mg Tablet (20s)
+TUSR-0684,tablet calpol plus 250mg 30s,Analgesic,tablet,Calpol Plus Paracetamol 250mg Tablet 30s,PHM-00284,Calpol Plus 250mg Tablet (30s)
+TUSR-0685,Plus 250mg 1s tbl calpol strip,Analgesic,tbl,Calpol Plus Paracetamol 250mg Tablet 1s,PHM-00285,Calpol Plus 250mg Tablet (1s)
+TUSR-0686,CALPOL-PLUS 250MG SYRUP LIQ 1X10 STRIP,Analgesic,liq,Calpol Plus Paracetamol 250mg Syrup 10s,PHM-00286,Calpol Plus 250mg Syrup (10s)
+TUSR-0687,clpol plus 250mg syrup syp,Analgesic,syp,Calpol Plus Paracetamol 250mg Syrup 15s,PHM-00287,Calpol Plus 250mg Syrup (15s)
+TUSR-0688,calpol plus 250mg 20s,Analgesic,syr,Calpol Plus Paracetamol 250mg Syrup 20s,PHM-00288,Calpol Plus 250mg Syrup (20s)
+TUSR-0689,Calpol / Plus - 250mg - Syrup [syr],Analgesic,syr,Calpol Plus Paracetamol 250mg Syrup 30s,PHM-00289,Calpol Plus 250mg Syrup (30s)
+TUSR-0690,syrup calpol plus 250mg 1s,Analgesic,syrup,Calpol Plus Paracetamol 250mg Syrup 1s,PHM-00290,Calpol Plus 250mg Syrup (1s)
+TUSR-0691,Plus 250mg 10s drp calpol 10s,Analgesic,drp,Calpol Plus Paracetamol 250mg Drops 10s,PHM-00291,Calpol Plus 250mg Drops (10s)
+TUSR-0692,CALPOL-PLUS 250MG DROPS DRP 1X10 STRIP,Analgesic,drp,Calpol Plus Paracetamol 250mg Drops 15s,PHM-00292,Calpol Plus 250mg Drops (15s)
+TUSR-0693,clpol plus 250mg drops drp,Analgesic,drp,Calpol Plus Paracetamol 250mg Drops 20s,PHM-00293,Calpol Plus 250mg Drops (20s)
+TUSR-0694,calpol plus 250mg 30s,Analgesic,drops,Calpol Plus Paracetamol 250mg Drops 30s,PHM-00294,Calpol Plus 250mg Drops (30s)
+TUSR-0695,Calpol / Plus - 250mg - Drops [drop],Analgesic,drop,Calpol Plus Paracetamol 250mg Drops 1s,PHM-00295,Calpol Plus 250mg Drops (1s)
+TUSR-0696,tbl augmentin plus 625mg 10s,Antibiotic,tbl,Augmentin Plus Amoxicillin Clavulanate 625mg Tablet 10s,PHM-00296,Augmentin Plus 625mg Tablet (10s)
+TUSR-0697,Plus 625mg 15s tablet augmentin,Antibiotic,tablet,Augmentin Plus Amoxicillin Clavulanate 625mg Tablet 15s,PHM-00297,Augmentin Plus 625mg Tablet (15s)
+TUSR-0698,AUGMENTIN-PLUS 625MG TABLET TAB 1X10 STRIP,Antibiotic,tab,Augmentin Plus Amoxicillin Clavulanate 625mg Tablet 20s,PHM-00298,Augmentin Plus 625mg Tablet (20s)
+TUSR-0699,agmentin plus 625mg tablet tab.,Antibiotic,tab.,Augmentin Plus Amoxicillin Clavulanate 625mg Tablet 30s,PHM-00299,Augmentin Plus 625mg Tablet (30s)
+TUSR-0700,augmentin plus 625mg 1s,Antibiotic,tablet,Augmentin Plus Amoxicillin Clavulanate 625mg Tablet 1s,PHM-00300,Augmentin Plus 625mg Tablet (1s)
+TUSR-0701,Augmentin / Plus - 625mg - Syrup [liq],Antibiotic,liq,Augmentin Plus Amoxicillin Clavulanate 625mg Syrup 10s,PHM-00301,Augmentin Plus 625mg Syrup (10s)
+TUSR-0702,syrup augmentin plus 625mg 15s,Antibiotic,syrup,Augmentin Plus Amoxicillin Clavulanate 625mg Syrup 15s,PHM-00302,Augmentin Plus 625mg Syrup (15s)
+TUSR-0703,Plus 625mg 20s liq augmentin,Antibiotic,liq,Augmentin Plus Amoxicillin Clavulanate 625mg Syrup 20s,PHM-00303,Augmentin Plus 625mg Syrup (20s)
+TUSR-0704,AUGMENTIN-PLUS 625MG SYRUP SYP 1X10 STRIP,Antibiotic,syp,Augmentin Plus Amoxicillin Clavulanate 625mg Syrup 30s,PHM-00304,Augmentin Plus 625mg Syrup (30s)
+TUSR-0705,agmentin plus 625mg syrup syp,Antibiotic,syp,Augmentin Plus Amoxicillin Clavulanate 625mg Syrup 1s,PHM-00305,Augmentin Plus 625mg Syrup (1s)
+TUSR-0706,augmentin plus 625mg 10s,Antibiotic,inj.,Augmentin Plus Amoxicillin Clavulanate 625mg Injection 10s,PHM-00306,Augmentin Plus 625mg Injection (10s)
+TUSR-0707,Augmentin / Plus - 625mg - Injection [injection],Antibiotic,injection,Augmentin Plus Amoxicillin Clavulanate 625mg Injection 15s,PHM-00307,Augmentin Plus 625mg Injection (15s)
+TUSR-0708,inj. augmentin plus 625mg 20s,Antibiotic,inj.,Augmentin Plus Amoxicillin Clavulanate 625mg Injection 20s,PHM-00308,Augmentin Plus 625mg Injection (20s)
+TUSR-0709,Plus 625mg 30s injection augmentin pack,Antibiotic,injection,Augmentin Plus Amoxicillin Clavulanate 625mg Injection 30s,PHM-00309,Augmentin Plus 625mg Injection (30s)
+TUSR-0710,AUGMENTIN-PLUS 625MG INJECTION INJ 1X10 STRIP,Antibiotic,inj,Augmentin Plus Amoxicillin Clavulanate 625mg Injection 1s,PHM-00310,Augmentin Plus 625mg Injection (1s)
+TUSR-0711,agmentin plus 375mg tablet tab,Antibiotic,tab,Augmentin Plus Amoxicillin Clavulanate 375mg Tablet 10s,PHM-00311,Augmentin Plus 375mg Tablet (10s)
+TUSR-0712,augmentin plus 375mg 15s,Antibiotic,tabs,Augmentin Plus Amoxicillin Clavulanate 375mg Tablet 15s,PHM-00312,Augmentin Plus 375mg Tablet (15s)
+TUSR-0713,Augmentin / Plus - 375mg - Tablet [tbl],Antibiotic,tbl,Augmentin Plus Amoxicillin Clavulanate 375mg Tablet 20s,PHM-00313,Augmentin Plus 375mg Tablet (20s)
+TUSR-0714,tbl augmentin plus 375mg 30s,Antibiotic,tbl,Augmentin Plus Amoxicillin Clavulanate 375mg Tablet 30s,PHM-00314,Augmentin Plus 375mg Tablet (30s)
+TUSR-0715,Plus 375mg 1s tab augmentin pack,Antibiotic,tab,Augmentin Plus Amoxicillin Clavulanate 375mg Tablet 1s,PHM-00315,Augmentin Plus 375mg Tablet (1s)
+TUSR-0716,AUGMENTIN-PLUS 375MG SYRUP SYP 1X10 STRIP,Antibiotic,syp,Augmentin Plus Amoxicillin Clavulanate 375mg Syrup 10s,PHM-00316,Augmentin Plus 375mg Syrup (10s)
+TUSR-0717,agmentin plus 375mg syrup syr,Antibiotic,syr,Augmentin Plus Amoxicillin Clavulanate 375mg Syrup 15s,PHM-00317,Augmentin Plus 375mg Syrup (15s)
+TUSR-0718,augmentin plus 375mg 20s,Antibiotic,liq,Augmentin Plus Amoxicillin Clavulanate 375mg Syrup 20s,PHM-00318,Augmentin Plus 375mg Syrup (20s)
+TUSR-0719,Augmentin / Plus - 375mg - Syrup [liq],Antibiotic,liq,Augmentin Plus Amoxicillin Clavulanate 375mg Syrup 30s,PHM-00319,Augmentin Plus 375mg Syrup (30s)
+TUSR-0720,syrup augmentin plus 375mg 1s,Antibiotic,syrup,Augmentin Plus Amoxicillin Clavulanate 375mg Syrup 1s,PHM-00320,Augmentin Plus 375mg Syrup (1s)
+TUSR-0721,Plus 375mg 10s inj augmentin box,Antibiotic,inj,Augmentin Plus Amoxicillin Clavulanate 375mg Injection 10s,PHM-00321,Augmentin Plus 375mg Injection (10s)
+TUSR-0722,AUGMENTIN-PLUS 375MG INJECTION INJECTION 1X10 STRIP,Antibiotic,injection,Augmentin Plus Amoxicillin Clavulanate 375mg Injection 15s,PHM-00322,Augmentin Plus 375mg Injection (15s)
+TUSR-0723,agmentin plus 375mg injection inj.,Antibiotic,inj.,Augmentin Plus Amoxicillin Clavulanate 375mg Injection 20s,PHM-00323,Augmentin Plus 375mg Injection (20s)
+TUSR-0724,augmentin plus 375mg 30s,Antibiotic,inj,Augmentin Plus Amoxicillin Clavulanate 375mg Injection 30s,PHM-00324,Augmentin Plus 375mg Injection (30s)
+TUSR-0725,Augmentin / Plus - 375mg - Injection [inj.],Antibiotic,inj.,Augmentin Plus Amoxicillin Clavulanate 375mg Injection 1s,PHM-00325,Augmentin Plus 375mg Injection (1s)
+TUSR-0726,tablet augmentin plus 1000mg 10s,Antibiotic,tablet,Augmentin Plus Amoxicillin Clavulanate 1000mg Tablet 10s,PHM-00326,Augmentin Plus 1000mg Tablet (10s)
+TUSR-0727,Plus 1000mg 15s tab. augmentin (b2b),Antibiotic,tab.,Augmentin Plus Amoxicillin Clavulanate 1000mg Tablet 15s,PHM-00327,Augmentin Plus 1000mg Tablet (15s)
+TUSR-0728,AUGMENTIN-PLUS 1000MG TABLET TABLET 1X10 STRIP,Antibiotic,tablet,Augmentin Plus Amoxicillin Clavulanate 1000mg Tablet 20s,PHM-00328,Augmentin Plus 1000mg Tablet (20s)
+TUSR-0729,agmentin plus 1000mg tablet tab,Antibiotic,tab,Augmentin Plus Amoxicillin Clavulanate 1000mg Tablet 30s,PHM-00329,Augmentin Plus 1000mg Tablet (30s)
+TUSR-0730,augmentin plus 1000mg 1s,Antibiotic,tabs,Augmentin Plus Amoxicillin Clavulanate 1000mg Tablet 1s,PHM-00330,Augmentin Plus 1000mg Tablet (1s)
+TUSR-0731,Augmentin / Plus - 1000mg - Syrup [syrup],Antibiotic,syrup,Augmentin Plus Amoxicillin Clavulanate 1000mg Syrup 10s,PHM-00331,Augmentin Plus 1000mg Syrup (10s)
+TUSR-0732,liq augmentin plus 1000mg 15s,Antibiotic,liq,Augmentin Plus Amoxicillin Clavulanate 1000mg Syrup 15s,PHM-00332,Augmentin Plus 1000mg Syrup (15s)
+TUSR-0733,Plus 1000mg 20s liq augmentin pack,Antibiotic,liq,Augmentin Plus Amoxicillin Clavulanate 1000mg Syrup 20s,PHM-00333,Augmentin Plus 1000mg Syrup (20s)
+TUSR-0734,AUGMENTIN-PLUS 1000MG SYRUP LIQ 1X10 STRIP,Antibiotic,liq,Augmentin Plus Amoxicillin Clavulanate 1000mg Syrup 30s,PHM-00334,Augmentin Plus 1000mg Syrup (30s)
+TUSR-0735,agmentin plus 1000mg syrup syp,Antibiotic,syp,Augmentin Plus Amoxicillin Clavulanate 1000mg Syrup 1s,PHM-00335,Augmentin Plus 1000mg Syrup (1s)
+TUSR-0736,augmentin plus 1000mg 10s,Antibiotic,inj.,Augmentin Plus Amoxicillin Clavulanate 1000mg Injection 10s,PHM-00336,Augmentin Plus 1000mg Injection (10s)
+TUSR-0737,Augmentin / Plus - 1000mg - Injection [inj],Antibiotic,inj,Augmentin Plus Amoxicillin Clavulanate 1000mg Injection 15s,PHM-00337,Augmentin Plus 1000mg Injection (15s)
+TUSR-0738,inj. augmentin plus 1000mg 20s,Antibiotic,inj.,Augmentin Plus Amoxicillin Clavulanate 1000mg Injection 20s,PHM-00338,Augmentin Plus 1000mg Injection (20s)
+TUSR-0739,Plus 1000mg 30s inj. augmentin (b2b),Antibiotic,inj.,Augmentin Plus Amoxicillin Clavulanate 1000mg Injection 30s,PHM-00339,Augmentin Plus 1000mg Injection (30s)
+TUSR-0740,AUGMENTIN-PLUS 1000MG INJECTION INJ 1X10 STRIP,Antibiotic,inj,Augmentin Plus Amoxicillin Clavulanate 1000mg Injection 1s,PHM-00340,Augmentin Plus 1000mg Injection (1s)
+TUSR-0741,azthral plus 500mg tablet tab.,Antibiotic,tab.,Azithral Plus Azithromycin 500mg Tablet 10s,PHM-00341,Azithral Plus 500mg Tablet (10s)
+TUSR-0742,azithral plus 500mg 15s,Antibiotic,tbl,Azithral Plus Azithromycin 500mg Tablet 15s,PHM-00342,Azithral Plus 500mg Tablet (15s)
+TUSR-0743,Azithral / Plus - 500mg - Tablet [tab],Antibiotic,tab,Azithral Plus Azithromycin 500mg Tablet 20s,PHM-00343,Azithral Plus 500mg Tablet (20s)
+TUSR-0744,tbl azithral plus 500mg 30s,Antibiotic,tbl,Azithral Plus Azithromycin 500mg Tablet 30s,PHM-00344,Azithral Plus 500mg Tablet (30s)
+TUSR-0745,Plus 500mg 1s tab. azithral box,Antibiotic,tab.,Azithral Plus Azithromycin 500mg Tablet 1s,PHM-00345,Azithral Plus 500mg Tablet (1s)
+TUSR-0746,AZITHRAL-PLUS 500MG SYRUP SYP 1X10 STRIP,Antibiotic,syp,Azithral Plus Azithromycin 500mg Syrup 10s,PHM-00346,Azithral Plus 500mg Syrup (10s)
+TUSR-0747,azthral plus 500mg syrup syr,Antibiotic,syr,Azithral Plus Azithromycin 500mg Syrup 15s,PHM-00347,Azithral Plus 500mg Syrup (15s)
+TUSR-0748,azithral plus 500mg 20s,Antibiotic,syrup,Azithral Plus Azithromycin 500mg Syrup 20s,PHM-00348,Azithral Plus 500mg Syrup (20s)
+TUSR-0749,Azithral / Plus - 500mg - Syrup [liq],Antibiotic,liq,Azithral Plus Azithromycin 500mg Syrup 30s,PHM-00349,Azithral Plus 500mg Syrup (30s)
+TUSR-0750,liq azithral plus 500mg 1s,Antibiotic,liq,Azithral Plus Azithromycin 500mg Syrup 1s,PHM-00350,Azithral Plus 500mg Syrup (1s)
+TUSR-0751,Plus 500mg 10s cap azithral strip,Antibiotic,cap,Azithral Plus Azithromycin 500mg Capsule 10s,PHM-00351,Azithral Plus 500mg Capsule (10s)
+TUSR-0752,AZITHRAL-PLUS 500MG CAPSULE CAPSULE 1X10 STRIP,Antibiotic,capsule,Azithral Plus Azithromycin 500mg Capsule 15s,PHM-00352,Azithral Plus 500mg Capsule (15s)
+TUSR-0753,azthral plus 500mg capsule caps,Antibiotic,caps,Azithral Plus Azithromycin 500mg Capsule 20s,PHM-00353,Azithral Plus 500mg Capsule (20s)
+TUSR-0754,azithral plus 500mg 30s,Antibiotic,capsule,Azithral Plus Azithromycin 500mg Capsule 30s,PHM-00354,Azithral Plus 500mg Capsule (30s)
+TUSR-0755,Azithral / Plus - 500mg - Capsule [cap.],Antibiotic,cap.,Azithral Plus Azithromycin 500mg Capsule 1s,PHM-00355,Azithral Plus 500mg Capsule (1s)
+TUSR-0756,tab. azithral plus 250mg 10s,Antibiotic,tab.,Azithral Plus Azithromycin 250mg Tablet 10s,PHM-00356,Azithral Plus 250mg Tablet (10s)
+TUSR-0757,Plus 250mg 15s tab azithral,Antibiotic,tab,Azithral Plus Azithromycin 250mg Tablet 15s,PHM-00357,Azithral Plus 250mg Tablet (15s)
+TUSR-0758,AZITHRAL-PLUS 250MG TABLET TBL 1X10 STRIP,Antibiotic,tbl,Azithral Plus Azithromycin 250mg Tablet 20s,PHM-00358,Azithral Plus 250mg Tablet (20s)
+TUSR-0759,azthral plus 250mg tablet tabs,Antibiotic,tabs,Azithral Plus Azithromycin 250mg Tablet 30s,PHM-00359,Azithral Plus 250mg Tablet (30s)
+TUSR-0760,azithral plus 250mg 1s,Antibiotic,tabs,Azithral Plus Azithromycin 250mg Tablet 1s,PHM-00360,Azithral Plus 250mg Tablet (1s)
+TUSR-0761,Azithral / Plus - 250mg - Syrup [syrup],Antibiotic,syrup,Azithral Plus Azithromycin 250mg Syrup 10s,PHM-00361,Azithral Plus 250mg Syrup (10s)
+TUSR-0762,syp azithral plus 250mg 15s,Antibiotic,syp,Azithral Plus Azithromycin 250mg Syrup 15s,PHM-00362,Azithral Plus 250mg Syrup (15s)
+TUSR-0763,Plus 250mg 20s liq azithral 10s,Antibiotic,liq,Azithral Plus Azithromycin 250mg Syrup 20s,PHM-00363,Azithral Plus 250mg Syrup (20s)
+TUSR-0764,AZITHRAL-PLUS 250MG SYRUP SYR 1X10 STRIP,Antibiotic,syr,Azithral Plus Azithromycin 250mg Syrup 30s,PHM-00364,Azithral Plus 250mg Syrup (30s)
+TUSR-0765,azthral plus 250mg syrup syp,Antibiotic,syp,Azithral Plus Azithromycin 250mg Syrup 1s,PHM-00365,Azithral Plus 250mg Syrup (1s)
+TUSR-0766,azithral plus 250mg 10s,Antibiotic,cap.,Azithral Plus Azithromycin 250mg Capsule 10s,PHM-00366,Azithral Plus 250mg Capsule (10s)
+TUSR-0767,Azithral / Plus - 250mg - Capsule [cap],Antibiotic,cap,Azithral Plus Azithromycin 250mg Capsule 15s,PHM-00367,Azithral Plus 250mg Capsule (15s)
+TUSR-0768,caps azithral plus 250mg 20s,Antibiotic,caps,Azithral Plus Azithromycin 250mg Capsule 20s,PHM-00368,Azithral Plus 250mg Capsule (20s)
+TUSR-0769,Plus 250mg 30s cap. azithral pack,Antibiotic,cap.,Azithral Plus Azithromycin 250mg Capsule 30s,PHM-00369,Azithral Plus 250mg Capsule (30s)
+TUSR-0770,AZITHRAL-PLUS 250MG CAPSULE CAPSULE 1X10 STRIP,Antibiotic,capsule,Azithral Plus Azithromycin 250mg Capsule 1s,PHM-00370,Azithral Plus 250mg Capsule (1s)
+TUSR-0771,azthral plus 200mg tablet tab.,Antibiotic,tab.,Azithral Plus Azithromycin 200mg Tablet 10s,PHM-00371,Azithral Plus 200mg Tablet (10s)
+TUSR-0772,azithral plus 200mg 15s,Antibiotic,tab.,Azithral Plus Azithromycin 200mg Tablet 15s,PHM-00372,Azithral Plus 200mg Tablet (15s)
+TUSR-0773,Azithral / Plus - 200mg - Tablet [tab.],Antibiotic,tab.,Azithral Plus Azithromycin 200mg Tablet 20s,PHM-00373,Azithral Plus 200mg Tablet (20s)
+TUSR-0774,tabs azithral plus 200mg 30s,Antibiotic,tabs,Azithral Plus Azithromycin 200mg Tablet 30s,PHM-00374,Azithral Plus 200mg Tablet (30s)
+TUSR-0775,Plus 200mg 1s tab. azithral 1x10,Antibiotic,tab.,Azithral Plus Azithromycin 200mg Tablet 1s,PHM-00375,Azithral Plus 200mg Tablet (1s)
+TUSR-0776,AZITHRAL-PLUS 200MG SYRUP LIQ 1X10 STRIP,Antibiotic,liq,Azithral Plus Azithromycin 200mg Syrup 10s,PHM-00376,Azithral Plus 200mg Syrup (10s)
+TUSR-0777,azthral plus 200mg syrup syr,Antibiotic,syr,Azithral Plus Azithromycin 200mg Syrup 15s,PHM-00377,Azithral Plus 200mg Syrup (15s)
+TUSR-0778,azithral plus 200mg 20s,Antibiotic,syr,Azithral Plus Azithromycin 200mg Syrup 20s,PHM-00378,Azithral Plus 200mg Syrup (20s)
+TUSR-0779,Azithral / Plus - 200mg - Syrup [syp],Antibiotic,syp,Azithral Plus Azithromycin 200mg Syrup 30s,PHM-00379,Azithral Plus 200mg Syrup (30s)
+TUSR-0780,syrup azithral plus 200mg 1s,Antibiotic,syrup,Azithral Plus Azithromycin 200mg Syrup 1s,PHM-00380,Azithral Plus 200mg Syrup (1s)
+TUSR-0781,Plus 200mg 10s cap. azithral (b2b),Antibiotic,cap.,Azithral Plus Azithromycin 200mg Capsule 10s,PHM-00381,Azithral Plus 200mg Capsule (10s)
+TUSR-0782,AZITHRAL-PLUS 200MG CAPSULE CAPSULE 1X10 STRIP,Antibiotic,capsule,Azithral Plus Azithromycin 200mg Capsule 15s,PHM-00382,Azithral Plus 200mg Capsule (15s)
+TUSR-0783,azthral plus 200mg capsule cap,Antibiotic,cap,Azithral Plus Azithromycin 200mg Capsule 20s,PHM-00383,Azithral Plus 200mg Capsule (20s)
+TUSR-0784,azithral plus 200mg 30s,Antibiotic,capsule,Azithral Plus Azithromycin 200mg Capsule 30s,PHM-00384,Azithral Plus 200mg Capsule (30s)
+TUSR-0785,Azithral / Plus - 200mg - Capsule [capsule],Antibiotic,capsule,Azithral Plus Azithromycin 200mg Capsule 1s,PHM-00385,Azithral Plus 200mg Capsule (1s)
+TUSR-0786,cap. pan-d plus 40mg 10s,Gastro,cap.,Pan-D Plus Pantoprazole Domperidone 40mg Capsule 10s,PHM-00386,Pan-D Plus 40mg Capsule (10s)
+TUSR-0787,Plus 40mg 15s caps pan-d,Gastro,caps,Pan-D Plus Pantoprazole Domperidone 40mg Capsule 15s,PHM-00387,Pan-D Plus 40mg Capsule (15s)
+TUSR-0788,PAN-D-PLUS 40MG CAPSULE CAP. 1X10 STRIP,Gastro,cap.,Pan-D Plus Pantoprazole Domperidone 40mg Capsule 20s,PHM-00388,Pan-D Plus 40mg Capsule (20s)
+TUSR-0789,pn-d plus 40mg capsule capsule,Gastro,capsule,Pan-D Plus Pantoprazole Domperidone 40mg Capsule 30s,PHM-00389,Pan-D Plus 40mg Capsule (30s)
+TUSR-0790,pan-d plus 40mg 1s,Gastro,capsule,Pan-D Plus Pantoprazole Domperidone 40mg Capsule 1s,PHM-00390,Pan-D Plus 40mg Capsule (1s)
+TUSR-0791,Pan-D / Plus - 40mg - Tablet [tbl],Gastro,tbl,Pan-D Plus Pantoprazole Domperidone 40mg Tablet 10s,PHM-00391,Pan-D Plus 40mg Tablet (10s)
+TUSR-0792,tbl pan-d plus 40mg 15s,Gastro,tbl,Pan-D Plus Pantoprazole Domperidone 40mg Tablet 15s,PHM-00392,Pan-D Plus 40mg Tablet (15s)
+TUSR-0793,Plus 40mg 20s tab. pan-d,Gastro,tab.,Pan-D Plus Pantoprazole Domperidone 40mg Tablet 20s,PHM-00393,Pan-D Plus 40mg Tablet (20s)
+TUSR-0794,PAN-D-PLUS 40MG TABLET TABLET 1X10 STRIP,Gastro,tablet,Pan-D Plus Pantoprazole Domperidone 40mg Tablet 30s,PHM-00394,Pan-D Plus 40mg Tablet (30s)
+TUSR-0795,pn-d plus 40mg tablet tabs,Gastro,tabs,Pan-D Plus Pantoprazole Domperidone 40mg Tablet 1s,PHM-00395,Pan-D Plus 40mg Tablet (1s)
+TUSR-0796,pan-d plus 20mg 10s,Gastro,caps,Pan-D Plus Pantoprazole Domperidone 20mg Capsule 10s,PHM-00396,Pan-D Plus 20mg Capsule (10s)
+TUSR-0797,Pan-D / Plus - 20mg - Capsule [cap.],Gastro,cap.,Pan-D Plus Pantoprazole Domperidone 20mg Capsule 15s,PHM-00397,Pan-D Plus 20mg Capsule (15s)
+TUSR-0798,caps pan-d plus 20mg 20s,Gastro,caps,Pan-D Plus Pantoprazole Domperidone 20mg Capsule 20s,PHM-00398,Pan-D Plus 20mg Capsule (20s)
+TUSR-0799,Plus 20mg 30s cap. pan-d,Gastro,cap.,Pan-D Plus Pantoprazole Domperidone 20mg Capsule 30s,PHM-00399,Pan-D Plus 20mg Capsule (30s)
+TUSR-0800,PAN-D-PLUS 20MG CAPSULE CAPSULE 1X10 STRIP,Gastro,capsule,Pan-D Plus Pantoprazole Domperidone 20mg Capsule 1s,PHM-00400,Pan-D Plus 20mg Capsule (1s)
+TUSR-0801,dolo 650mg tab.,Analgesic,tab.,Dolo Paracetamol 650mg Tablet,PHM-00001,Dolo 650mg Tablet
+TUSR-0802,dolo 650mg,Analgesic,syp,Dolo Paracetamol 650mg Suspension,PHM-00002,Dolo 650mg Suspension
+TUSR-0803,Dolo / 650mg [drops],Analgesic,drops,Dolo Paracetamol 650mg Drops,PHM-00003,Dolo 650mg Drops
+TUSR-0804,tab. dolo 500mg,Analgesic,tab.,Dolo Paracetamol 500mg Tablet,PHM-00004,Dolo 500mg Tablet
+TUSR-0805,500mg syp dolo 1x10,Analgesic,syp,Dolo Paracetamol 500mg Suspension,PHM-00005,Dolo 500mg Suspension
+TUSR-0806,DOLO-500MG DROPS 1X10 STRIP,Analgesic,drops,Dolo Paracetamol 500mg Drops,PHM-00006,Dolo 500mg Drops
+TUSR-0807,dolo 1000mg tab,Analgesic,tab,Dolo Paracetamol 1000mg Tablet,PHM-00007,Dolo 1000mg Tablet
+TUSR-0808,dolo 1000mg,Analgesic,susp,Dolo Paracetamol 1000mg Suspension,PHM-00008,Dolo 1000mg Suspension
+TUSR-0809,Dolo / 1000mg [drop],Analgesic,drop,Dolo Paracetamol 1000mg Drops,PHM-00009,Dolo 1000mg Drops
+TUSR-0810,tbl crocin 500mg,Analgesic,tbl,Crocin Paracetamol 500mg Tablet,PHM-00010,Crocin 500mg Tablet
+TUSR-0811,500mg syrup crocin 10s,Analgesic,syrup,Crocin Paracetamol 500mg Syrup,PHM-00011,Crocin 500mg Syrup
+TUSR-0812,CROCIN-500MG DROPS 1X10 STRIP,Analgesic,drops,Crocin Paracetamol 500mg Drops,PHM-00012,Crocin 500mg Drops
+TUSR-0813,crcin 650mg tab,Analgesic,tab,Crocin Paracetamol 650mg Tablet,PHM-00013,Crocin 650mg Tablet
+TUSR-0814,crocin 650mg,Analgesic,liq,Crocin Paracetamol 650mg Syrup,PHM-00014,Crocin 650mg Syrup
+TUSR-0815,Crocin / 650mg [drp],Analgesic,drp,Crocin Paracetamol 650mg Drops,PHM-00015,Crocin 650mg Drops
+TUSR-0816,tabs crocin 240mg,Analgesic,tabs,Crocin Paracetamol 240mg Tablet,PHM-00016,Crocin 240mg Tablet
+TUSR-0817,240mg liq crocin 1x10,Analgesic,liq,Crocin Paracetamol 240mg Syrup,PHM-00017,Crocin 240mg Syrup
+TUSR-0818,CROCIN-240MG DRP 1X10 STRIP,Analgesic,drp,Crocin Paracetamol 240mg Drops,PHM-00018,Crocin 240mg Drops
+TUSR-0819,clpol 500mg tab.,Analgesic,tab.,Calpol Paracetamol 500mg Tablet,PHM-00019,Calpol 500mg Tablet
+TUSR-0820,calpol 500mg,Analgesic,syrup,Calpol Paracetamol 500mg Syrup,PHM-00020,Calpol 500mg Syrup
+TUSR-0821,Calpol / 500mg [drops],Analgesic,drops,Calpol Paracetamol 500mg Drops,PHM-00021,Calpol 500mg Drops
+TUSR-0822,tbl calpol 650mg,Analgesic,tbl,Calpol Paracetamol 650mg Tablet,PHM-00022,Calpol 650mg Tablet
+TUSR-0823,650mg liq calpol 10s,Analgesic,liq,Calpol Paracetamol 650mg Syrup,PHM-00023,Calpol 650mg Syrup
+TUSR-0824,CALPOL-650MG DROPS 1X10 STRIP,Analgesic,drops,Calpol Paracetamol 650mg Drops,PHM-00024,Calpol 650mg Drops
+TUSR-0825,clpol 250mg tbl,Analgesic,tbl,Calpol Paracetamol 250mg Tablet,PHM-00025,Calpol 250mg Tablet
+TUSR-0826,calpol 250mg,Analgesic,liq,Calpol Paracetamol 250mg Syrup,PHM-00026,Calpol 250mg Syrup
+TUSR-0827,Calpol / 250mg [drops],Analgesic,drops,Calpol Paracetamol 250mg Drops,PHM-00027,Calpol 250mg Drops
+TUSR-0828,tab. augmentin 625mg,Antibiotic,tab.,Augmentin Amoxicillin Clavulanate 625mg Tablet,PHM-00028,Augmentin 625mg Tablet
+TUSR-0829,625mg syp augmentin 10s,Antibiotic,syp,Augmentin Amoxicillin Clavulanate 625mg Syrup,PHM-00029,Augmentin 625mg Syrup
+TUSR-0830,AUGMENTIN-625MG INJ 1X10 STRIP,Antibiotic,inj,Augmentin Amoxicillin Clavulanate 625mg Injection,PHM-00030,Augmentin 625mg Injection
+TUSR-0831,agmentin 375mg tablet,Antibiotic,tablet,Augmentin Amoxicillin Clavulanate 375mg Tablet,PHM-00031,Augmentin 375mg Tablet
+TUSR-0832,augmentin 375mg,Antibiotic,syr,Augmentin Amoxicillin Clavulanate 375mg Syrup,PHM-00032,Augmentin 375mg Syrup
+TUSR-0833,Augmentin / 375mg [injection],Antibiotic,injection,Augmentin Amoxicillin Clavulanate 375mg Injection,PHM-00033,Augmentin 375mg Injection
+TUSR-0834,tab augmentin 1000mg,Antibiotic,tab,Augmentin Amoxicillin Clavulanate 1000mg Tablet,PHM-00034,Augmentin 1000mg Tablet
+TUSR-0835,1000mg liq augmentin 10s,Antibiotic,liq,Augmentin Amoxicillin Clavulanate 1000mg Syrup,PHM-00035,Augmentin 1000mg Syrup
+TUSR-0836,AUGMENTIN-1000MG INJECTION 1X10 STRIP,Antibiotic,injection,Augmentin Amoxicillin Clavulanate 1000mg Injection,PHM-00036,Augmentin 1000mg Injection
+TUSR-0837,azthral 500mg tab,Antibiotic,tab,Azithral Azithromycin 500mg Tablet,PHM-00037,Azithral 500mg Tablet
+TUSR-0838,azithral 500mg,Antibiotic,liq,Azithral Azithromycin 500mg Syrup,PHM-00038,Azithral 500mg Syrup
+TUSR-0839,Azithral / 500mg [caps],Antibiotic,caps,Azithral Azithromycin 500mg Capsule,PHM-00039,Azithral 500mg Capsule
+TUSR-0840,tablet azithral 250mg,Antibiotic,tablet,Azithral Azithromycin 250mg Tablet,PHM-00040,Azithral 250mg Tablet
+TUSR-0841,250mg syp azithral,Antibiotic,syp,Azithral Azithromycin 250mg Syrup,PHM-00041,Azithral 250mg Syrup
+TUSR-0842,AZITHRAL-250MG CAPSULE 1X10 STRIP,Antibiotic,capsule,Azithral Azithromycin 250mg Capsule,PHM-00042,Azithral 250mg Capsule
+TUSR-0843,azthral 200mg tab,Antibiotic,tab,Azithral Azithromycin 200mg Tablet,PHM-00043,Azithral 200mg Tablet
+TUSR-0844,azithral 200mg,Antibiotic,syrup,Azithral Azithromycin 200mg Syrup,PHM-00044,Azithral 200mg Syrup
+TUSR-0845,Azithral / 200mg [capsule],Antibiotic,capsule,Azithral Azithromycin 200mg Capsule,PHM-00045,Azithral 200mg Capsule
+TUSR-0846,capsule pan-d 40mg,Gastro,capsule,Pan-D Pantoprazole Domperidone 40mg Capsule,PHM-00046,Pan-D 40mg Capsule
+TUSR-0847,40mg tab. pan-d 1x10,Gastro,tab.,Pan-D Pantoprazole Domperidone 40mg Tablet,PHM-00047,Pan-D 40mg Tablet
+TUSR-0848,PAN-D-20MG CAPS 1X10 STRIP,Gastro,caps,Pan-D Pantoprazole Domperidone 20mg Capsule,PHM-00048,Pan-D 20mg Capsule
+TUSR-0849,pn-d 20mg tbl,Gastro,tbl,Pan-D Pantoprazole Domperidone 20mg Tablet,PHM-00049,Pan-D 20mg Tablet
+TUSR-0850,pantocid 40mg,Gastro,tab.,Pantocid Pantoprazole 40mg Tablet,PHM-00050,Pantocid 40mg Tablet
+TUSR-0851,Pantocid / 40mg [caps],Gastro,caps,Pantocid Pantoprazole 40mg Capsule,PHM-00051,Pantocid 40mg Capsule
+TUSR-0852,inj pantocid 40mg,Gastro,inj,Pantocid Pantoprazole 40mg Injection,PHM-00052,Pantocid 40mg Injection
+TUSR-0853,20mg tabs pantocid 10s,Gastro,tabs,Pantocid Pantoprazole 20mg Tablet,PHM-00053,Pantocid 20mg Tablet
+TUSR-0854,PANTOCID-20MG CAP. 1X10 STRIP,Gastro,cap.,Pantocid Pantoprazole 20mg Capsule,PHM-00054,Pantocid 20mg Capsule
+TUSR-0855,pntocid 20mg injection,Gastro,injection,Pantocid Pantoprazole 20mg Injection,PHM-00055,Pantocid 20mg Injection
+TUSR-0856,pantocid 80mg,Gastro,tabs,Pantocid Pantoprazole 80mg Tablet,PHM-00056,Pantocid 80mg Tablet
+TUSR-0857,Pantocid / 80mg [cap.],Gastro,cap.,Pantocid Pantoprazole 80mg Capsule,PHM-00057,Pantocid 80mg Capsule
+TUSR-0858,injection pantocid 80mg,Gastro,injection,Pantocid Pantoprazole 80mg Injection,PHM-00058,Pantocid 80mg Injection
+TUSR-0859,500mg tabs shelcal strip,Supplement,tabs,Shelcal Calcium Vitamin D3 500mg Tablet,PHM-00059,Shelcal 500mg Tablet
+TUSR-0860,SHELCAL-500MG LIQ 1X10 STRIP,Supplement,liq,Shelcal Calcium Vitamin D3 500mg Syrup,PHM-00060,Shelcal 500mg Syrup
+TUSR-0861,shlcal 250mg tablet,Supplement,tablet,Shelcal Calcium Vitamin D3 250mg Tablet,PHM-00061,Shelcal 250mg Tablet
+TUSR-0862,shelcal 250mg,Supplement,liq,Shelcal Calcium Vitamin D3 250mg Syrup,PHM-00062,Shelcal 250mg Syrup
+TUSR-0863,Montair / 10mg [tablet],Respiratory,tablet,Montair Montelukast 10mg Tablet,PHM-00063,Montair 10mg Tablet
+TUSR-0864,syp montair 10mg,Respiratory,syp,Montair Montelukast 10mg Syrup,PHM-00064,Montair 10mg Syrup
+TUSR-0865,5mg tab. montair pack,Respiratory,tab.,Montair Montelukast 5mg Tablet,PHM-00065,Montair 5mg Tablet
+TUSR-0866,MONTAIR-5MG SYR 1X10 STRIP,Respiratory,syr,Montair Montelukast 5mg Syrup,PHM-00066,Montair 5mg Syrup
+TUSR-0867,mntair 4mg tab,Respiratory,tab,Montair Montelukast 4mg Tablet,PHM-00067,Montair 4mg Tablet
+TUSR-0868,montair 4mg,Respiratory,liq,Montair Montelukast 4mg Syrup,PHM-00068,Montair 4mg Syrup
+TUSR-0869,Allegra / 120mg [tablet],Antihistamine,tablet,Allegra Fexofenadine 120mg Tablet,PHM-00069,Allegra 120mg Tablet
+TUSR-0870,syp allegra 120mg,Antihistamine,syp,Allegra Fexofenadine 120mg Suspension,PHM-00070,Allegra 120mg Suspension
+TUSR-0871,180mg tablet allegra box,Antihistamine,tablet,Allegra Fexofenadine 180mg Tablet,PHM-00071,Allegra 180mg Tablet
+TUSR-0872,ALLEGRA-180MG SYP 1X10 STRIP,Antihistamine,syp,Allegra Fexofenadine 180mg Suspension,PHM-00072,Allegra 180mg Suspension
+TUSR-0873,allgra 30mg tablet,Antihistamine,tablet,Allegra Fexofenadine 30mg Tablet,PHM-00073,Allegra 30mg Tablet
+TUSR-0874,allegra 30mg,Antihistamine,suspension,Allegra Fexofenadine 30mg Suspension,PHM-00074,Allegra 30mg Suspension
+TUSR-0875,Glycomet / 500mg [tablet],Diabetes,tablet,Glycomet Metformin 500mg Tablet,PHM-00075,Glycomet 500mg Tablet
+TUSR-0876,caps glycomet 500mg,Diabetes,caps,Glycomet Metformin 500mg Capsule,PHM-00076,Glycomet 500mg Capsule
+TUSR-0877,850mg tab. glycomet,Diabetes,tab.,Glycomet Metformin 850mg Tablet,PHM-00077,Glycomet 850mg Tablet
+TUSR-0878,GLYCOMET-850MG CAP 1X10 STRIP,Diabetes,cap,Glycomet Metformin 850mg Capsule,PHM-00078,Glycomet 850mg Capsule
+TUSR-0879,glycmet 1000mg tabs,Diabetes,tabs,Glycomet Metformin 1000mg Tablet,PHM-00079,Glycomet 1000mg Tablet
+TUSR-0880,glycomet 1000mg,Diabetes,cap.,Glycomet Metformin 1000mg Capsule,PHM-00080,Glycomet 1000mg Capsule
+TUSR-0881,Atorva / 10mg [tbl],Cardiac,tbl,Atorva Atorvastatin 10mg Tablet,PHM-00081,Atorva 10mg Tablet
+TUSR-0882,capsule atorva 10mg,Cardiac,capsule,Atorva Atorvastatin 10mg Capsule,PHM-00082,Atorva 10mg Capsule
+TUSR-0883,20mg tbl atorva pack,Cardiac,tbl,Atorva Atorvastatin 20mg Tablet,PHM-00083,Atorva 20mg Tablet
+TUSR-0884,ATORVA-20MG CAPSULE 1X10 STRIP,Cardiac,capsule,Atorva Atorvastatin 20mg Capsule,PHM-00084,Atorva 20mg Capsule
+TUSR-0885,atrva 40mg tab,Cardiac,tab,Atorva Atorvastatin 40mg Tablet,PHM-00085,Atorva 40mg Tablet
+TUSR-0886,atorva 40mg,Cardiac,cap.,Atorva Atorvastatin 40mg Capsule,PHM-00086,Atorva 40mg Capsule
+TUSR-0887,Atorva / 80mg [tablet],Cardiac,tablet,Atorva Atorvastatin 80mg Tablet,PHM-00087,Atorva 80mg Tablet
+TUSR-0888,cap atorva 80mg,Cardiac,cap,Atorva Atorvastatin 80mg Capsule,PHM-00088,Atorva 80mg Capsule
+TUSR-0889,20mg tbl telma,Cardiac,tbl,Telma Telmisartan 20mg Tablet,PHM-00089,Telma 20mg Tablet
+TUSR-0890,TELMA-40MG TBL 1X10 STRIP,Cardiac,tbl,Telma Telmisartan 40mg Tablet,PHM-00090,Telma 40mg Tablet
+TUSR-0891,tlma 80mg tab.,Cardiac,tab.,Telma Telmisartan 80mg Tablet,PHM-00091,Telma 80mg Tablet
+TUSR-0892,amlokind 5mg,Cardiac,tablet,Amlokind Amlodipine 5mg Tablet,PHM-00092,Amlokind 5mg Tablet
+TUSR-0893,Amlokind / 10mg [tabs],Cardiac,tabs,Amlokind Amlodipine 10mg Tablet,PHM-00093,Amlokind 10mg Tablet
+TUSR-0894,tbl amlokind 2.5mg,Cardiac,tbl,Amlokind Amlodipine 2.5mg Tablet,PHM-00094,Amlokind 2.5mg Tablet
+TUSR-0895,75mg tablet ecosprin strip,Cardiac,tablet,Ecosprin Aspirin 75mg Tablet,PHM-00095,Ecosprin 75mg Tablet
+TUSR-0896,ECOSPRIN-75MG CAPS 1X10 STRIP,Cardiac,caps,Ecosprin Aspirin 75mg Capsule,PHM-00096,Ecosprin 75mg Capsule
+TUSR-0897,ecsprin 150mg tbl,Cardiac,tbl,Ecosprin Aspirin 150mg Tablet,PHM-00097,Ecosprin 150mg Tablet
+TUSR-0898,ecosprin 150mg,Cardiac,capsule,Ecosprin Aspirin 150mg Capsule,PHM-00098,Ecosprin 150mg Capsule
+TUSR-0899,Ecosprin / 325mg [tabs],Cardiac,tabs,Ecosprin Aspirin 325mg Tablet,PHM-00099,Ecosprin 325mg Tablet
+TUSR-0900,cap ecosprin 325mg,Cardiac,cap,Ecosprin Aspirin 325mg Capsule,PHM-00100,Ecosprin 325mg Capsule
+TUSR-0901,25mcg tab thyronorm pack,Thyroid,tab,Thyronorm Levothyroxine 25mcg Tablet,PHM-00101,Thyronorm 25mcg Tablet
+TUSR-0902,THYRONORM-50MCG TAB. 1X10 STRIP,Thyroid,tab.,Thyronorm Levothyroxine 50mcg Tablet,PHM-00102,Thyronorm 50mcg Tablet
+TUSR-0903,thyrnorm 75mcg tab,Thyroid,tab,Thyronorm Levothyroxine 75mcg Tablet,PHM-00103,Thyronorm 75mcg Tablet
+TUSR-0904,thyronorm 100mcg,Thyroid,tbl,Thyronorm Levothyroxine 100mcg Tablet,PHM-00104,Thyronorm 100mcg Tablet
+TUSR-0905,Zincovit / 100mg [tablet],Supplement,tablet,Zincovit Multivitamin Zinc 100mg Tablet,PHM-00105,Zincovit 100mg Tablet
+TUSR-0906,syr zincovit 100mg,Supplement,syr,Zincovit Multivitamin Zinc 100mg Syrup,PHM-00106,Zincovit 100mg Syrup
+TUSR-0907,100mg drp zincovit pack,Supplement,drp,Zincovit Multivitamin Zinc 100mg Drops,PHM-00107,Zincovit 100mg Drops
+TUSR-0908,ZINCOVIT-50MG TABLET 1X10 STRIP,Supplement,tablet,Zincovit Multivitamin Zinc 50mg Tablet,PHM-00108,Zincovit 50mg Tablet
+TUSR-0909,zncovit 50mg liq,Supplement,liq,Zincovit Multivitamin Zinc 50mg Syrup,PHM-00109,Zincovit 50mg Syrup
+TUSR-0910,zincovit 50mg,Supplement,drp,Zincovit Multivitamin Zinc 50mg Drops,PHM-00110,Zincovit 50mg Drops
+TUSR-0911,Becosules / 100mg [caps],Supplement,caps,Becosules Vitamin B Complex 100mg Capsule,PHM-00111,Becosules 100mg Capsule
+TUSR-0912,syr becosules 100mg,Supplement,syr,Becosules Vitamin B Complex 100mg Syrup,PHM-00112,Becosules 100mg Syrup
+TUSR-0913,50mg capsule becosules pack,Supplement,capsule,Becosules Vitamin B Complex 50mg Capsule,PHM-00113,Becosules 50mg Capsule
+TUSR-0914,BECOSULES-50MG SYR 1X10 STRIP,Supplement,syr,Becosules Vitamin B Complex 50mg Syrup,PHM-00114,Becosules 50mg Syrup
+TUSR-0915,ascril 100ml syrup,Respiratory,syrup,Ascoril Ambroxol Terbutaline 100ml Syrup,PHM-00115,Ascoril 100ml Syrup
+TUSR-0916,ascoril 100ml,Respiratory,drops,Ascoril Ambroxol Terbutaline 100ml Drops,PHM-00116,Ascoril 100ml Drops
+TUSR-0917,Ascoril / 60ml [syrup],Respiratory,syrup,Ascoril Ambroxol Terbutaline 60ml Syrup,PHM-00117,Ascoril 60ml Syrup
+TUSR-0918,drop ascoril 60ml,Respiratory,drop,Ascoril Ambroxol Terbutaline 60ml Drops,PHM-00118,Ascoril 60ml Drops
+TUSR-0919,200ml syrup ascoril 10s,Respiratory,syrup,Ascoril Ambroxol Terbutaline 200ml Syrup,PHM-00119,Ascoril 200ml Syrup
+TUSR-0920,ASCORIL-200ML DROPS 1X10 STRIP,Respiratory,drops,Ascoril Ambroxol Terbutaline 200ml Drops,PHM-00120,Ascoril 200ml Drops
+TUSR-0921,bnadryl 100ml syp,Respiratory,syp,Benadryl Diphenhydramine 100ml Syrup,PHM-00121,Benadryl 100ml Syrup
+TUSR-0922,benadryl 100ml,Respiratory,caps,Benadryl Diphenhydramine 100ml Capsule,PHM-00122,Benadryl 100ml Capsule
+TUSR-0923,Benadryl / 150ml [syr],Respiratory,syr,Benadryl Diphenhydramine 150ml Syrup,PHM-00123,Benadryl 150ml Syrup
+TUSR-0924,cap. benadryl 150ml,Respiratory,cap.,Benadryl Diphenhydramine 150ml Capsule,PHM-00124,Benadryl 150ml Capsule
+TUSR-0925,50ml syrup benadryl 10s,Respiratory,syrup,Benadryl Diphenhydramine 50ml Syrup,PHM-00125,Benadryl 50ml Syrup
+TUSR-0926,BENADRYL-50ML CAP. 1X10 STRIP,Respiratory,cap.,Benadryl Diphenhydramine 50ml Capsule,PHM-00126,Benadryl 50ml Capsule
+TUSR-0927,vlini 30g gel,Pain Relief,gel,Volini Diclofenac 30g Gel,PHM-00127,Volini 30g Gel
+TUSR-0928,volini 30g,Pain Relief,spr,Volini Diclofenac 30g Spray,PHM-00128,Volini 30g Spray
+TUSR-0929,Volini / 75g [gel],Pain Relief,gel,Volini Diclofenac 75g Gel,PHM-00129,Volini 75g Gel
+TUSR-0930,spr volini 75g,Pain Relief,spr,Volini Diclofenac 75g Spray,PHM-00130,Volini 75g Spray
+TUSR-0931,50ml oint volini pack,Pain Relief,oint,Volini Diclofenac 50ml Gel,PHM-00131,Volini 50ml Gel
+TUSR-0932,VOLINI-50ML SPR 1X10 STRIP,Pain Relief,spr,Volini Diclofenac 50ml Spray,PHM-00132,Volini 50ml Spray
+TUSR-0933,btadine 15g cream,Antiseptic,cream,Betadine Povidone Iodine 15g Ointment,PHM-00133,Betadine 15g Ointment
+TUSR-0934,betadine 15g,Antiseptic,soln,Betadine Povidone Iodine 15g Solution,PHM-00134,Betadine 15g Solution
+TUSR-0935,Betadine / 50g [oint],Antiseptic,oint,Betadine Povidone Iodine 50g Ointment,PHM-00135,Betadine 50g Ointment
+TUSR-0936,solution betadine 50g,Antiseptic,solution,Betadine Povidone Iodine 50g Solution,PHM-00136,Betadine 50g Solution
+TUSR-0937,100ml oint betadine,Antiseptic,oint,Betadine Povidone Iodine 100ml Ointment,PHM-00137,Betadine 100ml Ointment
+TUSR-0938,BETADINE-100ML SOL 1X10 STRIP,Antiseptic,sol,Betadine Povidone Iodine 100ml Solution,PHM-00138,Betadine 100ml Solution
+TUSR-0939,cmbiflam 400mg tbl,Analgesic,tbl,Combiflam Ibuprofen Paracetamol 400mg Tablet,PHM-00139,Combiflam 400mg Tablet
+TUSR-0940,combiflam 400mg,Analgesic,syp,Combiflam Ibuprofen Paracetamol 400mg Suspension,PHM-00140,Combiflam 400mg Suspension
+TUSR-0941,Combiflam / 200mg [tablet],Analgesic,tablet,Combiflam Ibuprofen Paracetamol 200mg Tablet,PHM-00141,Combiflam 200mg Tablet
+TUSR-0942,syp combiflam 200mg,Analgesic,syp,Combiflam Ibuprofen Paracetamol 200mg Suspension,PHM-00142,Combiflam 200mg Suspension
+TUSR-0943,500mg tabs ciprofloxacin 10s,Antibiotic,tabs,Ciprofloxacin Ciplox 500mg Tablet,PHM-00143,Ciprofloxacin 500mg Tablet
+TUSR-0944,CIPROFLOXACIN-500MG DROP 1X10 STRIP,Antibiotic,drop,Ciprofloxacin Ciplox 500mg Drops,PHM-00144,Ciprofloxacin 500mg Drops
+TUSR-0945,cprofloxacin 500mg inj.,Antibiotic,inj.,Ciprofloxacin Ciplox 500mg Injection,PHM-00145,Ciprofloxacin 500mg Injection
+TUSR-0946,ciprofloxacin 250mg,Antibiotic,tablet,Ciprofloxacin Ciplox 250mg Tablet,PHM-00146,Ciprofloxacin 250mg Tablet
+TUSR-0947,Ciprofloxacin / 250mg [drop],Antibiotic,drop,Ciprofloxacin Ciplox 250mg Drops,PHM-00147,Ciprofloxacin 250mg Drops
+TUSR-0948,inj. ciprofloxacin 250mg,Antibiotic,inj.,Ciprofloxacin Ciplox 250mg Injection,PHM-00148,Ciprofloxacin 250mg Injection
+TUSR-0949,750mg tab ciprofloxacin 1x10,Antibiotic,tab,Ciprofloxacin Ciplox 750mg Tablet,PHM-00149,Ciprofloxacin 750mg Tablet
+TUSR-0950,CIPROFLOXACIN-750MG DRP 1X10 STRIP,Antibiotic,drp,Ciprofloxacin Ciplox 750mg Drops,PHM-00150,Ciprofloxacin 750mg Drops
+TUSR-0951,cprofloxacin 750mg inj,Antibiotic,inj,Ciprofloxacin Ciplox 750mg Injection,PHM-00151,Ciprofloxacin 750mg Injection
+TUSR-0952,taxim-o 200mg,Antibiotic,tablet,Taxim-O Cefixime 200mg Tablet,PHM-00152,Taxim-O 200mg Tablet
+TUSR-0953,Taxim-O / 200mg [liq],Antibiotic,liq,Taxim-O Cefixime 200mg Syrup,PHM-00153,Taxim-O 200mg Syrup
+TUSR-0954,drp taxim-o 200mg,Antibiotic,drp,Taxim-O Cefixime 200mg Drops,PHM-00154,Taxim-O 200mg Drops
+TUSR-0955,100mg tab taxim-o strip,Antibiotic,tab,Taxim-O Cefixime 100mg Tablet,PHM-00155,Taxim-O 100mg Tablet
+TUSR-0956,TAXIM-O-100MG SYR 1X10 STRIP,Antibiotic,syr,Taxim-O Cefixime 100mg Syrup,PHM-00156,Taxim-O 100mg Syrup
+TUSR-0957,txim-o 100mg drops,Antibiotic,drops,Taxim-O Cefixime 100mg Drops,PHM-00157,Taxim-O 100mg Drops
+TUSR-0958,taxim-o 50mg,Antibiotic,tab.,Taxim-O Cefixime 50mg Tablet,PHM-00158,Taxim-O 50mg Tablet
+TUSR-0959,Taxim-O / 50mg [syrup],Antibiotic,syrup,Taxim-O Cefixime 50mg Syrup,PHM-00159,Taxim-O 50mg Syrup
+TUSR-0960,drop taxim-o 50mg,Antibiotic,drop,Taxim-O Cefixime 50mg Drops,PHM-00160,Taxim-O 50mg Drops
+TUSR-0961,Plus 650mg 10s tbl dolo box,Analgesic,tbl,Dolo Plus Paracetamol 650mg Tablet 10s,PHM-00161,Dolo Plus 650mg Tablet (10s)
+TUSR-0962,DOLO-PLUS 650MG TABLET TBL 1X10 STRIP,Analgesic,tbl,Dolo Plus Paracetamol 650mg Tablet 15s,PHM-00162,Dolo Plus 650mg Tablet (15s)
+TUSR-0963,dolo plus 650mg tablet tabs,Analgesic,tabs,Dolo Plus Paracetamol 650mg Tablet 20s,PHM-00163,Dolo Plus 650mg Tablet (20s)
+TUSR-0964,dolo plus 650mg 30s,Analgesic,tab.,Dolo Plus Paracetamol 650mg Tablet 30s,PHM-00164,Dolo Plus 650mg Tablet (30s)
+TUSR-0965,Dolo / Plus - 650mg - Tablet [tab],Analgesic,tab,Dolo Plus Paracetamol 650mg Tablet 1s,PHM-00165,Dolo Plus 650mg Tablet (1s)
+TUSR-0966,suspension dolo plus 650mg 10s,Analgesic,suspension,Dolo Plus Paracetamol 650mg Suspension 10s,PHM-00166,Dolo Plus 650mg Suspension (10s)
+TUSR-0967,Plus 650mg 15s syp dolo box,Analgesic,syp,Dolo Plus Paracetamol 650mg Suspension 15s,PHM-00167,Dolo Plus 650mg Suspension (15s)
+TUSR-0968,DOLO-PLUS 650MG SUSPENSION SUSPENSION 1X10 STRIP,Analgesic,suspension,Dolo Plus Paracetamol 650mg Suspension 20s,PHM-00168,Dolo Plus 650mg Suspension (20s)
+TUSR-0969,dolo plus 650mg suspension susp,Analgesic,susp,Dolo Plus Paracetamol 650mg Suspension 30s,PHM-00169,Dolo Plus 650mg Suspension (30s)
+TUSR-0970,dolo plus 650mg 1s,Analgesic,syp,Dolo Plus Paracetamol 650mg Suspension 1s,PHM-00170,Dolo Plus 650mg Suspension (1s)
+TUSR-0971,Dolo / Plus - 650mg - Drops [drops],Analgesic,drops,Dolo Plus Paracetamol 650mg Drops 10s,PHM-00171,Dolo Plus 650mg Drops (10s)
+TUSR-0972,drp dolo plus 650mg 15s,Analgesic,drp,Dolo Plus Paracetamol 650mg Drops 15s,PHM-00172,Dolo Plus 650mg Drops (15s)
+TUSR-0973,Plus 650mg 20s drops dolo,Analgesic,drops,Dolo Plus Paracetamol 650mg Drops 20s,PHM-00173,Dolo Plus 650mg Drops (20s)
+TUSR-0974,DOLO-PLUS 650MG DROPS DRP 1X10 STRIP,Analgesic,drp,Dolo Plus Paracetamol 650mg Drops 30s,PHM-00174,Dolo Plus 650mg Drops (30s)
+TUSR-0975,dolo plus 650mg drops drops,Analgesic,drops,Dolo Plus Paracetamol 650mg Drops 1s,PHM-00175,Dolo Plus 650mg Drops (1s)
+TUSR-0976,dolo plus 500mg 10s,Analgesic,tab,Dolo Plus Paracetamol 500mg Tablet 10s,PHM-00176,Dolo Plus 500mg Tablet (10s)
+TUSR-0977,Dolo / Plus - 500mg - Tablet [tablet],Analgesic,tablet,Dolo Plus Paracetamol 500mg Tablet 15s,PHM-00177,Dolo Plus 500mg Tablet (15s)
+TUSR-0978,tbl dolo plus 500mg 20s,Analgesic,tbl,Dolo Plus Paracetamol 500mg Tablet 20s,PHM-00178,Dolo Plus 500mg Tablet (20s)
+TUSR-0979,Plus 500mg 30s tablet dolo,Analgesic,tablet,Dolo Plus Paracetamol 500mg Tablet 30s,PHM-00179,Dolo Plus 500mg Tablet (30s)
+TUSR-0980,DOLO-PLUS 500MG TABLET TAB. 1X10 STRIP,Analgesic,tab.,Dolo Plus Paracetamol 500mg Tablet 1s,PHM-00180,Dolo Plus 500mg Tablet (1s)
+TUSR-0981,dolo plus 500mg suspension suspension,Analgesic,suspension,Dolo Plus Paracetamol 500mg Suspension 10s,PHM-00181,Dolo Plus 500mg Suspension (10s)
+TUSR-0982,dolo plus 500mg 15s,Analgesic,susp,Dolo Plus Paracetamol 500mg Suspension 15s,PHM-00182,Dolo Plus 500mg Suspension (15s)
+TUSR-0983,Dolo / Plus - 500mg - Suspension [susp],Analgesic,susp,Dolo Plus Paracetamol 500mg Suspension 20s,PHM-00183,Dolo Plus 500mg Suspension (20s)
+TUSR-0984,suspension dolo plus 500mg 30s,Analgesic,suspension,Dolo Plus Paracetamol 500mg Suspension 30s,PHM-00184,Dolo Plus 500mg Suspension (30s)
+TUSR-0985,Plus 500mg 1s susp dolo strip,Analgesic,susp,Dolo Plus Paracetamol 500mg Suspension 1s,PHM-00185,Dolo Plus 500mg Suspension (1s)
+TUSR-0986,DOLO-PLUS 500MG DROPS DROP 1X10 STRIP,Analgesic,drop,Dolo Plus Paracetamol 500mg Drops 10s,PHM-00186,Dolo Plus 500mg Drops (10s)
+TUSR-0987,dolo plus 500mg drops drop,Analgesic,drop,Dolo Plus Paracetamol 500mg Drops 15s,PHM-00187,Dolo Plus 500mg Drops (15s)
+TUSR-0988,dolo plus 500mg 20s,Analgesic,drop,Dolo Plus Paracetamol 500mg Drops 20s,PHM-00188,Dolo Plus 500mg Drops (20s)
+TUSR-0989,Dolo / Plus - 500mg - Drops [drp],Analgesic,drp,Dolo Plus Paracetamol 500mg Drops 30s,PHM-00189,Dolo Plus 500mg Drops (30s)
+TUSR-0990,drp dolo plus 500mg 1s,Analgesic,drp,Dolo Plus Paracetamol 500mg Drops 1s,PHM-00190,Dolo Plus 500mg Drops (1s)
+TUSR-0991,Plus 1000mg 10s tablet dolo strip,Analgesic,tablet,Dolo Plus Paracetamol 1000mg Tablet 10s,PHM-00191,Dolo Plus 1000mg Tablet (10s)
+TUSR-0992,DOLO-PLUS 1000MG TABLET TABS 1X10 STRIP,Analgesic,tabs,Dolo Plus Paracetamol 1000mg Tablet 15s,PHM-00192,Dolo Plus 1000mg Tablet (15s)
+TUSR-0993,dolo plus 1000mg tablet tbl,Analgesic,tbl,Dolo Plus Paracetamol 1000mg Tablet 20s,PHM-00193,Dolo Plus 1000mg Tablet (20s)
+TUSR-0994,dolo plus 1000mg 30s,Analgesic,tabs,Dolo Plus Paracetamol 1000mg Tablet 30s,PHM-00194,Dolo Plus 1000mg Tablet (30s)
+TUSR-0995,Dolo / Plus - 1000mg - Tablet [tab],Analgesic,tab,Dolo Plus Paracetamol 1000mg Tablet 1s,PHM-00195,Dolo Plus 1000mg Tablet (1s)
+TUSR-0996,syp dolo plus 1000mg 10s,Analgesic,syp,Dolo Plus Paracetamol 1000mg Suspension 10s,PHM-00196,Dolo Plus 1000mg Suspension (10s)
+TUSR-0997,Plus 1000mg 15s susp dolo strip,Analgesic,susp,Dolo Plus Paracetamol 1000mg Suspension 15s,PHM-00197,Dolo Plus 1000mg Suspension (15s)
+TUSR-0998,DOLO-PLUS 1000MG SUSPENSION SUSP 1X10 STRIP,Analgesic,susp,Dolo Plus Paracetamol 1000mg Suspension 20s,PHM-00198,Dolo Plus 1000mg Suspension (20s)
+TUSR-0999,dolo plus 1000mg suspension suspension,Analgesic,suspension,Dolo Plus Paracetamol 1000mg Suspension 30s,PHM-00199,Dolo Plus 1000mg Suspension (30s)
+TUSR-1000,dolo plus 1000mg 1s,Analgesic,susp,Dolo Plus Paracetamol 1000mg Suspension 1s,PHM-00200,Dolo Plus 1000mg Suspension (1s)

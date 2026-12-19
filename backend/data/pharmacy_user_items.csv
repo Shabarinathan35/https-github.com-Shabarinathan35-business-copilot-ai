@@ -1,0 +1,11 @@
+source_sku,source_name,source_category,source_unit,source_description,expected_master_name
+USR-01,dolo 650 tab,Analgesic,tab,paracetamol 650,Dolo 650mg Tablet
+USR-02,dolo tab 650,Analgesic,tablet,dolo 650mg,Dolo 650mg Tablet
+USR-03,dolo tab,Analgesic,tab,dolo 650 tablet,Dolo 650mg Tablet
+USR-04,augmentin 625 tab,Antibiotic,tabs,amoxicillin clavulanate,Augmentin 625mg Tablet
+USR-05,azithral tab 500,Antibiotic,tab,azithromycin 500mg,Azithral 500mg Tablet
+USR-06,pan-d 40 cap,Gastro,cap,pantoprazole domperidone,Pan-D 40mg Capsule
+USR-07,shelcal 500 tabs,Supplement,tab,calcium vitamin d3,Shelcal 500mg Tablet
+USR-08,allegra 120 tab,Antihistamine,tab,fexofenadine 120mg,Allegra 120mg Tablet
+USR-09,thyronorm 50mcg tab,Thyroid,tab,levothyroxine 50mcg,Thyronorm 50mcg Tablet
+USR-10,ascoril 100ml syp,Respiratory,syp,cough syrup,Ascoril 100ml Syrup

@@ -48,7 +48,36 @@ _SYNONYMS = {
     "unit": "pcs",
     "units": "pcs",
     "box": "pcs",
+    # Pharmacy dosage forms & abbreviations
+    "tab": "tablet",
+    "tabs": "tablet",
+    "tbl": "tablet",
+    "tablet": "tablet",
+    "tablets": "tablet",
+    "cap": "capsule",
+    "caps": "capsule",
+    "capsule": "capsule",
+    "capsules": "capsule",
+    "syp": "syrup",
+    "syr": "syrup",
+    "liq": "syrup",
+    "syrup": "syrup",
+    "susp": "suspension",
+    "suspension": "suspension",
+    "inj": "injection",
+    "injection": "injection",
+    "oint": "ointment",
+    "ointment": "ointment",
+    "drp": "drops",
+    "drop": "drops",
+    "drops": "drops",
+    "spr": "spray",
+    "spray": "spray",
+    "sol": "solution",
+    "soln": "solution",
 }
+
+_NOISE_TOKENS = {"mg", "mcg", "ml", "gm", "g", "pcs", "strip", "pack", "1x10", "b2b"}
 
 
 def ensure_default_master_items(db: Session) -> list[MasterItem]:
@@ -67,20 +96,24 @@ def ensure_default_master_items(db: Session) -> list[MasterItem]:
 
 
 def _tokens(text: str) -> set[str]:
-    raw = re.findall(r"[a-z0-9]+", (text or "").lower())
+    # Split attached number+unit like 650mg -> 650 mg, 50mcg -> 50 mcg, 100ml -> 100 ml
+    normalized = re.sub(r"(\d+(?:\.\d+)?)\s*(mg|mcg|ml|gm|g|s)\b", r"\1 \2", (text or "").lower())
+    raw = re.findall(r"[a-z0-9]+", normalized)
     out: set[str] = set()
     for tok in raw:
         mapped = _SYNONYMS.get(tok, tok)
-        out.update(mapped.split())
+        for part in mapped.split():
+            if part not in _NOISE_TOKENS:
+                out.add(part)
     return out
 
 
 def score_candidate(org_item: OrgItemMapping, master: MasterItem) -> tuple[float, str]:
     org_name_toks = _tokens(org_item.source_name)
-    org_all_toks = org_name_toks | _tokens(org_item.source_category) | _tokens(org_item.source_description)
+    org_all_toks = org_name_toks | _tokens(org_item.source_category) | _tokens(org_item.source_description) | _tokens(org_item.source_unit)
 
     mst_name_toks = _tokens(master.name)
-    mst_all_toks = mst_name_toks | _tokens(master.category) | _tokens(master.description)
+    mst_all_toks = mst_name_toks | _tokens(master.category) | _tokens(master.description) | _tokens(master.unit)
 
     if not org_name_toks or not mst_name_toks:
         return 0.0, "Insufficient text to compare"
@@ -93,8 +126,11 @@ def score_candidate(org_item: OrgItemMapping, master: MasterItem) -> tuple[float
         " ".join(sorted(mst_name_toks)),
     ).ratio()
 
-    cat_bonus = 0.08 if org_item.source_category and org_item.source_category.strip().lower() == master.category.lower() else 0.0
-    score = min(1.0, round(0.50 * name_overlap + 0.25 * full_overlap + 0.25 * seq_ratio + cat_bonus, 3))
+    cat_bonus = 0.06 if org_item.source_category and org_item.source_category.strip().lower() == master.category.lower() else 0.0
+    shared_nums = {t for t in (org_name_toks & mst_name_toks) if t.isdigit()}
+    strength_bonus = 0.08 if shared_nums else 0.0
+
+    score = min(1.0, round(0.52 * name_overlap + 0.22 * full_overlap + 0.26 * seq_ratio + cat_bonus + strength_bonus, 3))
 
     shared = sorted(org_all_toks & mst_all_toks)
     reason = f"Matched tokens: {', '.join(shared[:5])}" if shared else "Fuzzy name similarity"
@@ -134,11 +170,36 @@ def _llm_refine(org_item: OrgItemMapping, candidates: list[tuple[MasterItem, flo
         return None
 
 
+def _build_token_index(master_items: list[MasterItem]) -> dict[str, list[int]]:
+    index: dict[str, list[int]] = {}
+    for pos, m in enumerate(master_items):
+        toks = _tokens(m.name) | _tokens(m.description) | _tokens(m.unit)
+        for t in toks:
+            index.setdefault(t, []).append(pos)
+    return index
+
+
+def _top_candidates(item: OrgItemMapping, master_items: list[MasterItem], index: dict[str, list[int]], limit: int = 40) -> list[MasterItem]:
+    if len(master_items) <= limit:
+        return master_items
+    q_toks = _tokens(item.source_name) | _tokens(item.source_description) | _tokens(item.source_unit)
+    hits: dict[int, int] = {}
+    for t in q_toks:
+        for pos in index.get(t, ()):
+            hits[pos] = hits.get(pos, 0) + 1
+    if not hits:
+        return master_items[:limit]
+    top_pos = sorted(hits.keys(), key=lambda p: hits[p], reverse=True)[:limit]
+    return [master_items[p] for p in top_pos]
+
+
 def map_org_items(db: Session, org_items: Iterable[OrgItemMapping], master_items: list[MasterItem]) -> dict:
     auto_mapped = needs_review = unmapped = 0
+    index = _build_token_index(master_items)
     for item in org_items:
+        candidates = _top_candidates(item, master_items, index)
         scored = sorted(
-            ((m, *score_candidate(item, m)) for m in master_items),
+            ((m, *score_candidate(item, m)) for m in candidates),
             key=lambda x: x[1],
             reverse=True,
         )[:5]
