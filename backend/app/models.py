@@ -102,3 +102,50 @@ class OrgItemMapping(Base):
     mapping_status: Mapped[str] = mapped_column(String(30), default="unmapped")
     match_reason: Mapped[str] = mapped_column(Text, default="")
     updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_now, onupdate=_now)
+
+
+class InvoiceFieldProfile(Base):
+    __tablename__ = "invoice_field_profiles"
+    __table_args__ = (UniqueConstraint("organization_id", "invoice_type"),)
+    id: Mapped[int] = mapped_column(primary_key=True)
+    organization_id: Mapped[int] = mapped_column(ForeignKey("organizations.id"), index=True)
+    invoice_type: Mapped[str] = mapped_column(String(20), default="purchase")  # sales | purchase
+    fields_json: Mapped[str] = mapped_column(Text, default="[]")
+    updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_now, onupdate=_now)
+
+
+class Invoice(Base):
+    __tablename__ = "invoices"
+    id: Mapped[int] = mapped_column(primary_key=True)
+    organization_id: Mapped[int] = mapped_column(ForeignKey("organizations.id"), index=True)
+    invoice_type: Mapped[str] = mapped_column(String(20), default="purchase")  # sales | purchase
+    invoice_number: Mapped[str] = mapped_column(String(120), default="")
+    invoice_date: Mapped[str] = mapped_column(String(40), default="")
+    party_name: Mapped[str] = mapped_column(String(200), default="")
+    gstin: Mapped[str] = mapped_column(String(40), default="")
+    subtotal: Mapped[float] = mapped_column(Float, default=0.0)
+    gst_total: Mapped[float] = mapped_column(Float, default=0.0)
+    grand_total: Mapped[float] = mapped_column(Float, default=0.0)
+    source_filename: Mapped[str] = mapped_column(String(255), default="")
+    file_type: Mapped[str] = mapped_column(String(30), default="")
+    status: Mapped[str] = mapped_column(String(30), default="extracted")  # extracted | verified
+    custom_data_json: Mapped[str] = mapped_column(Text, default="{}")
+    validation_notes: Mapped[str] = mapped_column(Text, default="")
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_now)
+
+
+class InvoiceLineItem(Base):
+    __tablename__ = "invoice_line_items"
+    id: Mapped[int] = mapped_column(primary_key=True)
+    invoice_id: Mapped[int] = mapped_column(ForeignKey("invoices.id", ondelete="CASCADE"), index=True)
+    organization_id: Mapped[int] = mapped_column(ForeignKey("organizations.id"), index=True)
+    item_name: Mapped[str] = mapped_column(String(200))
+    sku: Mapped[str] = mapped_column(String(100), default="")
+    quantity: Mapped[float] = mapped_column(Float, default=1.0)
+    mrp: Mapped[float] = mapped_column(Float, default=0.0)
+    unit_price: Mapped[float] = mapped_column(Float, default=0.0)
+    gst_percent: Mapped[float] = mapped_column(Float, default=0.0)
+    gst_amount: Mapped[float] = mapped_column(Float, default=0.0)
+    line_total: Mapped[float] = mapped_column(Float, default=0.0)
+    mrp_ok: Mapped[bool] = mapped_column(default=True)
+    gst_ok: Mapped[bool] = mapped_column(default=True)

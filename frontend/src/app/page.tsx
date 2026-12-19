@@ -1,11 +1,12 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
-import { BarChart3, LogOut, RefreshCw, Search, Sparkles, Terminal, Upload } from "lucide-react";
+import { BarChart3, LogOut, Receipt, RefreshCw, Search, Sparkles, Terminal, Upload } from "lucide-react";
 import { AuthCard } from "@/components/AuthCard";
 import { AutoMapPanel } from "@/components/AutoMapPanel";
 import { CopilotChat } from "@/components/CopilotChat";
 import { DashboardView } from "@/components/DashboardView";
+import { InvoicePanel } from "@/components/InvoicePanel";
 import { UploadPanel } from "@/components/UploadPanel";
 import {
   api,
@@ -15,7 +16,7 @@ import {
   type SalesDashboard,
 } from "@/lib/api";
 
-type Tab = "dashboard" | "automap" | "chat" | "upload";
+type Tab = "dashboard" | "automap" | "invoices" | "chat" | "upload";
 
 export default function HomePage() {
   const [token, setToken] = useState<string | null>(null);
@@ -128,6 +129,12 @@ export default function HomePage() {
               label="AI Automapping"
             />
             <NavItem
+              active={tab === "invoices"}
+              onClick={() => setTab("invoices")}
+              icon={<Receipt className="h-4 w-4" />}
+              label="Invoice AI"
+            />
+            <NavItem
               active={tab === "chat"}
               onClick={() => setTab("chat")}
               icon={<Terminal className="h-4 w-4" />}
@@ -196,6 +203,7 @@ export default function HomePage() {
             />
           )}
           {tab === "automap" && <AutoMapPanel token={token} />}
+          {tab === "invoices" && <InvoicePanel token={token} />}
           {tab === "chat" && (
             <CopilotChat
               token={token}

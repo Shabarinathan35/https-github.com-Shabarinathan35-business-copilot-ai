@@ -88,6 +88,39 @@ export interface OrgItemInput {
   source_description?: string;
 }
 
+export interface InvoiceLineItem {
+  id?: number;
+  item_name: string;
+  sku: string;
+  quantity: number;
+  mrp: number;
+  unit_price: number;
+  gst_percent: number;
+  gst_amount: number;
+  line_total: number;
+  mrp_ok: boolean;
+  gst_ok: boolean;
+}
+
+export interface InvoiceRecord {
+  id: number;
+  invoice_type: "sales" | "purchase";
+  invoice_number: string;
+  invoice_date: string;
+  party_name: string;
+  gstin: string;
+  subtotal: number;
+  gst_total: number;
+  grand_total: number;
+  source_filename: string;
+  file_type: string;
+  status: "extracted" | "verified";
+  custom_data: Record<string, string>;
+  validation_notes: string;
+  created_at: string;
+  items: InvoiceLineItem[];
+}
+
 const API_BASE = "/api";
 
 async function request<T>(path: string, init: RequestInit = {}, token?: string | null): Promise<T> {
@@ -206,4 +239,51 @@ export const api = {
       { method: "PATCH", body: JSON.stringify(payload) },
       token
     ),
+
+  invoiceConfig: (token: string, invoiceType: "sales" | "purchase") =>
+    request<{ invoice_type: string; fields: string[] }>(
+      `/invoices/config?invoice_type=${invoiceType}`,
+      {},
+      token
+    ),
+
+  saveInvoiceConfig: (token: string, invoiceType: "sales" | "purchase", fields: string[]) =>
+    request<{ invoice_type: string; fields: string[] }>(
+      "/invoices/config",
+      { method: "PUT", body: JSON.stringify({ invoice_type: invoiceType, fields }) },
+      token
+    ),
+
+  uploadInvoice: (token: string, file: File, invoiceType: "sales" | "purchase") => {
+    const form = new FormData();
+    form.append("file", file);
+    return request<InvoiceRecord>(
+      `/invoices/upload?invoice_type=${invoiceType}`,
+      { method: "POST", body: form },
+      token
+    );
+  },
+
+  listInvoices: (token: string, invoiceType?: "sales" | "purchase") =>
+    request<{ invoices: InvoiceRecord[] }>(
+      invoiceType ? `/invoices?invoice_type=${invoiceType}` : "/invoices",
+      {},
+      token
+    ),
+
+  updateInvoice: (
+    token: string,
+    invoiceId: number,
+    payload: Partial<Pick<InvoiceRecord, "invoice_number" | "invoice_date" | "party_name" | "gstin" | "status" | "custom_data">> & {
+      items?: Partial<InvoiceLineItem>[];
+    }
+  ) =>
+    request<InvoiceRecord>(
+      `/invoices/${invoiceId}`,
+      { method: "PATCH", body: JSON.stringify(payload) },
+      token
+    ),
+
+  deleteInvoice: (token: string, invoiceId: number) =>
+    request<{ deleted: number }>(`/invoices/${invoiceId}`, { method: "DELETE" }, token),
 };
