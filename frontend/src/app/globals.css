@@ -1,5 +1,9 @@
 @import "tailwindcss";
 
+:where(html:not([data-theme])) {
+  color-scheme: light;
+}
+
 :root {
   --color-primary: #1E40AF;
   --color-secondary: #3B82F6;

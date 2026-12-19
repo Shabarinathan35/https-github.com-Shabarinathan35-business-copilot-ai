@@ -9,6 +9,17 @@
     "lint": "next lint"
   },
   "dependencies": {
+    "@astryxdesign/cli": "^0.7.29",
+    "@astryxdesign/core": "^0.7.29",
+    "@astryxdesign/richtext": "^0.7.29",
+    "@astryxdesign/theme-butter": "^0.7.29",
+    "@astryxdesign/theme-chocolate": "^0.7.29",
+    "@astryxdesign/theme-gothic": "^0.7.29",
+    "@astryxdesign/theme-matcha": "^0.7.29",
+    "@astryxdesign/theme-neutral": "^0.7.29",
+    "@astryxdesign/theme-stone": "^0.7.29",
+    "@astryxdesign/theme-y2k": "^0.7.29",
+    "@stylexjs/stylex": "^0.19.2",
     "lucide-react": "^0.468.0",
     "next": "^15.1.0",
     "react": "^19.0.0",
