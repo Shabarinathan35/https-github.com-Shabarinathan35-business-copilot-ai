@@ -202,7 +202,7 @@ export default function HomePage() {
               history={history}
               initialQuestion={pendingQuestion}
               onConsumedInitial={() => setPendingQuestion(null)}
-              onNewTurn={() => refreshAll(token)}
+              onNewMessage={() => refreshAll(token)}
             />
           )}
           {tab === "upload" && <UploadPanel token={token} onUploaded={() => refreshAll(token)} />}
