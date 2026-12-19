@@ -5,9 +5,9 @@
 }
 
 :root {
-  --color-primary: #1E40AF;
-  --color-secondary: #3B82F6;
-  --color-accent: #D97706;
+  --color-primary: #2563EB;
+  --color-secondary: #38BDF8;
+  --color-accent: #F59E0B;
   --color-bg: #F8FAFC;
   --color-fg: #0F172A;
   --color-muted: #E9EEF6;
@@ -32,6 +32,68 @@ code, pre, .font-mono {
 :focus-visible {
   outline: 2px solid var(--color-primary);
   outline-offset: 2px;
+}
+
+.perspective-1200 {
+  perspective: 1200px;
+}
+
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+
+@keyframes float3d {
+  0%, 100% {
+    transform: translate3d(0, 0px, 0) rotateX(0deg) rotateY(0deg);
+  }
+  50% {
+    transform: translate3d(0, -10px, 14px) rotateX(2deg) rotateY(-2deg);
+  }
+}
+
+@keyframes orbitSlow {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes beamSlide {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(220%);
+  }
+}
+
+@keyframes pulseGlow {
+  0%, 100% {
+    opacity: 0.45;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.85;
+    transform: scale(1.06);
+  }
+}
+
+.animate-float-3d {
+  animation: float3d 6s ease-in-out infinite;
+}
+
+.animate-orbit-slow {
+  animation: orbitSlow 22s linear infinite;
+}
+
+.animate-beam {
+  animation: beamSlide 2.2s ease-in-out infinite;
+}
+
+.animate-pulse-glow {
+  animation: pulseGlow 4s ease-in-out infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {

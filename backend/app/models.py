@@ -73,3 +73,32 @@ class AIUsageLog(Base):
     latency_ms: Mapped[int] = mapped_column(Integer, default=0)
     cost_usd: Mapped[float] = mapped_column(Float, default=0.0)  # always 0 for local models
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_now)
+
+
+class MasterItem(Base):
+    __tablename__ = "master_items"
+    id: Mapped[int] = mapped_column(primary_key=True)
+    master_code: Mapped[str] = mapped_column(String(64), unique=True, index=True)
+    name: Mapped[str] = mapped_column(String(200))
+    category: Mapped[str] = mapped_column(String(100), default="General")
+    unit: Mapped[str] = mapped_column(String(40), default="unit")
+    description: Mapped[str] = mapped_column(Text, default="")
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_now)
+
+
+class OrgItemMapping(Base):
+    __tablename__ = "org_item_mappings"
+    __table_args__ = (UniqueConstraint("organization_id", "source_sku"),)
+    id: Mapped[int] = mapped_column(primary_key=True)
+    organization_id: Mapped[int] = mapped_column(ForeignKey("organizations.id"), index=True)
+    business_type: Mapped[str] = mapped_column(String(30), default="b2b")  # b2b | b2c | wholesale | retail
+    source_sku: Mapped[str] = mapped_column(String(100))
+    source_name: Mapped[str] = mapped_column(String(200))
+    source_category: Mapped[str] = mapped_column(String(100), default="")
+    source_unit: Mapped[str] = mapped_column(String(40), default="unit")
+    source_description: Mapped[str] = mapped_column(Text, default="")
+    master_item_id: Mapped[int | None] = mapped_column(ForeignKey("master_items.id"), nullable=True, index=True)
+    confidence: Mapped[float] = mapped_column(Float, default=0.0)
+    mapping_status: Mapped[str] = mapped_column(String(30), default="unmapped")
+    match_reason: Mapped[str] = mapped_column(Text, default="")
+    updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_now, onupdate=_now)

@@ -48,6 +48,46 @@ export interface UploadProductsResult {
   updated: number;
 }
 
+export interface MasterItem {
+  id: number;
+  master_code: string;
+  name: string;
+  category: string;
+  unit: string;
+  description: string;
+}
+
+export interface OrgItemMapping {
+  id: number;
+  business_type: string;
+  source_sku: string;
+  source_name: string;
+  source_category: string;
+  source_unit: string;
+  source_description: string;
+  master_item: MasterItem | null;
+  confidence: number;
+  mapping_status: "unmapped" | "auto_mapped" | "needs_review" | "approved" | "rejected";
+  match_reason: string;
+}
+
+export interface AutoMapSummary {
+  total: number;
+  auto_mapped: number;
+  needs_review: number;
+  approved: number;
+  unmapped: number;
+  avg_confidence: number;
+}
+
+export interface OrgItemInput {
+  source_sku: string;
+  source_name: string;
+  source_category?: string;
+  source_unit?: string;
+  source_description?: string;
+}
+
 const API_BASE = "/api";
 
 async function request<T>(path: string, init: RequestInit = {}, token?: string | null): Promise<T> {
@@ -113,4 +153,57 @@ export const api = {
     request<ChatResult>("/ai/chat", { method: "POST", body: JSON.stringify({ question }) }, token),
 
   history: (token: string) => request<ChatHistoryItem[]>("/ai/history", {}, token),
+
+  masterItems: (token: string) => request<{ items: MasterItem[] }>("/automap/master-items", {}, token),
+
+  createMasterItem: (
+    token: string,
+    payload: { master_code: string; name: string; category: string; unit: string; description: string }
+  ) =>
+    request<MasterItem>(
+      "/automap/master-items",
+      { method: "POST", body: JSON.stringify(payload) },
+      token
+    ),
+
+  mappings: (token: string) =>
+    request<{ summary: AutoMapSummary; mappings: OrgItemMapping[] }>("/automap/mappings", {}, token),
+
+  loadOrgItems: (
+    token: string,
+    payload: { business_type: string; auto_run: boolean; items: OrgItemInput[] }
+  ) =>
+    request<{ added: number; updated: number; mapping_summary: Record<string, number> }>(
+      "/automap/org-items",
+      { method: "POST", body: JSON.stringify(payload) },
+      token
+    ),
+
+  uploadOrgItems: (token: string, file: File, businessType: string, autoRun = true) => {
+    const form = new FormData();
+    form.append("file", file);
+    return request<{ added: number; updated: number; mapping_summary: Record<string, number> }>(
+      `/automap/org-items/upload?business_type=${encodeURIComponent(businessType)}&auto_run=${autoRun}`,
+      { method: "POST", body: form },
+      token
+    );
+  },
+
+  runAutoMap: (token: string, force = false) =>
+    request<{ processed: number; auto_mapped: number; needs_review: number; unmapped: number }>(
+      "/automap/run",
+      { method: "POST", body: JSON.stringify({ force }) },
+      token
+    ),
+
+  updateMapping: (
+    token: string,
+    itemId: number,
+    payload: { master_item_id?: number; mapping_status?: string; promote_to_master?: boolean }
+  ) =>
+    request<OrgItemMapping>(
+      `/automap/mappings/${itemId}`,
+      { method: "PATCH", body: JSON.stringify(payload) },
+      token
+    ),
 };
