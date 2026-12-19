@@ -184,26 +184,26 @@ export function AuthCard({ initialMode = "register", onBack, onSuccess }: AuthCa
         </div>
       </section>
 
-      {/* Right 3D Auth Card */}
+      {/* Right 3D Dark Glassmorphic Auth Card */}
       <section className="relative z-10 lg:col-span-5 flex items-center justify-center p-6 sm:p-12">
         <div className="w-full max-w-md">
           <Tilt3DCard intensity={7}>
-            <div className="rounded-3xl bg-white/95 backdrop-blur-2xl border border-white/40 p-8 text-[#0F172A] shadow-2xl">
+            <div className={`rounded-3xl bg-black/55 backdrop-blur-2xl border ${brandTheme.cardBorder} p-8 text-white shadow-2xl`}>
               <div className="flex items-center justify-between mb-6">
                 <div>
-                  <h2 className="text-xl font-bold tracking-tight text-[#0F172A]">
+                  <h2 className="text-xl font-bold tracking-tight text-white">
                     {mode === "register" ? "Launch New Workspace" : "Welcome Back"}
                   </h2>
-                  <p className="text-xs text-slate-500 mt-1">
+                  <p className="text-xs text-slate-400 mt-1">
                     {mode === "register"
                       ? "Create an organization & start automating."
                       : "Sign in to access your 3D dashboard & AI tools."}
                   </p>
                 </div>
-                <img src="/logo.png" alt="Business Copilot AI" className="h-10 w-10 rounded-2xl shadow-md" />
+                <img src="/logo.png" alt="Business Copilot AI" className="h-10 w-10 rounded-2xl shadow-md ring-1 ring-white/20" />
               </div>
 
-              <div className="grid grid-cols-2 gap-1.5 rounded-xl bg-slate-100 p-1 mb-6">
+              <div className="grid grid-cols-2 gap-1.5 rounded-xl bg-white/5 border border-white/10 p-1 mb-6">
                 <button
                   type="button"
                   onClick={() => {
@@ -211,7 +211,7 @@ export function AuthCard({ initialMode = "register", onBack, onSuccess }: AuthCa
                     setError(null);
                   }}
                   className={`py-2 text-xs font-semibold rounded-lg transition-all cursor-pointer ${
-                    mode === "register" ? "bg-white text-blue-700 shadow-sm" : "text-slate-600 hover:text-slate-900"
+                    mode === "register" ? "bg-white/15 text-white shadow-sm" : "text-slate-400 hover:text-white"
                   }`}
                 >
                   Create Organization
@@ -223,7 +223,7 @@ export function AuthCard({ initialMode = "register", onBack, onSuccess }: AuthCa
                     setError(null);
                   }}
                   className={`py-2 text-xs font-semibold rounded-lg transition-all cursor-pointer ${
-                    mode === "login" ? "bg-white text-blue-700 shadow-sm" : "text-slate-600 hover:text-slate-900"
+                    mode === "login" ? "bg-white/15 text-white shadow-sm" : "text-slate-400 hover:text-white"
                   }`}
                 >
                   Sign In
@@ -233,7 +233,7 @@ export function AuthCard({ initialMode = "register", onBack, onSuccess }: AuthCa
               <form onSubmit={handleSubmit} className="space-y-4">
                 {mode === "register" && (
                   <div>
-                    <label htmlFor="org-name" className="block text-xs font-semibold text-slate-700 mb-1.5">
+                    <label htmlFor="org-name" className="block text-xs font-semibold text-slate-300 mb-1.5">
                       Organization Name
                     </label>
                     <div className="relative">
@@ -245,14 +245,14 @@ export function AuthCard({ initialMode = "register", onBack, onSuccess }: AuthCa
                         value={orgName}
                         onChange={(e) => setOrgName(e.target.value)}
                         placeholder="Acme B2B Supply"
-                        className="w-full pl-9 pr-3 py-2 text-sm border border-slate-300 rounded-xl bg-white focus:border-blue-600 focus:outline-none transition"
+                        className="w-full pl-9 pr-3 py-2 text-sm border border-white/15 rounded-xl bg-white/5 text-white placeholder:text-slate-500 focus:border-purple-400 focus:outline-none transition"
                       />
                     </div>
                   </div>
                 )}
 
                 <div>
-                  <label htmlFor="email" className="block text-xs font-semibold text-slate-700 mb-1.5">
+                  <label htmlFor="email" className="block text-xs font-semibold text-slate-300 mb-1.5">
                     Work Email
                   </label>
                   <div className="relative">
@@ -264,13 +264,13 @@ export function AuthCard({ initialMode = "register", onBack, onSuccess }: AuthCa
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
                       placeholder="owner@company.com"
-                      className="w-full pl-9 pr-3 py-2 text-sm border border-slate-300 rounded-xl bg-white focus:border-blue-600 focus:outline-none transition"
+                      className="w-full pl-9 pr-3 py-2 text-sm border border-white/15 rounded-xl bg-white/5 text-white placeholder:text-slate-500 focus:border-purple-400 focus:outline-none transition"
                     />
                   </div>
                 </div>
 
                 <div>
-                  <label htmlFor="password" className="block text-xs font-semibold text-slate-700 mb-1.5">
+                  <label htmlFor="password" className="block text-xs font-semibold text-slate-300 mb-1.5">
                     Password
                   </label>
                   <div className="relative">
@@ -283,13 +283,13 @@ export function AuthCard({ initialMode = "register", onBack, onSuccess }: AuthCa
                       value={password}
                       onChange={(e) => setPassword(e.target.value)}
                       placeholder="At least 8 characters"
-                      className="w-full pl-9 pr-3 py-2 text-sm border border-slate-300 rounded-xl bg-white focus:border-blue-600 focus:outline-none transition"
+                      className="w-full pl-9 pr-3 py-2 text-sm border border-white/15 rounded-xl bg-white/5 text-white placeholder:text-slate-500 focus:border-purple-400 focus:outline-none transition"
                     />
                   </div>
                 </div>
 
                 {error && (
-                  <div className="rounded-xl bg-rose-50 border border-rose-200 px-3.5 py-2.5 text-xs text-rose-700">
+                  <div className="rounded-xl bg-rose-500/15 border border-rose-400/30 px-3.5 py-2.5 text-xs text-rose-200">
                     {error}
                   </div>
                 )}

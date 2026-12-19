@@ -2,7 +2,7 @@
 
 import { createContext, useContext, useEffect, useState } from "react";
 
-export type BrandThemeKey = "sapphire" | "emerald";
+export type BrandThemeKey = "amethyst" | "sapphire";
 
 export interface BrandTheme {
   key: BrandThemeKey;
@@ -16,9 +16,24 @@ export interface BrandTheme {
   gradientBtn: string;
   badgeBg: string;
   glowClass: string;
+  cardBorder: string;
 }
 
 export const BRAND_THEMES: Record<BrandThemeKey, BrandTheme> = {
+  amethyst: {
+    key: "amethyst",
+    name: "Amethyst Gold",
+    tagline: "Obsidian Violet + Warm Gold",
+    swatchA: "#A855F7",
+    swatchB: "#F59E0B",
+    heroBg: "bg-[#0B0713]",
+    railBg: "bg-gradient-to-b from-[#0B0713] via-[#140D24] to-[#08050E]",
+    accentText: "from-purple-400 via-fuchsia-300 to-amber-300",
+    gradientBtn: "bg-gradient-to-r from-purple-600 via-fuchsia-600 to-amber-500 shadow-purple-600/35",
+    badgeBg: "bg-purple-500/15 border-amber-300/30 text-amber-200",
+    glowClass: "bg-purple-600/25",
+    cardBorder: "border-purple-400/25",
+  },
   sapphire: {
     key: "sapphire",
     name: "Midnight Sapphire",
@@ -28,22 +43,10 @@ export const BRAND_THEMES: Record<BrandThemeKey, BrandTheme> = {
     heroBg: "bg-[#020617]",
     railBg: "bg-gradient-to-b from-[#020617] via-[#0F172A] to-[#0B1120]",
     accentText: "from-cyan-300 via-blue-400 to-indigo-300",
-    gradientBtn: "bg-gradient-to-r from-blue-600 via-indigo-600 to-cyan-500 shadow-blue-600/30",
+    gradientBtn: "bg-gradient-to-r from-blue-600 via-indigo-600 to-cyan-500 shadow-blue-600/35",
     badgeBg: "bg-cyan-500/15 border-cyan-400/30 text-cyan-200",
     glowClass: "bg-cyan-500/20",
-  },
-  emerald: {
-    key: "emerald",
-    name: "Royal Emerald",
-    tagline: "Forest Slate + Emerald Gold",
-    swatchA: "#041E19",
-    swatchB: "#10B981",
-    heroBg: "bg-[#041E19]",
-    railBg: "bg-gradient-to-b from-[#041E19] via-[#062E26] to-[#031713]",
-    accentText: "from-emerald-300 via-teal-300 to-amber-300",
-    gradientBtn: "bg-gradient-to-r from-emerald-600 via-teal-600 to-amber-500 shadow-emerald-600/30",
-    badgeBg: "bg-emerald-500/15 border-emerald-400/30 text-emerald-200",
-    glowClass: "bg-emerald-500/20",
+    cardBorder: "border-cyan-400/25",
   },
 };
 
@@ -54,17 +57,17 @@ interface ThemeContextValue {
 }
 
 const BrandThemeContext = createContext<ThemeContextValue>({
-  brandTheme: BRAND_THEMES.sapphire,
-  themeKey: "sapphire",
+  brandTheme: BRAND_THEMES.amethyst,
+  themeKey: "amethyst",
   setThemeKey: () => {},
 });
 
 export function BrandThemeProvider({ children }: { children: React.ReactNode }) {
-  const [themeKey, setThemeKeyState] = useState<BrandThemeKey>("sapphire");
+  const [themeKey, setThemeKeyState] = useState<BrandThemeKey>("amethyst");
 
   useEffect(() => {
     const saved = localStorage.getItem("copilot_brand_theme");
-    if (saved === "sapphire" || saved === "emerald") {
+    if (saved === "amethyst" || saved === "sapphire") {
       setThemeKeyState(saved);
     }
   }, []);
@@ -95,7 +98,7 @@ export function ThemeSwitcher({ dark = true }: { dark?: boolean }) {
       role="group"
       aria-label="Color theme selector"
     >
-      {(["sapphire", "emerald"] as BrandThemeKey[]).map((k) => {
+      {(["amethyst", "sapphire"] as BrandThemeKey[]).map((k) => {
         const t = BRAND_THEMES[k];
         const active = themeKey === k;
         return (
@@ -107,10 +110,10 @@ export function ThemeSwitcher({ dark = true }: { dark?: boolean }) {
             className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold transition cursor-pointer ${
               active
                 ? dark
-                  ? "bg-white text-slate-900 shadow-xs"
+                  ? "bg-white/20 text-white shadow-xs ring-1 ring-white/30"
                   : "bg-slate-900 text-white shadow-xs"
                 : dark
-                ? "text-slate-200 hover:text-white"
+                ? "text-slate-300 hover:text-white"
                 : "text-slate-600 hover:text-slate-900"
             }`}
           >
@@ -118,7 +121,7 @@ export function ThemeSwitcher({ dark = true }: { dark?: boolean }) {
               className="h-2.5 w-2.5 rounded-full border border-white/40"
               style={{ background: `linear-gradient(135deg, ${t.swatchA}, ${t.swatchB})` }}
             />
-            <span className="hidden sm:inline">{t.name.split(" ")[1]}</span>
+            <span className="hidden sm:inline">{t.name.split(" ")[0]}</span>
           </button>
         );
       })}
