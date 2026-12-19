@@ -1,8 +1,9 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Check, Code2, Copy, History, Send, Terminal } from "lucide-react";
+import { History, Send, Sparkles } from "lucide-react";
 import { api, type ChatHistoryItem, type ChatResult } from "@/lib/api";
+import { useBrandTheme } from "@/lib/theme";
 
 interface CopilotChatProps {
   token: string;
@@ -26,11 +27,11 @@ export function CopilotChat({
   onConsumedInitial,
   onNewMessage,
 }: CopilotChatProps) {
+  const { brandTheme } = useBrandTheme();
   const [question, setQuestion] = useState("");
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [latest, setLatest] = useState<(ChatResult & { question: string }) | null>(null);
-  const [copied, setCopied] = useState(false);
 
   async function ask(q: string) {
     const trimmed = q.trim();
@@ -57,27 +58,21 @@ export function CopilotChat({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [initialQuestion]);
 
-  function copySql(sql: string) {
-    navigator.clipboard.writeText(sql);
-    setCopied(true);
-    setTimeout(() => setCopied(false), 1800);
-  }
-
   return (
     <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
       <div className="lg:col-span-8 space-y-5">
-        <div className="rounded-xl bg-white border border-[#DBEAFE] p-5 sm:p-6 space-y-4">
+        <div className="rounded-2xl bg-white border border-slate-200 p-5 sm:p-6 shadow-sm space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div>
-              <h2 className="text-base font-semibold text-[#0F172A] flex items-center gap-2">
-                <Terminal className="h-4 w-4 text-[#1E40AF]" /> SQL Copilot Console
+              <h2 className="text-base font-bold text-[#0F172A] flex items-center gap-2">
+                <Sparkles className="h-4 w-4 text-blue-600" /> Business Copilot
               </h2>
               <p className="text-xs text-[#475569] mt-0.5">
-                Natural language translated to tenant-scoped read-only SQL ($0 API cost).
+                Ask questions in plain English — answered directly from your organization&apos;s uploaded business data.
               </p>
             </div>
-            <span className="text-xs font-mono px-2.5 py-1 rounded bg-[#E9EEF6] text-[#1E3A8A]">
-              LIMIT 200 • SELECT ONLY
+            <span className="text-[11px] font-semibold px-2.5 py-1 rounded-full bg-slate-100 text-slate-700">
+              Live Business Data
             </span>
           </div>
 
@@ -88,7 +83,7 @@ export function CopilotChat({
                 type="button"
                 onClick={() => ask(s)}
                 disabled={loading}
-                className="text-xs px-3 py-1.5 rounded-lg border border-[#DBEAFE] bg-[#F8FAFC] hover:bg-[#EFF6FF] hover:border-[#3B82F6] text-[#1E3A8A] transition cursor-pointer"
+                className="text-xs px-3 py-1.5 rounded-xl border border-slate-200 bg-slate-50 hover:bg-blue-50 hover:border-blue-300 text-slate-700 transition cursor-pointer"
               >
                 {s}
               </button>
@@ -106,27 +101,27 @@ export function CopilotChat({
               type="text"
               value={question}
               onChange={(e) => setQuestion(e.target.value)}
-              placeholder="Ask about store revenue, delayed orders, or stock levels..."
-              className="flex-1 px-4 py-2.5 text-sm border border-slate-300 rounded-lg focus:border-[#1E40AF] focus:outline-none"
+              placeholder="Ask about store sales, delayed orders, inventory stock, or products..."
+              className="flex-1 px-4 py-2.5 text-sm border border-slate-300 rounded-xl focus:border-blue-600 focus:outline-none"
             />
             <button
               type="submit"
               disabled={loading || !question.trim()}
-              className="px-4 py-2.5 rounded-lg bg-[#1E40AF] hover:bg-[#1E3A8A] disabled:opacity-50 text-white text-sm font-medium inline-flex items-center gap-2 cursor-pointer transition"
+              className={`px-4 py-2.5 rounded-xl ${brandTheme.gradientBtn} hover:brightness-110 disabled:opacity-50 text-white text-sm font-semibold inline-flex items-center gap-2 cursor-pointer transition shadow-md`}
             >
               <Send className="h-4 w-4" />
-              {loading ? "Running..." : "Run Query"}
+              {loading ? "Thinking..." : "Ask Copilot"}
             </button>
           </form>
 
           {error && (
-            <div role="alert" className="rounded-lg bg-red-50 border border-red-200 px-3 py-2 text-xs text-red-700">
+            <div role="alert" className="rounded-xl bg-red-50 border border-red-200 px-3 py-2 text-xs text-red-700">
               {error}
             </div>
           )}
 
           {latest && (
-            <div className="rounded-xl border border-[#DBEAFE] bg-[#F8FAFC] p-4 space-y-4">
+            <div className="rounded-2xl border border-slate-200 bg-slate-50/80 p-4 space-y-4">
               <div className="flex items-center justify-between gap-2 text-xs">
                 <span className="font-semibold text-[#0F172A]">{latest.question}</span>
                 <span className="font-mono text-[#475569] shrink-0">{latest.latency_ms} ms</span>
@@ -136,45 +131,24 @@ export function CopilotChat({
                 {latest.answer}
               </p>
 
-              {latest.sql && (
-                <div className="rounded-lg bg-[#0F172A] text-slate-100 p-3.5 text-xs font-mono">
-                  <div className="flex items-center justify-between text-slate-400 mb-2">
-                    <span className="inline-flex items-center gap-1.5">
-                      <Code2 className="h-3.5 w-3.5 text-blue-400" /> Executed SQL
-                    </span>
-                    <button
-                      type="button"
-                      onClick={() => copySql(latest.sql!)}
-                      className="inline-flex items-center gap-1 text-[11px] text-slate-300 hover:text-white cursor-pointer"
-                    >
-                      {copied ? <Check className="h-3.5 w-3.5 text-emerald-400" /> : <Copy className="h-3.5 w-3.5" />}
-                      {copied ? "Copied" : "Copy"}
-                    </button>
-                  </div>
-                  <pre className="overflow-x-auto">
-                    <code>{latest.sql}</code>
-                  </pre>
-                </div>
-              )}
-
               {latest.rows.length > 0 && (
-                <div className="overflow-x-auto rounded-lg border border-[#DBEAFE] bg-white">
-                  <table className="w-full text-left text-xs">
-                    <thead className="bg-[#E9EEF6] border-b border-[#DBEAFE] text-[#1E3A8A]">
+                <div className="overflow-x-auto rounded-xl border border-slate-200 bg-white">
+                  <table className="w-full text-xs text-left">
+                    <thead className="bg-slate-50 border-b border-slate-200 text-slate-600">
                       <tr>
-                        {Object.keys(latest.rows[0]).map((col) => (
-                          <th key={col} className="px-3 py-2 font-medium font-mono">
-                            {col}
+                        {Object.keys(latest.rows[0]).map((k) => (
+                          <th key={k} className="px-3 py-2 font-semibold">
+                            {k}
                           </th>
                         ))}
                       </tr>
                     </thead>
                     <tbody className="divide-y divide-slate-100">
-                      {latest.rows.slice(0, 25).map((row, idx) => (
-                        <tr key={idx} className="hover:bg-[#F8FAFC]">
-                          {Object.keys(latest.rows[0]).map((col) => (
-                            <td key={col} className="px-3 py-2 text-[#0F172A] font-mono tabular-nums">
-                              {String(row[col] ?? "")}
+                      {latest.rows.map((r, idx) => (
+                        <tr key={idx} className="hover:bg-slate-50">
+                          {Object.keys(latest.rows[0]).map((k) => (
+                            <td key={k} className="px-3 py-2 font-mono tabular-nums text-slate-800">
+                              {String(r[k] ?? "")}
                             </td>
                           ))}
                         </tr>
@@ -188,32 +162,29 @@ export function CopilotChat({
         </div>
       </div>
 
-      <aside className="lg:col-span-4 rounded-xl bg-white border border-[#DBEAFE] p-5 h-fit">
-        <h3 className="text-sm font-semibold text-[#0F172A] flex items-center gap-2 mb-4">
-          <History className="h-4 w-4 text-[#1E40AF]" /> Query History
-        </h3>
-        {history.length === 0 ? (
-          <p className="text-xs text-[#475569] py-6 text-center">No questions asked yet.</p>
-        ) : (
-          <div className="space-y-2.5 max-h-[540px] overflow-y-auto pr-1">
-            {history.map((item, i) => (
-              <button
-                key={i}
-                type="button"
-                onClick={() => setQuestion(item.question)}
-                className="w-full text-left rounded-lg border border-slate-200 hover:border-[#3B82F6] hover:bg-[#F8FAFC] p-3 space-y-1.5 transition cursor-pointer"
-              >
-                <p className="text-xs font-medium text-[#0F172A] line-clamp-2">{item.question}</p>
-                <p className="text-[11px] text-[#475569] line-clamp-2">{item.answer}</p>
-                {item.sql && (
-                  <p className="text-[10px] font-mono text-[#1E3A8A] bg-[#E9EEF6] px-2 py-1 rounded truncate">
-                    {item.sql}
-                  </p>
-                )}
-              </button>
-            ))}
-          </div>
-        )}
+      <aside className="lg:col-span-4">
+        <div className="rounded-2xl bg-white border border-slate-200 p-5 shadow-sm space-y-3">
+          <h3 className="text-sm font-bold text-[#0F172A] flex items-center gap-2">
+            <History className="h-4 w-4 text-blue-600" /> Recent Questions
+          </h3>
+          {history.length === 0 ? (
+            <p className="text-xs text-slate-400 py-6 text-center">No questions asked yet.</p>
+          ) : (
+            <div className="space-y-2.5 max-h-[420px] overflow-y-auto">
+              {history.map((h, idx) => (
+                <button
+                  key={idx}
+                  type="button"
+                  onClick={() => ask(h.question)}
+                  className="w-full text-left rounded-xl border border-slate-200 hover:border-blue-300 bg-slate-50/70 hover:bg-blue-50/40 p-3 transition cursor-pointer"
+                >
+                  <p className="text-xs font-semibold text-[#0F172A] line-clamp-2">{h.question}</p>
+                  <p className="text-[11px] text-slate-500 mt-1 line-clamp-2">{h.answer}</p>
+                </button>
+              ))}
+            </div>
+          )}
+        </div>
       </aside>
     </div>
   );

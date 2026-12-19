@@ -2,21 +2,23 @@
 
 import { useEffect, useState } from "react";
 import {
+  ArrowLeft,
   ArrowRight,
   Building2,
   Cpu,
-  Database,
   Layers,
   Lock,
   Mail,
-  ShieldCheck,
+  Receipt,
   Sparkles,
-  Terminal,
 } from "lucide-react";
 import { api } from "@/lib/api";
 import { Neural3DCanvas, Tilt3DCard } from "@/components/Scene3D";
+import { ThemeSwitcher, useBrandTheme } from "@/lib/theme";
 
 interface AuthCardProps {
+  initialMode?: "login" | "register";
+  onBack?: () => void;
   onSuccess: (token: string, email: string) => void;
 }
 
@@ -25,30 +27,35 @@ const LIVE_PIPELINES = [
     badge: "B2B → Master Catalog",
     source: "WL Optical Mouse (Box/10)",
     target: "MST-001 • Wireless Optical Mouse",
-    confidence: "94%",
+    confidence: "96% match",
   },
   {
-    badge: "B2C → Master Catalog",
-    source: "Ergo Mesh Office Chair",
-    target: "MST-010 • Ergonomic Mesh Office Chair",
-    confidence: "98%",
+    badge: "Invoice AI • MRP & GST",
+    source: "Purchase Invoice PDF / JPG",
+    target: "MRP Verified • 18% GST Checked",
+    confidence: "100% verified",
   },
   {
-    badge: "Tenant SQL Guard",
-    source: '"Top revenue stores this week?"',
-    target: "WITH orders AS (org_id = :id) SELECT store...",
-    confidence: "100%",
+    badge: "Business Copilot",
+    source: '"Which stores led revenue?"',
+    target: "West Store leads with $1,380 revenue",
+    confidence: "Live Data",
   },
 ];
 
-export function AuthCard({ onSuccess }: AuthCardProps) {
-  const [mode, setMode] = useState<"login" | "register">("register");
+export function AuthCard({ initialMode = "register", onBack, onSuccess }: AuthCardProps) {
+  const { brandTheme } = useBrandTheme();
+  const [mode, setMode] = useState<"login" | "register">(initialMode);
   const [orgName, setOrgName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [activeSlide, setActiveSlide] = useState(0);
+
+  useEffect(() => {
+    setMode(initialMode);
+  }, [initialMode]);
 
   useEffect(() => {
     const id = setInterval(() => {
@@ -77,74 +84,82 @@ export function AuthCard({ onSuccess }: AuthCardProps) {
   const current = LIVE_PIPELINES[activeSlide];
 
   return (
-    <div className="min-h-screen grid grid-cols-1 lg:grid-cols-12 bg-[#020617] text-white overflow-hidden relative">
-      {/* Ambient 3D Neural Mesh Background */}
+    <div className={`min-h-screen grid grid-cols-1 lg:grid-cols-12 ${brandTheme.heroBg} text-white overflow-hidden relative transition-colors duration-500`}>
       <Neural3DCanvas className="absolute inset-0 w-full h-full opacity-75" />
 
-      {/* Ambient radial orbs */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -top-28 -left-24 h-96 w-96 rounded-full bg-indigo-600/25 blur-3xl animate-pulse-glow"
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute bottom-0 right-1/3 h-80 w-80 rounded-full bg-cyan-500/20 blur-3xl animate-pulse-glow"
+        className={`pointer-events-none absolute -top-28 -left-24 h-96 w-96 rounded-full ${brandTheme.glowClass} blur-3xl animate-pulse-glow`}
       />
 
       {/* Left Hero Showcase */}
       <section className="relative z-10 lg:col-span-7 p-8 sm:p-12 lg:p-16 flex flex-col justify-between border-b lg:border-b-0 lg:border-r border-white/10">
         <div>
-          <div className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/15 backdrop-blur-md text-xs font-medium text-cyan-200">
-            <span className="h-2 w-2 rounded-full bg-amber-400 animate-ping" />
-            Business Copilot AI • 3D Operations &amp; Automapping
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <div className="flex items-center gap-3">
+              <img src="/logo.png" alt="Business Copilot AI Logo" className="h-9 w-9 rounded-xl shadow-md ring-1 ring-white/20" />
+              <span className="font-bold tracking-tight text-sm sm:text-base">Business Copilot AI</span>
+            </div>
+            <div className="flex items-center gap-2">
+              <ThemeSwitcher dark />
+              {onBack && (
+                <button
+                  type="button"
+                  onClick={onBack}
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-white/20 bg-white/5 hover:bg-white/15 text-xs font-semibold cursor-pointer"
+                >
+                  <ArrowLeft className="h-3.5 w-3.5" /> Home
+                </button>
+              )}
+            </div>
           </div>
 
-          <h1 className="mt-7 text-3xl sm:text-5xl font-bold tracking-tight leading-[1.1] text-white max-w-2xl">
-            Unified{" "}
-            <span className="bg-gradient-to-r from-cyan-300 via-blue-400 to-amber-300 bg-clip-text text-transparent">
-              AI Automapping
+          <h1 className="mt-8 text-3xl sm:text-5xl font-bold tracking-tight leading-[1.1] text-white max-w-2xl">
+            Smart{" "}
+            <span className={`bg-gradient-to-r ${brandTheme.accentText} bg-clip-text text-transparent`}>
+              Business Operations
             </span>{" "}
-            &amp; Tenant-Isolated Analytics.
+            for Every Organization.
           </h1>
           <p className="mt-4 text-sm sm:text-base text-slate-300 max-w-xl leading-relaxed">
-            Onboard any B2B, B2C, wholesale, or retail organization in seconds. Automatically map supplier SKUs to
-            your Master Catalog and query live ledgers in plain English.
+            Upload orders, inventory, and invoices (PDF, JPG, CSV, Excel), auto-map B2B/B2C items to your Master
+            Catalog, and get instant answers from your Business Copilot.
           </p>
         </div>
 
-        {/* 3D Floating Holographic Card Stack */}
+        {/* 3D Floating Pipeline Card */}
         <div className="my-10 max-w-xl">
           <Tilt3DCard intensity={10}>
-            <div className="animate-float-3d rounded-2xl border border-cyan-400/30 bg-slate-900/75 backdrop-blur-xl p-5 shadow-[0_25px_70px_-15px_rgba(37,99,235,0.45)]">
+            <div className="animate-float-3d rounded-2xl border border-white/20 bg-slate-900/75 backdrop-blur-xl p-5 shadow-2xl">
               <div className="flex items-center justify-between text-xs mb-3">
                 <span className="inline-flex items-center gap-1.5 font-semibold text-cyan-300">
                   <Sparkles className="h-3.5 w-3.5" /> {current.badge}
                 </span>
                 <span className="px-2 py-0.5 rounded-full bg-emerald-500/20 border border-emerald-400/30 text-emerald-300 font-mono">
-                  {current.confidence} match
+                  {current.confidence}
                 </span>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-11 gap-2 items-center">
                 <div className="sm:col-span-5 rounded-xl bg-white/5 border border-white/10 p-3">
-                  <p className="text-[10px] uppercase tracking-wider text-slate-400">Incoming Org Item</p>
+                  <p className="text-[10px] uppercase tracking-wider text-slate-400">Input</p>
                   <p className="text-xs sm:text-sm font-medium text-white mt-1 truncate">{current.source}</p>
                 </div>
 
                 <div className="sm:col-span-1 flex justify-center">
-                  <div className="h-7 w-7 rounded-full bg-gradient-to-tr from-blue-500 to-cyan-400 flex items-center justify-center shadow-lg shadow-cyan-500/30">
-                    <ArrowRight className="h-3.5 w-3.5 text-slate-950" />
+                  <div className="h-7 w-7 rounded-full bg-white/15 flex items-center justify-center">
+                    <ArrowRight className="h-3.5 w-3.5 text-cyan-300" />
                   </div>
                 </div>
 
-                <div className="sm:col-span-5 rounded-xl bg-indigo-500/15 border border-indigo-400/30 p-3">
-                  <p className="text-[10px] uppercase tracking-wider text-indigo-300">Master / Guarded Output</p>
-                  <p className="text-xs sm:text-sm font-mono text-cyan-100 mt-1 truncate">{current.target}</p>
+                <div className="sm:col-span-5 rounded-xl bg-white/10 border border-white/15 p-3">
+                  <p className="text-[10px] uppercase tracking-wider text-cyan-300">Automated Result</p>
+                  <p className="text-xs sm:text-sm font-medium text-white mt-1 truncate">{current.target}</p>
                 </div>
               </div>
 
               <div className="mt-3 h-1.5 w-full rounded-full bg-slate-800 overflow-hidden">
-                <div className="h-full w-1/2 rounded-full bg-gradient-to-r from-cyan-400 via-blue-500 to-amber-400 animate-beam" />
+                <div className="h-full w-1/2 rounded-full bg-gradient-to-r from-cyan-400 via-blue-500 to-emerald-400 animate-beam" />
               </div>
             </div>
           </Tilt3DCard>
@@ -153,27 +168,27 @@ export function AuthCard({ onSuccess }: AuthCardProps) {
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 max-w-2xl text-xs">
           <div className="rounded-xl border border-white/10 bg-white/5 backdrop-blur-md p-3.5">
             <Layers className="h-4 w-4 text-cyan-300 mb-1.5" />
-            <p className="font-semibold text-white">B2B &amp; B2C Ready</p>
-            <p className="text-slate-400 mt-0.5">Auto-maps new org SKUs to existing Master Items.</p>
+            <p className="font-semibold text-white">B2B &amp; B2C Automap</p>
+            <p className="text-slate-400 mt-0.5">Maps new org items to Master Catalog.</p>
           </div>
           <div className="rounded-xl border border-white/10 bg-white/5 backdrop-blur-md p-3.5">
-            <ShieldCheck className="h-4 w-4 text-amber-300 mb-1.5" />
-            <p className="font-semibold text-white">Tenant CTE Guard</p>
-            <p className="text-slate-400 mt-0.5">Read-only SQL isolated per organization.</p>
+            <Receipt className="h-4 w-4 text-amber-300 mb-1.5" />
+            <p className="font-semibold text-white">Invoice MRP &amp; GST</p>
+            <p className="text-slate-400 mt-0.5">Extracts &amp; stores sales/purchase bills.</p>
           </div>
           <div className="rounded-xl border border-white/10 bg-white/5 backdrop-blur-md p-3.5">
-            <Cpu className="h-4 w-4 text-indigo-300 mb-1.5" />
-            <p className="font-semibold text-white">Hybrid AI Engine</p>
-            <p className="text-slate-400 mt-0.5">Groq / Gemini / Ollama + instant similarity fallback.</p>
+            <Cpu className="h-4 w-4 text-emerald-300 mb-1.5" />
+            <p className="font-semibold text-white">Business Copilot</p>
+            <p className="text-slate-400 mt-0.5">Answers directly from your data.</p>
           </div>
         </div>
       </section>
 
-      {/* Right 3D Glassmorphic Auth Card */}
+      {/* Right 3D Auth Card */}
       <section className="relative z-10 lg:col-span-5 flex items-center justify-center p-6 sm:p-12">
         <div className="w-full max-w-md">
           <Tilt3DCard intensity={7}>
-            <div className="rounded-3xl bg-white/95 backdrop-blur-2xl border border-white/40 p-8 text-[#0F172A] shadow-[0_30px_90px_-20px_rgba(56,189,248,0.35)]">
+            <div className="rounded-3xl bg-white/95 backdrop-blur-2xl border border-white/40 p-8 text-[#0F172A] shadow-2xl">
               <div className="flex items-center justify-between mb-6">
                 <div>
                   <h2 className="text-xl font-bold tracking-tight text-[#0F172A]">
@@ -181,13 +196,11 @@ export function AuthCard({ onSuccess }: AuthCardProps) {
                   </h2>
                   <p className="text-xs text-slate-500 mt-1">
                     {mode === "register"
-                      ? "Create an organization & start automapping items."
+                      ? "Create an organization & start automating."
                       : "Sign in to access your 3D dashboard & AI tools."}
                   </p>
                 </div>
-                <div className="h-10 w-10 rounded-2xl bg-gradient-to-br from-blue-600 to-cyan-500 flex items-center justify-center text-white shadow-lg shadow-blue-500/30">
-                  <Database className="h-5 w-5" />
-                </div>
+                <img src="/logo.png" alt="Business Copilot AI" className="h-10 w-10 rounded-2xl shadow-md" />
               </div>
 
               <div className="grid grid-cols-2 gap-1.5 rounded-xl bg-slate-100 p-1 mb-6">
@@ -198,9 +211,7 @@ export function AuthCard({ onSuccess }: AuthCardProps) {
                     setError(null);
                   }}
                   className={`py-2 text-xs font-semibold rounded-lg transition-all cursor-pointer ${
-                    mode === "register"
-                      ? "bg-white text-blue-700 shadow-sm"
-                      : "text-slate-600 hover:text-slate-900"
+                    mode === "register" ? "bg-white text-blue-700 shadow-sm" : "text-slate-600 hover:text-slate-900"
                   }`}
                 >
                   Create Organization
@@ -212,9 +223,7 @@ export function AuthCard({ onSuccess }: AuthCardProps) {
                     setError(null);
                   }}
                   className={`py-2 text-xs font-semibold rounded-lg transition-all cursor-pointer ${
-                    mode === "login"
-                      ? "bg-white text-blue-700 shadow-sm"
-                      : "text-slate-600 hover:text-slate-900"
+                    mode === "login" ? "bg-white text-blue-700 shadow-sm" : "text-slate-600 hover:text-slate-900"
                   }`}
                 >
                   Sign In
@@ -288,9 +297,9 @@ export function AuthCard({ onSuccess }: AuthCardProps) {
                 <button
                   type="submit"
                   disabled={loading}
-                  className="w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-blue-700 via-indigo-600 to-cyan-600 hover:brightness-110 disabled:opacity-60 text-white text-sm font-semibold shadow-lg shadow-blue-600/30 transition-all cursor-pointer flex items-center justify-center gap-2"
+                  className={`w-full py-2.5 px-4 rounded-xl ${brandTheme.gradientBtn} hover:brightness-110 disabled:opacity-60 text-white text-sm font-semibold shadow-lg transition-all cursor-pointer flex items-center justify-center gap-2`}
                 >
-                  <Terminal className="h-4 w-4" />
+                  <Sparkles className="h-4 w-4" />
                   {loading
                     ? "Authenticating..."
                     : mode === "register"
