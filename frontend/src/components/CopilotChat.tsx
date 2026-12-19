@@ -61,17 +61,17 @@ export function CopilotChat({
   return (
     <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
       <div className="lg:col-span-8 space-y-5">
-        <div className="rounded-2xl bg-white border border-slate-200 p-5 sm:p-6 shadow-sm space-y-4">
+        <div className="rounded-2xl bg-[#130D21]/90 border border-white/15 p-5 sm:p-6 shadow-xl space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div>
-              <h2 className="text-base font-bold text-[#0F172A] flex items-center gap-2">
-                <Sparkles className="h-4 w-4 text-blue-600" /> Business Copilot
+              <h2 className="text-base font-bold text-white flex items-center gap-2">
+                <Sparkles className="h-4 w-4 text-amber-300" /> Business Copilot
               </h2>
-              <p className="text-xs text-[#475569] mt-0.5">
+              <p className="text-xs text-slate-400 mt-0.5">
                 Ask questions in plain English — answered directly from your organization&apos;s uploaded business data.
               </p>
             </div>
-            <span className="text-[11px] font-semibold px-2.5 py-1 rounded-full bg-slate-100 text-slate-700">
+            <span className="text-[11px] font-semibold px-2.5 py-1 rounded-full bg-purple-500/20 border border-purple-400/30 text-purple-200">
               Live Business Data
             </span>
           </div>
@@ -83,7 +83,7 @@ export function CopilotChat({
                 type="button"
                 onClick={() => ask(s)}
                 disabled={loading}
-                className="text-xs px-3 py-1.5 rounded-xl border border-slate-200 bg-slate-50 hover:bg-blue-50 hover:border-blue-300 text-slate-700 transition cursor-pointer"
+                className="text-xs px-3 py-1.5 rounded-xl border border-white/15 bg-white/5 hover:bg-purple-500/20 hover:border-purple-400/40 text-slate-200 transition cursor-pointer"
               >
                 {s}
               </button>
@@ -102,7 +102,7 @@ export function CopilotChat({
               value={question}
               onChange={(e) => setQuestion(e.target.value)}
               placeholder="Ask about store sales, delayed orders, inventory stock, or products..."
-              className="flex-1 px-4 py-2.5 text-sm border border-slate-300 rounded-xl focus:border-blue-600 focus:outline-none"
+              className="flex-1 px-4 py-2.5 text-sm border border-white/15 rounded-xl bg-white/5 text-white placeholder:text-slate-500 focus:border-purple-400 focus:outline-none"
             />
             <button
               type="submit"
@@ -115,26 +115,26 @@ export function CopilotChat({
           </form>
 
           {error && (
-            <div role="alert" className="rounded-xl bg-red-50 border border-red-200 px-3 py-2 text-xs text-red-700">
+            <div role="alert" className="rounded-xl bg-rose-500/15 border border-rose-400/30 px-3 py-2 text-xs text-rose-200">
               {error}
             </div>
           )}
 
           {latest && (
-            <div className="rounded-2xl border border-slate-200 bg-slate-50/80 p-4 space-y-4">
+            <div className="rounded-2xl border border-purple-400/25 bg-black/40 p-4 space-y-4">
               <div className="flex items-center justify-between gap-2 text-xs">
-                <span className="font-semibold text-[#0F172A]">{latest.question}</span>
-                <span className="font-mono text-[#475569] shrink-0">{latest.latency_ms} ms</span>
+                <span className="font-semibold text-white">{latest.question}</span>
+                <span className="font-mono text-amber-300 shrink-0">{latest.latency_ms} ms</span>
               </div>
 
-              <p className="text-sm text-[#0F172A] leading-relaxed whitespace-pre-wrap max-w-[78ch]">
+              <p className="text-sm text-slate-200 leading-relaxed whitespace-pre-wrap max-w-[78ch]">
                 {latest.answer}
               </p>
 
               {latest.rows.length > 0 && (
-                <div className="overflow-x-auto rounded-xl border border-slate-200 bg-white">
+                <div className="overflow-x-auto rounded-xl border border-white/10 bg-black/40">
                   <table className="w-full text-xs text-left">
-                    <thead className="bg-slate-50 border-b border-slate-200 text-slate-600">
+                    <thead className="bg-white/5 border-b border-white/10 text-slate-300">
                       <tr>
                         {Object.keys(latest.rows[0]).map((k) => (
                           <th key={k} className="px-3 py-2 font-semibold">
@@ -143,11 +143,11 @@ export function CopilotChat({
                         ))}
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-slate-100">
+                    <tbody className="divide-y divide-white/10">
                       {latest.rows.map((r, idx) => (
-                        <tr key={idx} className="hover:bg-slate-50">
+                        <tr key={idx} className="hover:bg-white/5">
                           {Object.keys(latest.rows[0]).map((k) => (
-                            <td key={k} className="px-3 py-2 font-mono tabular-nums text-slate-800">
+                            <td key={k} className="px-3 py-2 font-mono tabular-nums text-slate-200">
                               {String(r[k] ?? "")}
                             </td>
                           ))}
@@ -163,9 +163,9 @@ export function CopilotChat({
       </div>
 
       <aside className="lg:col-span-4">
-        <div className="rounded-2xl bg-white border border-slate-200 p-5 shadow-sm space-y-3">
-          <h3 className="text-sm font-bold text-[#0F172A] flex items-center gap-2">
-            <History className="h-4 w-4 text-blue-600" /> Recent Questions
+        <div className="rounded-2xl bg-[#130D21]/90 border border-white/15 p-5 shadow-xl space-y-3">
+          <h3 className="text-sm font-bold text-white flex items-center gap-2">
+            <History className="h-4 w-4 text-purple-300" /> Recent Questions
           </h3>
           {history.length === 0 ? (
             <p className="text-xs text-slate-400 py-6 text-center">No questions asked yet.</p>
@@ -176,10 +176,10 @@ export function CopilotChat({
                   key={idx}
                   type="button"
                   onClick={() => ask(h.question)}
-                  className="w-full text-left rounded-xl border border-slate-200 hover:border-blue-300 bg-slate-50/70 hover:bg-blue-50/40 p-3 transition cursor-pointer"
+                  className="w-full text-left rounded-xl border border-white/10 hover:border-purple-400/40 bg-white/5 hover:bg-purple-500/15 p-3 transition cursor-pointer"
                 >
-                  <p className="text-xs font-semibold text-[#0F172A] line-clamp-2">{h.question}</p>
-                  <p className="text-[11px] text-slate-500 mt-1 line-clamp-2">{h.answer}</p>
+                  <p className="text-xs font-semibold text-white line-clamp-2">{h.question}</p>
+                  <p className="text-[11px] text-slate-400 mt-1 line-clamp-2">{h.answer}</p>
                 </button>
               ))}
             </div>

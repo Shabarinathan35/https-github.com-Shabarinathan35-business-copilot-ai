@@ -223,52 +223,52 @@ export function AutoMapPanel({ token }: AutoMapPanelProps) {
       {/* 3D KPI Strip */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
         <Tilt3DCard>
-          <div className="rounded-2xl bg-gradient-to-br from-slate-900 to-indigo-950 text-white p-5 border border-indigo-500/30 shadow-lg">
-            <p className="text-[11px] uppercase tracking-wider text-indigo-300">Org Items Loaded</p>
+          <div className="rounded-2xl bg-gradient-to-br from-[#19112B] to-[#130D21] text-white p-5 border border-purple-400/35 shadow-lg">
+            <p className="text-[11px] uppercase tracking-wider text-purple-300">Org Items Loaded</p>
             <p className="text-3xl font-bold tabular-nums mt-1">{summary.total}</p>
             <p className="text-xs text-slate-400 mt-1">{masters.length} Master Items available</p>
           </div>
         </Tilt3DCard>
 
         <Tilt3DCard>
-          <div className="rounded-2xl bg-white p-5 border border-emerald-200 shadow-sm">
-            <p className="text-[11px] uppercase tracking-wider text-emerald-700">Auto-Mapped / Approved</p>
-            <p className="text-3xl font-bold tabular-nums text-emerald-600 mt-1">
+          <div className="rounded-2xl bg-[#130D21]/90 p-5 border border-emerald-400/25 shadow-xl">
+            <p className="text-[11px] uppercase tracking-wider text-emerald-300">Auto-Mapped / Approved</p>
+            <p className="text-3xl font-bold tabular-nums text-emerald-300 mt-1">
               {summary.auto_mapped + summary.approved}
             </p>
-            <p className="text-xs text-slate-500 mt-1">High-confidence master links</p>
+            <p className="text-xs text-slate-400 mt-1">High-confidence master links</p>
           </div>
         </Tilt3DCard>
 
         <Tilt3DCard>
-          <div className="rounded-2xl bg-white p-5 border border-amber-200 shadow-sm">
-            <p className="text-[11px] uppercase tracking-wider text-amber-700">Needs Review / Unmapped</p>
-            <p className="text-3xl font-bold tabular-nums text-amber-600 mt-1">
+          <div className="rounded-2xl bg-[#130D21]/90 p-5 border border-amber-400/25 shadow-xl">
+            <p className="text-[11px] uppercase tracking-wider text-amber-300">Needs Review / Unmapped</p>
+            <p className="text-3xl font-bold tabular-nums text-amber-300 mt-1">
               {summary.needs_review + summary.unmapped}
             </p>
-            <p className="text-xs text-slate-500 mt-1">Ready for approve or promote</p>
+            <p className="text-xs text-slate-400 mt-1">Ready for approve or promote</p>
           </div>
         </Tilt3DCard>
 
         <Tilt3DCard>
-          <div className="rounded-2xl bg-white p-5 border border-blue-200 shadow-sm">
-            <p className="text-[11px] uppercase tracking-wider text-blue-700">Avg AI Confidence</p>
-            <p className="text-3xl font-bold tabular-nums text-blue-700 mt-1">
+          <div className="rounded-2xl bg-[#130D21]/90 p-5 border border-purple-400/25 shadow-xl">
+            <p className="text-[11px] uppercase tracking-wider text-purple-300">Avg AI Confidence</p>
+            <p className="text-3xl font-bold tabular-nums text-purple-200 mt-1">
               {Math.round(summary.avg_confidence * 100)}%
             </p>
-            <p className="text-xs text-slate-500 mt-1">Hybrid token + LLM scorer</p>
+            <p className="text-xs text-slate-400 mt-1">Hybrid token + AI scorer</p>
           </div>
         </Tilt3DCard>
       </div>
 
       {/* Action Control Bar */}
-      <div className="rounded-2xl bg-white border border-slate-200 p-5 shadow-sm space-y-4">
+      <div className="rounded-2xl bg-[#130D21]/90 border border-white/15 p-5 shadow-xl space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
-            <h2 className="text-base font-bold text-slate-900 flex items-center gap-2">
-              <Sparkles className="h-4 w-4 text-blue-600" /> AI Organization-to-Master Automapper
+            <h2 className="text-base font-bold text-white flex items-center gap-2">
+              <Sparkles className="h-4 w-4 text-amber-300" /> AI Organization-to-Master Automapper
             </h2>
-            <p className="text-xs text-slate-500 mt-0.5">
+            <p className="text-xs text-slate-400 mt-0.5">
               Load B2B, B2C, wholesale, or retail items — new organizations automatically map against existing Master Items.
             </p>
           </div>
@@ -276,9 +276,9 @@ export function AutoMapPanel({ token }: AutoMapPanelProps) {
           <button
             type="button"
             onClick={() => setShowMasters((s) => !s)}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-slate-200 hover:bg-slate-50 text-xs font-semibold text-slate-700 cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-white/15 bg-white/5 hover:bg-white/10 text-xs font-semibold text-slate-200 cursor-pointer"
           >
-            <Database className="h-3.5 w-3.5 text-indigo-600" />
+            <Database className="h-3.5 w-3.5 text-purple-300" />
             {showMasters ? "Hide" : "View"} Master Catalog ({masters.length})
           </button>
         </div>
@@ -287,7 +287,7 @@ export function AutoMapPanel({ token }: AutoMapPanelProps) {
           <select
             value={businessType}
             onChange={(e) => setBusinessType(e.target.value as typeof businessType)}
-            className="px-3 py-2 rounded-xl border border-slate-300 bg-slate-50 text-xs font-semibold text-slate-800"
+            className="px-3 py-2 rounded-xl border border-white/15 bg-[#1B132D] text-xs font-semibold text-white"
           >
             <option value="b2b">B2B Supplier</option>
             <option value="b2c">B2C Retail</option>
@@ -299,12 +299,12 @@ export function AutoMapPanel({ token }: AutoMapPanelProps) {
             type="button"
             disabled={busy}
             onClick={handleLoadSample}
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-indigo-50 hover:bg-indigo-100 border border-indigo-200 text-xs font-semibold text-indigo-700 cursor-pointer disabled:opacity-50"
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-purple-500/20 hover:bg-purple-500/30 border border-purple-400/30 text-xs font-semibold text-purple-200 cursor-pointer disabled:opacity-50"
           >
             <Layers className="h-3.5 w-3.5" /> Load Sample {businessType.toUpperCase()} Items
           </button>
 
-          <label className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-xs font-semibold text-slate-700 cursor-pointer">
+          <label className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 text-xs font-semibold text-slate-200 cursor-pointer">
             <Upload className="h-3.5 w-3.5" /> Upload CSV / Excel
             <input
               type="file"
@@ -318,7 +318,7 @@ export function AutoMapPanel({ token }: AutoMapPanelProps) {
             type="button"
             disabled={busy || mappings.length === 0}
             onClick={handleRunAutoMap}
-            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 hover:brightness-110 text-white text-xs font-semibold shadow-md shadow-blue-600/25 cursor-pointer disabled:opacity-50"
+            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-gradient-to-r from-purple-600 via-fuchsia-600 to-amber-500 hover:brightness-110 text-white text-xs font-semibold shadow-md cursor-pointer disabled:opacity-50"
           >
             <Wand2 className={`h-3.5 w-3.5 ${busy ? "animate-spin" : ""}`} />
             {busy ? "Mapping..." : "Re-run AI Automap"}
@@ -326,12 +326,12 @@ export function AutoMapPanel({ token }: AutoMapPanelProps) {
         </div>
 
         {banner && (
-          <div className="rounded-xl bg-emerald-50 border border-emerald-200 px-3.5 py-2.5 text-xs text-emerald-800">
+          <div className="rounded-xl bg-emerald-500/15 border border-emerald-400/30 px-3.5 py-2.5 text-xs text-emerald-200">
             {banner}
           </div>
         )}
         {error && (
-          <div className="rounded-xl bg-rose-50 border border-rose-200 px-3.5 py-2.5 text-xs text-rose-700">
+          <div className="rounded-xl bg-rose-500/15 border border-rose-400/30 px-3.5 py-2.5 text-xs text-rose-200">
             {error}
           </div>
         )}
@@ -339,7 +339,7 @@ export function AutoMapPanel({ token }: AutoMapPanelProps) {
 
       {/* Master Catalog Drawer */}
       {showMasters && (
-        <div className="rounded-2xl bg-slate-900 text-white p-5 border border-slate-800 space-y-4">
+        <div className="rounded-2xl bg-[#100A1C] text-white p-5 border border-purple-400/25 space-y-4">
           <div className="flex items-center justify-between">
             <h3 className="text-sm font-semibold">Canonical Master Catalog</h3>
             <span className="text-xs text-slate-400">Shared target items for all organizations</span>
@@ -351,24 +351,24 @@ export function AutoMapPanel({ token }: AutoMapPanelProps) {
               placeholder="MST-013"
               value={newMaster.master_code}
               onChange={(e) => setNewMaster({ ...newMaster, master_code: e.target.value })}
-              className="px-3 py-1.5 rounded-lg bg-slate-800 border border-slate-700 text-xs"
+              className="px-3 py-1.5 rounded-lg bg-white/5 border border-white/15 text-xs text-white"
             />
             <input
               required
               placeholder="Master Item Name"
               value={newMaster.name}
               onChange={(e) => setNewMaster({ ...newMaster, name: e.target.value })}
-              className="sm:col-span-2 px-3 py-1.5 rounded-lg bg-slate-800 border border-slate-700 text-xs"
+              className="sm:col-span-2 px-3 py-1.5 rounded-lg bg-white/5 border border-white/15 text-xs text-white"
             />
             <input
               placeholder="Category"
               value={newMaster.category}
               onChange={(e) => setNewMaster({ ...newMaster, category: e.target.value })}
-              className="px-3 py-1.5 rounded-lg bg-slate-800 border border-slate-700 text-xs"
+              className="px-3 py-1.5 rounded-lg bg-white/5 border border-white/15 text-xs text-white"
             />
             <button
               type="submit"
-              className="inline-flex items-center justify-center gap-1 px-3 py-1.5 rounded-lg bg-cyan-500 text-slate-950 text-xs font-semibold cursor-pointer"
+              className="inline-flex items-center justify-center gap-1 px-3 py-1.5 rounded-lg bg-amber-400 text-slate-950 text-xs font-semibold cursor-pointer"
             >
               <Plus className="h-3.5 w-3.5" /> Add Master
             </button>
@@ -376,10 +376,10 @@ export function AutoMapPanel({ token }: AutoMapPanelProps) {
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5 max-h-60 overflow-y-auto">
             {masters.map((m) => (
-              <div key={m.id} className="rounded-xl bg-slate-800/70 border border-slate-700 p-3 text-xs">
+              <div key={m.id} className="rounded-xl bg-white/5 border border-white/10 p-3 text-xs">
                 <div className="flex items-center justify-between">
-                  <span className="font-mono text-cyan-300">{m.master_code}</span>
-                  <span className="text-[10px] px-2 py-0.5 rounded-full bg-slate-700 text-slate-300">{m.category}</span>
+                  <span className="font-mono text-amber-300">{m.master_code}</span>
+                  <span className="text-[10px] px-2 py-0.5 rounded-full bg-white/10 text-slate-300">{m.category}</span>
                 </div>
                 <p className="font-semibold text-white mt-1">{m.name}</p>
               </div>
@@ -403,8 +403,8 @@ export function AutoMapPanel({ token }: AutoMapPanelProps) {
             onClick={() => setFilter(f.key)}
             className={`px-3 py-1.5 rounded-full text-xs font-semibold transition cursor-pointer ${
               filter === f.key
-                ? "bg-slate-900 text-white shadow-sm"
-                : "bg-white border border-slate-200 text-slate-600 hover:bg-slate-50"
+                ? "bg-gradient-to-r from-purple-600 to-amber-500 text-white shadow-sm"
+                : "bg-white/5 border border-white/15 text-slate-300 hover:bg-white/10"
             }`}
           >
             {f.label}
@@ -414,8 +414,8 @@ export function AutoMapPanel({ token }: AutoMapPanelProps) {
 
       {/* Mapping Cards */}
       {visible.length === 0 ? (
-        <div className="rounded-2xl bg-white border border-dashed border-slate-300 p-10 text-center text-sm text-slate-500">
-          No organization items yet. Click <strong>Load Sample B2B/B2C Items</strong> or upload a CSV/Excel file above.
+        <div className="rounded-2xl bg-[#130D21]/80 border border-dashed border-white/20 p-10 text-center text-sm text-slate-400">
+          No organization items yet. Click <strong className="text-white">Load Sample B2B/B2C Items</strong> or upload a CSV/Excel file above.
         </div>
       ) : (
         <div className="space-y-3">
@@ -423,17 +423,17 @@ export function AutoMapPanel({ token }: AutoMapPanelProps) {
             const pct = Math.round(row.confidence * 100);
             return (
               <Tilt3DCard key={row.id} intensity={4}>
-                <div className="rounded-2xl bg-white border border-slate-200 p-4 shadow-xs grid grid-cols-1 lg:grid-cols-12 gap-4 items-center">
+                <div className="rounded-2xl bg-[#130D21]/90 border border-white/15 p-4 shadow-lg grid grid-cols-1 lg:grid-cols-12 gap-4 items-center">
                   {/* Source Org Item */}
                   <div className="lg:col-span-4 space-y-1">
                     <div className="flex items-center gap-2">
-                      <span className="px-2 py-0.5 rounded-md bg-slate-100 text-[10px] font-bold uppercase text-slate-700">
+                      <span className="px-2 py-0.5 rounded-md bg-purple-500/20 border border-purple-400/30 text-[10px] font-bold uppercase text-purple-200">
                         {row.business_type}
                       </span>
-                      <span className="font-mono text-xs text-slate-500">{row.source_sku}</span>
+                      <span className="font-mono text-xs text-slate-400">{row.source_sku}</span>
                     </div>
-                    <p className="text-sm font-semibold text-slate-900">{row.source_name}</p>
-                    <p className="text-xs text-slate-500">
+                    <p className="text-sm font-semibold text-white">{row.source_name}</p>
+                    <p className="text-xs text-slate-400">
                       {row.source_category || "Uncategorized"} • {row.source_unit}
                     </p>
                   </div>
@@ -441,20 +441,24 @@ export function AutoMapPanel({ token }: AutoMapPanelProps) {
                   {/* Confidence Beam */}
                   <div className="lg:col-span-3 space-y-1.5">
                     <div className="flex items-center justify-between text-xs">
-                      <span className="font-medium text-slate-600 flex items-center gap-1">
-                        <ArrowRight className="h-3.5 w-3.5 text-blue-600" /> AI Confidence
+                      <span className="font-medium text-slate-300 flex items-center gap-1">
+                        <ArrowRight className="h-3.5 w-3.5 text-amber-300" /> AI Confidence
                       </span>
-                      <span className="font-mono font-semibold text-slate-900">{pct}%</span>
+                      <span className="font-mono font-semibold text-white">{pct}%</span>
                     </div>
-                    <div className="h-2 w-full rounded-full bg-slate-100 overflow-hidden">
+                    <div className="h-2 w-full rounded-full bg-white/10 overflow-hidden">
                       <div
                         className={`h-full rounded-full transition-all ${
-                          pct >= 72 ? "bg-emerald-500" : pct >= 38 ? "bg-amber-500" : "bg-rose-400"
+                          pct >= 72
+                            ? "bg-gradient-to-r from-emerald-400 to-cyan-400"
+                            : pct >= 38
+                            ? "bg-gradient-to-r from-amber-400 to-orange-400"
+                            : "bg-rose-500"
                         }`}
                         style={{ width: `${Math.max(6, pct)}%` }}
                       />
                     </div>
-                    <p className="text-[11px] text-slate-500 truncate" title={row.match_reason}>
+                    <p className="text-[11px] text-slate-400 truncate" title={row.match_reason}>
                       {row.match_reason}
                     </p>
                   </div>
@@ -468,7 +472,7 @@ export function AutoMapPanel({ token }: AutoMapPanelProps) {
                           const val = Number(e.target.value);
                           if (val) handlePatch(row.id, { master_item_id: val, mapping_status: "approved" });
                         }}
-                        className="w-full px-2.5 py-1.5 rounded-lg border border-slate-200 bg-slate-50 text-xs font-medium text-slate-800"
+                        className="w-full px-2.5 py-1.5 rounded-lg border border-white/15 bg-[#1B132D] text-xs font-medium text-white"
                       >
                         <option value="">-- Unmapped (Select Master Item) --</option>
                         {masters.map((m) => (
@@ -484,7 +488,7 @@ export function AutoMapPanel({ token }: AutoMapPanelProps) {
                         <button
                           type="button"
                           onClick={() => handlePatch(row.id, { mapping_status: "approved" })}
-                          className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold cursor-pointer"
+                          className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold cursor-pointer"
                         >
                           <Check className="h-3.5 w-3.5" /> Approve
                         </button>
@@ -493,13 +497,13 @@ export function AutoMapPanel({ token }: AutoMapPanelProps) {
                         <button
                           type="button"
                           onClick={() => handlePatch(row.id, { promote_to_master: true })}
-                          className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold cursor-pointer"
+                          className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-purple-600 hover:bg-purple-500 text-white text-xs font-semibold cursor-pointer"
                         >
                           <Plus className="h-3.5 w-3.5" /> Promote to Master
                         </button>
                       )}
                       {row.mapping_status === "approved" && (
-                        <span className="px-2.5 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 text-xs font-semibold">
+                        <span className="px-2.5 py-1 rounded-full bg-emerald-500/20 border border-emerald-400/30 text-emerald-300 text-xs font-semibold">
                           Approved
                         </span>
                       )}
