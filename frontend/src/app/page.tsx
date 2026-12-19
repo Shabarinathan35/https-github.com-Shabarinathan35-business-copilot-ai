@@ -9,7 +9,7 @@ import { DashboardView } from "@/components/DashboardView";
 import { InvoicePanel } from "@/components/InvoicePanel";
 import { LandingPage } from "@/components/LandingPage";
 import { UploadPanel } from "@/components/UploadPanel";
-import { ThemeSwitcher, useBrandTheme } from "@/lib/theme";
+import { useBrandTheme } from "@/lib/theme";
 import {
   api,
   type ChatHistoryItem,
@@ -204,7 +204,6 @@ export default function HomePage() {
           </form>
 
           <div className="flex items-center gap-2.5 shrink-0">
-            <ThemeSwitcher dark={false} />
             <button
               type="button"
               onClick={() => refreshAll(token)}

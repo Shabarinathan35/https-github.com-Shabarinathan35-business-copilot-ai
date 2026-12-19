@@ -14,7 +14,7 @@ import {
 } from "lucide-react";
 import { api } from "@/lib/api";
 import { Neural3DCanvas, Tilt3DCard } from "@/components/Scene3D";
-import { ThemeSwitcher, useBrandTheme } from "@/lib/theme";
+import { useBrandTheme } from "@/lib/theme";
 
 interface AuthCardProps {
   initialMode?: "login" | "register";
@@ -101,7 +101,6 @@ export function AuthCard({ initialMode = "register", onBack, onSuccess }: AuthCa
               <span className="font-bold tracking-tight text-sm sm:text-base">Business Copilot AI</span>
             </div>
             <div className="flex items-center gap-2">
-              <ThemeSwitcher dark />
               {onBack && (
                 <button
                   type="button"
