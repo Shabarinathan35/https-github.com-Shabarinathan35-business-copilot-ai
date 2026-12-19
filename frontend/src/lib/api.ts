@@ -187,7 +187,12 @@ export const api = {
 
   history: (token: string) => request<ChatHistoryItem[]>("/ai/history", {}, token),
 
-  masterItems: (token: string) => request<{ items: MasterItem[] }>("/automap/master-items", {}, token),
+  masterItems: (token: string, q = "", limit = 100) =>
+    request<{ total: number; items: MasterItem[] }>(
+      `/automap/master-items?q=${encodeURIComponent(q)}&limit=${limit}`,
+      {},
+      token
+    ),
 
   createMasterItem: (
     token: string,
@@ -199,8 +204,12 @@ export const api = {
       token
     ),
 
-  mappings: (token: string) =>
-    request<{ summary: AutoMapSummary; mappings: OrgItemMapping[] }>("/automap/mappings", {}, token),
+  mappings: (token: string, status = "all", q = "", limit = 50, offset = 0) =>
+    request<{ summary: AutoMapSummary; filtered_total: number; mappings: OrgItemMapping[] }>(
+      `/automap/mappings?status=${encodeURIComponent(status)}&q=${encodeURIComponent(q)}&limit=${limit}&offset=${offset}`,
+      {},
+      token
+    ),
 
   loadOrgItems: (
     token: string,

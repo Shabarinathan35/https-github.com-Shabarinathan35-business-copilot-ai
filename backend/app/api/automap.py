@@ -76,9 +76,21 @@ def _serialize_mapping(item: OrgItemMapping, masters_by_id: dict[int, MasterItem
 
 
 @router.get("/master-items")
-def list_master_items(p: Principal = Depends(current_principal), db: Session = Depends(get_db)):
-    masters = ensure_default_master_items(db)
-    return {"items": [_serialize_master(m) for m in masters]}
+def list_master_items(
+    q: str = "",
+    limit: int = 100,
+    p: Principal = Depends(current_principal),
+    db: Session = Depends(get_db),
+):
+    ensure_default_master_items(db)
+    from sqlalchemy import func
+    total = db.scalar(select(func.count()).select_from(MasterItem)) or 0
+    stmt = select(MasterItem)
+    if q.strip():
+        like = f"%{q.strip()}%"
+        stmt = stmt.where(MasterItem.name.ilike(like) | MasterItem.master_code.ilike(like))
+    items = list(db.scalars(stmt.order_by(MasterItem.id).limit(max(1, min(limit, 500)))))
+    return {"total": total, "items": [_serialize_master(m) for m in items]}
 
 
 @router.post("/master-items")
@@ -209,26 +221,56 @@ def run_automapping(
 
 
 @router.get("/mappings")
-def list_mappings(p: Principal = Depends(current_principal), db: Session = Depends(get_db)):
-    masters = ensure_default_master_items(db)
-    masters_by_id = {m.id: m for m in masters}
-    items = list(
+def list_mappings(
+    status: str = "all",
+    q: str = "",
+    limit: int = 50,
+    offset: int = 0,
+    p: Principal = Depends(current_principal),
+    db: Session = Depends(get_db),
+):
+    ensure_default_master_items(db)
+    all_items = list(
         db.scalars(
             select(OrgItemMapping)
             .where(OrgItemMapping.organization_id == p.org_id)
-            .order_by(OrgItemMapping.id.desc())
+            .order_by(OrgItemMapping.id.asc())
         )
     )
-    serialized = [_serialize_mapping(i, masters_by_id) for i in items]
     counts = {
-        "total": len(items),
-        "auto_mapped": sum(1 for i in items if i.mapping_status == "auto_mapped"),
-        "needs_review": sum(1 for i in items if i.mapping_status == "needs_review"),
-        "approved": sum(1 for i in items if i.mapping_status == "approved"),
-        "unmapped": sum(1 for i in items if i.mapping_status in ("unmapped", "rejected")),
-        "avg_confidence": round(sum(i.confidence for i in items) / len(items), 3) if items else 0.0,
+        "total": len(all_items),
+        "auto_mapped": sum(1 for i in all_items if i.mapping_status == "auto_mapped"),
+        "needs_review": sum(1 for i in all_items if i.mapping_status == "needs_review"),
+        "approved": sum(1 for i in all_items if i.mapping_status == "approved"),
+        "unmapped": sum(1 for i in all_items if i.mapping_status in ("unmapped", "rejected")),
+        "avg_confidence": round(sum(i.confidence for i in all_items) / len(all_items), 3) if all_items else 0.0,
     }
-    return {"summary": counts, "mappings": serialized}
+
+    filtered = all_items
+    if status != "all":
+        if status == "unmapped":
+            filtered = [i for i in filtered if i.mapping_status in ("unmapped", "rejected")]
+        else:
+            filtered = [i for i in filtered if i.mapping_status == status]
+    if q.strip():
+        needle = q.strip().lower()
+        filtered = [
+            i for i in filtered
+            if needle in i.source_name.lower() or needle in i.source_sku.lower()
+        ]
+
+    page = filtered[offset : offset + max(1, min(limit, 200))]
+    needed_master_ids = {i.master_item_id for i in page if i.master_item_id is not None}
+    masters_by_id = (
+        {m.id: m for m in db.scalars(select(MasterItem).where(MasterItem.id.in_(needed_master_ids)))}
+        if needed_master_ids
+        else {}
+    )
+    return {
+        "summary": counts,
+        "filtered_total": len(filtered),
+        "mappings": [_serialize_mapping(i, masters_by_id) for i in page],
+    }
 
 
 @router.patch("/mappings/{item_id}")
