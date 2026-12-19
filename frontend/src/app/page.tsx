@@ -201,7 +201,7 @@ export default function HomePage() {
               token={token}
               history={history}
               initialQuestion={pendingQuestion}
-              onConsumeInitialQuestion={() => setPendingQuestion(null)}
+              onConsumedInitial={() => setPendingQuestion(null)}
               onNewTurn={() => refreshAll(token)}
             />
           )}
