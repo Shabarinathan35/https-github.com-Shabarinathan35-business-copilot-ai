@@ -43,6 +43,7 @@ def chat(body: ChatIn, p: Principal = Depends(current_principal),
     return result
 
 
+@router.post("/history")
 @router.get("/history")
 def history(p: Principal = Depends(current_principal), db: Session = Depends(get_db)):
     rows = db.scalars(select(ChatMessage).where(ChatMessage.organization_id == p.org_id)

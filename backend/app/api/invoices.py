@@ -96,6 +96,31 @@ def _serialize_invoice(inv: Invoice, items: list[InvoiceLineItem]) -> dict:
     }
 
 
+class InvoiceTypeReq(BaseModel):
+    invoice_type: str = "purchase"
+
+
+class InvoiceListReq(BaseModel):
+    invoice_type: str | None = None
+
+
+class InvoiceUpdatePostReq(InvoiceUpdateReq):
+    invoice_id: int
+
+
+class InvoiceDeleteReq(BaseModel):
+    invoice_id: int
+
+
+@router.post("/config/get")
+def get_invoice_config_post(
+    body: InvoiceTypeReq | None = None,
+    p: Principal = Depends(current_principal),
+    db: Session = Depends(get_db),
+):
+    return get_invoice_config(invoice_type=(body.invoice_type if body else "purchase"), p=p, db=db)
+
+
 @router.get("/config")
 def get_invoice_config(
     invoice_type: str = "purchase",
@@ -106,6 +131,7 @@ def get_invoice_config(
     return {"invoice_type": itype, "fields": _get_org_fields(db, p.org_id, itype)}
 
 
+@router.post("/config/save")
 @router.put("/config")
 def save_invoice_config(
     body: FieldConfigReq,
@@ -182,6 +208,15 @@ async def upload_invoice(
     return _serialize_invoice(inv, line_objs)
 
 
+@router.post("/list")
+def list_invoices_post(
+    body: InvoiceListReq | None = None,
+    p: Principal = Depends(current_principal),
+    db: Session = Depends(get_db),
+):
+    return list_invoices(invoice_type=(body.invoice_type if body else None), p=p, db=db)
+
+
 @router.get("")
 def list_invoices(
     invoice_type: str | None = None,
@@ -201,6 +236,15 @@ def list_invoices(
     for it in all_items:
         by_inv.setdefault(it.invoice_id, []).append(it)
     return {"invoices": [_serialize_invoice(i, by_inv.get(i.id, [])) for i in invoices]}
+
+
+@router.post("/update")
+def update_invoice_post(
+    body: InvoiceUpdatePostReq,
+    p: Principal = Depends(require_role("owner", "manager")),
+    db: Session = Depends(get_db),
+):
+    return update_invoice(invoice_id=body.invoice_id, body=body, p=p, db=db)
 
 
 @router.patch("/{invoice_id}")
@@ -255,6 +299,15 @@ def update_invoice(
     db.refresh(inv)
     items = list(db.scalars(select(InvoiceLineItem).where(InvoiceLineItem.invoice_id == inv.id)))
     return _serialize_invoice(inv, items)
+
+
+@router.post("/delete")
+def delete_invoice_post(
+    body: InvoiceDeleteReq,
+    p: Principal = Depends(require_role("owner", "manager")),
+    db: Session = Depends(get_db),
+):
+    return delete_invoice(invoice_id=body.invoice_id, p=p, db=db)
 
 
 @router.delete("/{invoice_id}")

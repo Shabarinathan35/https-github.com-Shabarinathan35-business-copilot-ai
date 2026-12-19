@@ -148,7 +148,7 @@ async function request<T>(path: string, init: RequestInit = {}, token?: string |
 }
 
 export const api = {
-  health: () => request<{ status: string }>("/health"),
+  health: () => request<{ status: string }>("/health", { method: "POST" }),
 
   register: (organization_name: string, email: string, password: string) =>
     request<AuthResponse>("/auth/register", {
@@ -162,13 +162,14 @@ export const api = {
       body: JSON.stringify({ email, password }),
     }),
 
-  salesDashboard: (token: string) => request<SalesDashboard>("/dashboard/sales", {}, token),
+  salesDashboard: (token: string) =>
+    request<SalesDashboard>("/dashboard/sales", { method: "POST" }, token),
 
   inventoryDashboard: (token: string) =>
-    request<{ reorder: InventoryItem[] }>("/dashboard/inventory", {}, token),
+    request<{ reorder: InventoryItem[] }>("/dashboard/inventory", { method: "POST" }, token),
 
   pendingOrders: (token: string) =>
-    request<{ orders: PendingOrder[] }>("/dashboard/orders/pending", {}, token),
+    request<{ orders: PendingOrder[] }>("/dashboard/orders/pending", { method: "POST" }, token),
 
   uploadOrders: (token: string, file: File) => {
     const form = new FormData();
@@ -185,12 +186,12 @@ export const api = {
   chat: (token: string, question: string) =>
     request<ChatResult>("/ai/chat", { method: "POST", body: JSON.stringify({ question }) }, token),
 
-  history: (token: string) => request<ChatHistoryItem[]>("/ai/history", {}, token),
+  history: (token: string) => request<ChatHistoryItem[]>("/ai/history", { method: "POST" }, token),
 
   masterItems: (token: string, q = "", limit = 100) =>
     request<{ total: number; items: MasterItem[] }>(
-      `/automap/master-items?q=${encodeURIComponent(q)}&limit=${limit}`,
-      {},
+      "/automap/master-items/list",
+      { method: "POST", body: JSON.stringify({ q, limit }) },
       token
     ),
 
@@ -199,15 +200,15 @@ export const api = {
     payload: { master_code: string; name: string; category: string; unit: string; description: string }
   ) =>
     request<MasterItem>(
-      "/automap/master-items",
+      "/automap/master-items/create",
       { method: "POST", body: JSON.stringify(payload) },
       token
     ),
 
   mappings: (token: string, status = "all", q = "", limit = 50, offset = 0) =>
     request<{ summary: AutoMapSummary; filtered_total: number; mappings: OrgItemMapping[] }>(
-      `/automap/mappings?status=${encodeURIComponent(status)}&q=${encodeURIComponent(q)}&limit=${limit}&offset=${offset}`,
-      {},
+      "/automap/mappings/list",
+      { method: "POST", body: JSON.stringify({ status, q, limit, offset }) },
       token
     ),
 
@@ -244,22 +245,22 @@ export const api = {
     payload: { master_item_id?: number; mapping_status?: string; promote_to_master?: boolean }
   ) =>
     request<OrgItemMapping>(
-      `/automap/mappings/${itemId}`,
-      { method: "PATCH", body: JSON.stringify(payload) },
+      "/automap/mappings/update",
+      { method: "POST", body: JSON.stringify({ item_id: itemId, ...payload }) },
       token
     ),
 
   invoiceConfig: (token: string, invoiceType: "sales" | "purchase") =>
     request<{ invoice_type: string; fields: string[] }>(
-      `/invoices/config?invoice_type=${invoiceType}`,
-      {},
+      "/invoices/config/get",
+      { method: "POST", body: JSON.stringify({ invoice_type: invoiceType }) },
       token
     ),
 
   saveInvoiceConfig: (token: string, invoiceType: "sales" | "purchase", fields: string[]) =>
     request<{ invoice_type: string; fields: string[] }>(
-      "/invoices/config",
-      { method: "PUT", body: JSON.stringify({ invoice_type: invoiceType, fields }) },
+      "/invoices/config/save",
+      { method: "POST", body: JSON.stringify({ invoice_type: invoiceType, fields }) },
       token
     ),
 
@@ -275,8 +276,8 @@ export const api = {
 
   listInvoices: (token: string, invoiceType?: "sales" | "purchase") =>
     request<{ invoices: InvoiceRecord[] }>(
-      invoiceType ? `/invoices?invoice_type=${invoiceType}` : "/invoices",
-      {},
+      "/invoices/list",
+      { method: "POST", body: JSON.stringify({ invoice_type: invoiceType ?? null }) },
       token
     ),
 
@@ -288,11 +289,15 @@ export const api = {
     }
   ) =>
     request<InvoiceRecord>(
-      `/invoices/${invoiceId}`,
-      { method: "PATCH", body: JSON.stringify(payload) },
+      "/invoices/update",
+      { method: "POST", body: JSON.stringify({ invoice_id: invoiceId, ...payload }) },
       token
     ),
 
   deleteInvoice: (token: string, invoiceId: number) =>
-    request<{ deleted: number }>(`/invoices/${invoiceId}`, { method: "DELETE" }, token),
+    request<{ deleted: number }>(
+      "/invoices/delete",
+      { method: "POST", body: JSON.stringify({ invoice_id: invoiceId }) },
+      token
+    ),
 };

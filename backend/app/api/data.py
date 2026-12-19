@@ -38,6 +38,7 @@ async def upload_products(file: UploadFile, p: Principal = Depends(require_role(
         raise HTTPException(422, str(e))
 
 
+@router.post("/dashboard/sales")
 @router.get("/dashboard/sales")
 def sales_dashboard(p: Principal = Depends(current_principal), db: Session = Depends(get_db)):
     """Pure SQL, no AI cost."""
@@ -53,6 +54,7 @@ def sales_dashboard(p: Principal = Depends(current_principal), db: Session = Dep
             "by_day": [{"date": d.isoformat(), "revenue": r} for d, r in by_day]}
 
 
+@router.post("/dashboard/inventory")
 @router.get("/dashboard/inventory")
 def inventory_dashboard(p: Principal = Depends(current_principal), db: Session = Depends(get_db)):
     low = db.scalars(select(Product).where(Product.organization_id == p.org_id,
@@ -61,6 +63,7 @@ def inventory_dashboard(p: Principal = Depends(current_principal), db: Session =
                          "reorder_level": x.reorder_level} for x in low]}
 
 
+@router.post("/dashboard/orders/pending")
 @router.get("/dashboard/orders/pending")
 def pending_orders(p: Principal = Depends(current_principal), db: Session = Depends(get_db)):
     rows = db.scalars(select(Order).where(Order.organization_id == p.org_id,

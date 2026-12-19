@@ -1,4 +1,4 @@
-# 100% open-source stack: PostgreSQL, Ollama (local LLM), FastAPI, Next.js
+# Microservice Architecture: PostgreSQL, Ollama, 4 Python FastAPI Services, API Gateway, Next.js Frontend
 services:
   db:
     image: pgvector/pgvector:pg16
@@ -7,11 +7,41 @@ services:
   ollama:
     image: ollama/ollama
     volumes: [ollama:/root/.ollama]
+  auth-service:
+    build: ./backend
+    env_file: .env
+    command: ["uvicorn", "microservices.auth_service:app", "--host", "0.0.0.0", "--port", "8001"]
+    ports: ["8001:8001"]
+    depends_on: [db]
+  automap-service:
+    build: ./backend
+    env_file: .env
+    command: ["uvicorn", "microservices.automap_service:app", "--host", "0.0.0.0", "--port", "8002"]
+    ports: ["8002:8002"]
+    depends_on: [db]
+  invoice-service:
+    build: ./backend
+    env_file: .env
+    command: ["uvicorn", "microservices.invoice_service:app", "--host", "0.0.0.0", "--port", "8003"]
+    ports: ["8003:8003"]
+    depends_on: [db]
+  copilot-service:
+    build: ./backend
+    env_file: .env
+    command: ["uvicorn", "microservices.copilot_service:app", "--host", "0.0.0.0", "--port", "8004"]
+    ports: ["8004:8004"]
+    depends_on: [db, ollama]
   api:
     build: ./backend
     env_file: .env
+    environment:
+      USE_HTTP_GATEWAY: "true"
+      AUTH_SERVICE_URL: http://auth-service:8001
+      AUTOMAP_SERVICE_URL: http://automap-service:8002
+      INVOICE_SERVICE_URL: http://invoice-service:8003
+      COPILOT_SERVICE_URL: http://copilot-service:8004
     ports: ["8000:8000"]
-    depends_on: [db, ollama]
+    depends_on: [auth-service, automap-service, invoice-service, copilot-service]
   frontend:
     build:
       context: ./frontend

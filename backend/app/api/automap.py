@@ -75,6 +75,32 @@ def _serialize_mapping(item: OrgItemMapping, masters_by_id: dict[int, MasterItem
     }
 
 
+class MasterListReq(BaseModel):
+    q: str = ""
+    limit: int = 100
+
+
+class MappingsListReq(BaseModel):
+    status: str = "all"
+    q: str = ""
+    limit: int = 50
+    offset: int = 0
+
+
+class MappingUpdatePostReq(UpdateMappingReq):
+    item_id: int
+
+
+@router.post("/master-items/list")
+def list_master_items_post(
+    body: MasterListReq | None = None,
+    p: Principal = Depends(current_principal),
+    db: Session = Depends(get_db),
+):
+    req = body or MasterListReq()
+    return list_master_items(q=req.q, limit=req.limit, p=p, db=db)
+
+
 @router.get("/master-items")
 def list_master_items(
     q: str = "",
@@ -93,6 +119,7 @@ def list_master_items(
     return {"total": total, "items": [_serialize_master(m) for m in items]}
 
 
+@router.post("/master-items/create")
 @router.post("/master-items")
 def create_master_item(
     body: MasterItemIn,
@@ -220,6 +247,16 @@ def run_automapping(
     return {"processed": len(items), **summary}
 
 
+@router.post("/mappings/list")
+def list_mappings_post(
+    body: MappingsListReq | None = None,
+    p: Principal = Depends(current_principal),
+    db: Session = Depends(get_db),
+):
+    req = body or MappingsListReq()
+    return list_mappings(status=req.status, q=req.q, limit=req.limit, offset=req.offset, p=p, db=db)
+
+
 @router.get("/mappings")
 def list_mappings(
     status: str = "all",
@@ -271,6 +308,15 @@ def list_mappings(
         "filtered_total": len(filtered),
         "mappings": [_serialize_mapping(i, masters_by_id) for i in page],
     }
+
+
+@router.post("/mappings/update")
+def update_mapping_post(
+    body: MappingUpdatePostReq,
+    p: Principal = Depends(require_role("owner", "manager")),
+    db: Session = Depends(get_db),
+):
+    return update_mapping(item_id=body.item_id, body=body, p=p, db=db)
 
 
 @router.patch("/mappings/{item_id}")

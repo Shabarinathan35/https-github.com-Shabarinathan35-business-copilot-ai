@@ -1,8 +1,9 @@
 from fastapi import APIRouter, Depends, HTTPException
-from pydantic import BaseModel, EmailStr, Field
+from pydantic import BaseModel, Field
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
+from app.api.deps import Principal, current_principal
 from app.core.database import get_db
 from app.core.security import create_token, hash_password, verify_password
 from app.models import Organization, User
@@ -42,3 +43,9 @@ def login(body: LoginIn, db: Session = Depends(get_db)):
         raise HTTPException(401, "Invalid credentials")
     return {"access_token": create_token(user.id, user.organization_id, user.role),
             "token_type": "bearer"}
+
+
+@router.post("/verify")
+def verify_auth(p: Principal = Depends(current_principal)):
+    """Auth service verification endpoint for gateway and downstream microservices."""
+    return {"authenticated": True, "user_id": p.user_id, "org_id": p.org_id, "role": p.role}
