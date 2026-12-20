@@ -153,3 +153,27 @@ class InvoiceLineItem(Base):
     line_total: Mapped[float] = mapped_column(Float, default=0.0)
     mrp_ok: Mapped[bool] = mapped_column(default=True)
     gst_ok: Mapped[bool] = mapped_column(default=True)
+
+
+class ExtractionSession(Base):
+    __tablename__ = "extraction_sessions"
+    id: Mapped[int] = mapped_column(primary_key=True)
+    organization_id: Mapped[int] = mapped_column(ForeignKey("organizations.id"), index=True)
+    filename: Mapped[str] = mapped_column(String(255))
+    file_type: Mapped[str] = mapped_column(String(30), default="")
+    extraction_engine: Mapped[str] = mapped_column(String(60), default="")
+    detected_columns_json: Mapped[str] = mapped_column(Text, default="[]")
+    suggested_fields_json: Mapped[str] = mapped_column(Text, default="[]")
+    rows_json: Mapped[str] = mapped_column(Text, default="[]")
+    raw_text: Mapped[str] = mapped_column(Text, default="")
+    row_count: Mapped[int] = mapped_column(Integer, default=0)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_now)
+
+
+class DocumentChunk(Base):
+    __tablename__ = "document_chunks"
+    id: Mapped[int] = mapped_column(primary_key=True)
+    session_id: Mapped[int] = mapped_column(ForeignKey("extraction_sessions.id", ondelete="CASCADE"), index=True)
+    organization_id: Mapped[int] = mapped_column(ForeignKey("organizations.id"), index=True)
+    chunk_index: Mapped[int] = mapped_column(Integer, default=0)
+    chunk_text: Mapped[str] = mapped_column(Text)

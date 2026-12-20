@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
-import { BarChart3, Layers, LogOut, MessageSquareText, Receipt, RefreshCw, ShieldCheck, Sparkles, Upload } from "lucide-react";
+import { BarChart3, FileSearch, Layers, LogOut, MessageSquareText, Receipt, RefreshCw, ShieldCheck, Sparkles, Upload } from "lucide-react";
 import { AdminPanel } from "@/components/AdminPanel";
 import { AuthCard } from "@/components/AuthCard";
 import { AutoMapPanel } from "@/components/AutoMapPanel";
@@ -10,6 +10,7 @@ import { DashboardView } from "@/components/DashboardView";
 import { InvoicePanel } from "@/components/InvoicePanel";
 import { LandingPage } from "@/components/LandingPage";
 import { Neural3DCanvas } from "@/components/Scene3D";
+import { SmartExtractorPanel } from "@/components/SmartExtractorPanel";
 import { UploadPanel } from "@/components/UploadPanel";
 import { useBrandTheme } from "@/lib/theme";
 import {
@@ -20,7 +21,7 @@ import {
   type SalesDashboard,
 } from "@/lib/api";
 
-type Tab = "dashboard" | "automap" | "invoices" | "chat" | "upload" | "admin";
+type Tab = "dashboard" | "extractor" | "automap" | "invoices" | "chat" | "upload" | "admin";
 
 export default function HomePage() {
   const { brandTheme } = useBrandTheme();
@@ -157,6 +158,13 @@ export default function HomePage() {
               activeClass={brandTheme.gradientBtn}
             />
             <NavItem
+              active={tab === "extractor"}
+              onClick={() => setTab("extractor")}
+              icon={<FileSearch className="h-4 w-4" />}
+              label="Smart Extractor"
+              activeClass={brandTheme.gradientBtn}
+            />
+            <NavItem
               active={tab === "automap"}
               onClick={() => setTab("automap")}
               icon={<Layers className="h-4 w-4" />}
@@ -253,6 +261,7 @@ export default function HomePage() {
               onGoToAutomap={() => setTab("automap")}
             />
           )}
+          {tab === "extractor" && <SmartExtractorPanel token={token} />}
           {tab === "automap" && <AutoMapPanel token={token} />}
           {tab === "invoices" && <InvoicePanel token={token} />}
           {tab === "chat" && (

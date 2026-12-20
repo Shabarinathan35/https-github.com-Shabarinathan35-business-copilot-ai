@@ -4,7 +4,7 @@ from contextlib import asynccontextmanager
 import httpx
 from fastapi import FastAPI, Request, Response
 
-from app.api import auth, automap, chat, data, invoices
+from app.api import auth, automap, chat, data, extractor, invoices
 from app.core.cors import apply_localhost_cors
 from app.core.database import ensure_schema
 import app.models  # noqa: F401
@@ -18,6 +18,7 @@ SERVICE_ROUTES = (
     ("/ai", os.getenv("COPILOT_SERVICE_URL", "http://127.0.0.1:8004")),
     ("/dashboard", os.getenv("COPILOT_SERVICE_URL", "http://127.0.0.1:8004")),
     ("/upload", os.getenv("COPILOT_SERVICE_URL", "http://127.0.0.1:8004")),
+    ("/extractor", os.getenv("COPILOT_SERVICE_URL", "http://127.0.0.1:8004")),
 )
 
 
@@ -72,6 +73,7 @@ else:
     app.include_router(chat.router)
     app.include_router(automap.router)
     app.include_router(invoices.router)
+    app.include_router(extractor.router)
 
 
 @app.get("/health")

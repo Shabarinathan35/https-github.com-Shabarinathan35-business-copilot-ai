@@ -96,6 +96,42 @@ export interface AutoMapSummary {
   avg_confidence: number;
 }
 
+export interface ExtractionUploadResult {
+  session_id: number;
+  filename: string;
+  file_type: string;
+  extraction_engine: string;
+  detected_columns: string[];
+  suggested_fields: string[];
+  presets: Record<string, string[]>;
+  row_count: number;
+  preview_rows: Record<string, string>[];
+  raw_text_preview: string;
+}
+
+export interface ExtractionOutputResult {
+  session_id: number;
+  filename: string;
+  extraction_engine: string;
+  detected_columns: string[];
+  fields: string[];
+  field_mapping: Record<string, string | null>;
+  total_rows: number;
+  totals: Record<string, number>;
+  rows: Record<string, string | number>[];
+}
+
+export interface ExtractionSessionItem {
+  session_id: number;
+  filename: string;
+  file_type: string;
+  extraction_engine: string;
+  detected_columns: string[];
+  suggested_fields: string[];
+  row_count: number;
+  created_at: string;
+}
+
 export interface OrgItemInput {
   source_sku: string;
   source_name: string;
@@ -358,4 +394,37 @@ export const api = {
       { method: "POST", body: JSON.stringify({ invoice_id: invoiceId }) },
       token
     ),
+
+  extractorUpload: (token: string, file: File) => {
+    const form = new FormData();
+    form.append("file", file);
+    return request<ExtractionUploadResult>("/extractor/upload", { method: "POST", body: form }, token);
+  },
+
+  extractorExtract: (token: string, sessionId: number, fields: string[]) =>
+    request<ExtractionOutputResult>(
+      "/extractor/extract",
+      { method: "POST", body: JSON.stringify({ session_id: sessionId, fields }) },
+      token
+    ),
+
+  extractorExportBlob: async (token: string, sessionId: number, fields: string[], format: "csv" | "xlsx") => {
+    const res = await fetch(`${API_BASE}/extractor/export`, {
+      method: "POST",
+      headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json" },
+      body: JSON.stringify({ session_id: sessionId, fields, format }),
+    });
+    if (!res.ok) throw new Error(`Export failed (${res.status})`);
+    return res.blob();
+  },
+
+  extractorAsk: (token: string, sessionId: number, question: string) =>
+    request<{ answer: string; retrieved_chunks: string[] }>(
+      "/extractor/ask",
+      { method: "POST", body: JSON.stringify({ session_id: sessionId, question }) },
+      token
+    ),
+
+  extractorSessions: (token: string) =>
+    request<{ sessions: ExtractionSessionItem[] }>("/extractor/sessions/list", { method: "POST" }, token),
 };
