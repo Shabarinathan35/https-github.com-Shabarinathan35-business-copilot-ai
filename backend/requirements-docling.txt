@@ -1,0 +1,4 @@
+# Optional heavy local/GPU/high-RAM layout & TableFormer engine (pulls torch + transformers).
+# Install on local machines or Hugging Face Spaces (16 GB RAM free tier):
+#   uv pip install -r requirements-docling.txt
+docling>=2.0

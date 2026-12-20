@@ -96,6 +96,29 @@ export interface AutoMapSummary {
   avg_confidence: number;
 }
 
+export interface ExtractionSuggestionPill {
+  label: string;
+  action: "extract" | "ask";
+  query: string;
+}
+
+export interface ExtractionProfile {
+  document_type: string;
+  suggested_fields: string[];
+  clarifying_question: string;
+  suggestion_pills: ExtractionSuggestionPill[];
+  quality: {
+    row_count: number;
+    column_count: number;
+    garbled_name_pct: number;
+    engine_used: string;
+    notes: string[];
+    balance_audit?: { total_rows?: number; mismatches?: number; balanced_pct?: number };
+    zero_stock_count?: number;
+    total_closing?: number;
+  };
+}
+
 export interface ExtractionUploadResult {
   session_id: number;
   filename: string;
@@ -107,6 +130,7 @@ export interface ExtractionUploadResult {
   row_count: number;
   preview_rows: Record<string, string>[];
   raw_text_preview: string;
+  profile?: ExtractionProfile;
 }
 
 export interface ExtractionOutputResult {
@@ -119,6 +143,10 @@ export interface ExtractionOutputResult {
   total_rows: number;
   totals: Record<string, number>;
   rows: Record<string, string | number>[];
+  schema_valid_count?: number;
+  schema_invalid_count?: number;
+  schema_accuracy_pct?: number;
+  validation_engine?: string;
 }
 
 export interface ExtractionSessionItem {
@@ -333,6 +361,16 @@ export const api = {
       token
     ),
 
+  bulkApproveMappings: (
+    token: string,
+    payload: { item_ids?: number[]; approve_all_matched?: boolean; business_category?: string }
+  ) =>
+    request<{ approved_count: number; total_matched: number }>(
+      "/automap/mappings/bulk-approve",
+      { method: "POST", body: JSON.stringify(payload) },
+      token
+    ),
+
   updateMapping: (
     token: string,
     itemId: number,
@@ -418,10 +456,36 @@ export const api = {
     return res.blob();
   },
 
-  extractorAsk: (token: string, sessionId: number, question: string) =>
-    request<{ answer: string; retrieved_chunks: string[] }>(
+  extractorAsk: (token: string, sessionId: number, question: string, mode: "non_rag" | "rag" = "non_rag") =>
+    request<{ answer: string; retrieved_chunks: string[]; engine?: string; metrics?: Record<string, unknown> }>(
       "/extractor/ask",
-      { method: "POST", body: JSON.stringify({ session_id: sessionId, question }) },
+      { method: "POST", body: JSON.stringify({ session_id: sessionId, question, mode }) },
+      token
+    ),
+
+  extractorSendToAutomap: (
+    token: string,
+    sessionId: number,
+    businessCategory = "Pharmacy",
+    businessType = "b2b"
+  ) =>
+    request<{
+      session_id: number;
+      filename: string;
+      added: number;
+      updated: number;
+      business_category: string;
+      mapping_summary: Record<string, number>;
+    }>(
+      "/extractor/send-to-automap",
+      {
+        method: "POST",
+        body: JSON.stringify({
+          session_id: sessionId,
+          business_category: businessCategory,
+          business_type: businessType,
+        }),
+      },
       token
     ),
 

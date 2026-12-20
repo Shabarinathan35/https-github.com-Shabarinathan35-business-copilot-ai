@@ -76,6 +76,12 @@ class DeleteCategoryReq(BaseModel):
     business_category: str = Field(min_length=1, max_length=80)
 
 
+class BulkApproveReq(BaseModel):
+    item_ids: list[int] | None = None
+    approve_all_matched: bool = False
+    business_category: str | None = None
+
+
 def _serialize_master(m: MasterItem) -> dict:
     return {
         "id": m.id,
@@ -528,6 +534,33 @@ def list_mappings(
         "filtered_total": len(filtered),
         "mappings": [_serialize_mapping(i, masters_by_id) for i in page],
     }
+
+
+@router.post("/mappings/bulk-approve")
+def bulk_approve_mappings(
+    body: BulkApproveReq,
+    p: Principal = Depends(require_role("owner", "manager", "admin")),
+    db: Session = Depends(get_db),
+):
+    stmt = select(OrgItemMapping).where(
+        OrgItemMapping.organization_id == p.org_id,
+        OrgItemMapping.master_item_id.is_not(None),
+    )
+    if body.item_ids:
+        stmt = stmt.where(OrgItemMapping.id.in_(body.item_ids))
+    elif body.business_category and body.business_category.strip().lower() != "all":
+        stmt = stmt.where(func.lower(OrgItemMapping.business_category) == body.business_category.strip().lower())
+    elif not body.approve_all_matched:
+        raise HTTPException(422, "Provide item_ids or set approve_all_matched=true")
+
+    items = list(db.scalars(stmt))
+    approved_count = 0
+    for item in items:
+        if item.mapping_status != "approved":
+            item.mapping_status = "approved"
+            approved_count += 1
+    db.commit()
+    return {"approved_count": approved_count, "total_matched": len(items)}
 
 
 @router.post("/mappings/update")

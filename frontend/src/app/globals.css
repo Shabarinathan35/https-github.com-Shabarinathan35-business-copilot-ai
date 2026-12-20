@@ -80,6 +80,26 @@ code, pre, .font-mono {
   }
 }
 
+@keyframes scanLaser {
+  0%, 100% {
+    top: 10%;
+    opacity: 0.92;
+  }
+  50% {
+    top: 84%;
+    opacity: 1;
+  }
+}
+
+@keyframes energyFlow {
+  0% {
+    stroke-dashoffset: 48;
+  }
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
 .animate-float-3d {
   animation: float3d 6s ease-in-out infinite;
 }
@@ -94,6 +114,15 @@ code, pre, .font-mono {
 
 .animate-pulse-glow {
   animation: pulseGlow 4s ease-in-out infinite;
+}
+
+.animate-scan-laser {
+  animation: scanLaser 3.6s ease-in-out infinite;
+}
+
+.animate-energy-flow {
+  stroke-dasharray: 8 8;
+  animation: energyFlow 1.6s linear infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {

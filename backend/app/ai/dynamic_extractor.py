@@ -160,6 +160,9 @@ def _to_number_or_str(val: str) -> Any:
     if s == "":
         return 0
     cleaned = s.replace(",", "").replace("₹", "").replace("Rs.", "").replace("Rs", "").strip()
+    # Collapse PDF artifact spaces inside numeric cells like "1 2 ." or "1 5 0"
+    if re.fullmatch(r"-?[\d\s]+\.?\s*[\d\s]*", cleaned):
+        cleaned = re.sub(r"\s+", "", cleaned)
     # Trailing dot in PDF numbers like "8." or "12."
     if re.fullmatch(r"-?\d+\.", cleaned):
         cleaned = cleaned[:-1]
@@ -372,12 +375,22 @@ def _parse_fixed_width_text(text: str, force_fixed_width: bool = False) -> tuple
         # Start scanning gutters right before the first numeric column header
         # Use data lines with ANY digits; skip lines with header text
         scan_start = max(0, (col_spans[first_num_idx][0] - 2) if first_num_idx < len(col_spans) else 0)
-        # Collect ALL lines from the file (not just first 12) for rock-solid gutter detection
+        # Collect clean data lines (skip title/address/date banners that would fill vertical gutters!)
         all_data = [
             ln.ljust(max_len)
             for ln in lines[hdr_idx + 1 :]
-            if not _SKIP_ROW_RE.search(ln) and re.search(r"\d", ln) and hdr_line.strip()[:16].lower() not in ln.lower()
+            if not _SKIP_ROW_RE.search(ln)
+            and re.search(r"\d", ln)
+            and hdr_line.strip()[:16].lower() not in ln.lower()
+            and not re.search(r"\b(?:ph|phone|mob|gst|date|from|to|road|complex|marg|dist|report|statement|limited|ltd|pvt)\b", ln, re.I)
+            and (re.match(r"^\s*\d+\s+[A-Za-z]", ln) if name_idx > 0 else True)
         ]
+        if not all_data:
+            all_data = [
+                ln.ljust(max_len)
+                for ln in lines[hdr_idx + 1 :]
+                if not _SKIP_ROW_RE.search(ln) and re.search(r"\d", ln) and hdr_line.strip()[:16].lower() not in ln.lower()
+            ]
         # Pad max_len across all_data too
         max_len = max(max_len, *(len(ln) for ln in all_data))
         all_data = [ln.ljust(max_len) for ln in all_data]
@@ -386,10 +399,10 @@ def _parse_fixed_width_text(text: str, force_fixed_width: bool = False) -> tuple
         g_st = 0
         for pos in range(scan_start, max_len):
             space_frac = sum(1 for row_s in all_data if row_s[pos] == " ") / len(all_data)
-            if space_frac >= 0.90 and not in_space:
+            if space_frac >= 0.995 and not in_space:
                 in_space = True
                 g_st = pos
-            elif space_frac < 0.90 and in_space:
+            elif space_frac < 0.995 and in_space:
                 in_space = False
                 if pos - g_st >= 1:
                     gutter_ranges.append((g_st, pos))
