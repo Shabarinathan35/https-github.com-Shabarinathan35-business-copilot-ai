@@ -1,7 +1,8 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
-import { BarChart3, Layers, LogOut, MessageSquareText, Receipt, RefreshCw, Sparkles, Upload } from "lucide-react";
+import { BarChart3, Layers, LogOut, MessageSquareText, Receipt, RefreshCw, ShieldCheck, Sparkles, Upload } from "lucide-react";
+import { AdminPanel } from "@/components/AdminPanel";
 import { AuthCard } from "@/components/AuthCard";
 import { AutoMapPanel } from "@/components/AutoMapPanel";
 import { CopilotChat } from "@/components/CopilotChat";
@@ -19,7 +20,7 @@ import {
   type SalesDashboard,
 } from "@/lib/api";
 
-type Tab = "dashboard" | "automap" | "invoices" | "chat" | "upload";
+type Tab = "dashboard" | "automap" | "invoices" | "chat" | "upload" | "admin";
 
 export default function HomePage() {
   const { brandTheme } = useBrandTheme();
@@ -183,6 +184,13 @@ export default function HomePage() {
               label="Data Upload"
               activeClass={brandTheme.gradientBtn}
             />
+            <NavItem
+              active={tab === "admin"}
+              onClick={() => setTab("admin")}
+              icon={<ShieldCheck className="h-4 w-4" />}
+              label="Admin Master"
+              activeClass={brandTheme.gradientBtn}
+            />
           </nav>
         </div>
 
@@ -257,6 +265,7 @@ export default function HomePage() {
             />
           )}
           {tab === "upload" && <UploadPanel token={token} onUploaded={() => refreshAll(token)} />}
+          {tab === "admin" && <AdminPanel token={token} />}
         </main>
       </div>
     </div>

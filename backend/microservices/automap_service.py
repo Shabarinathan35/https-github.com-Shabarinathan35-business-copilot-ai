@@ -3,13 +3,13 @@ from fastapi import FastAPI
 
 from app.api import automap
 from app.core.cors import apply_localhost_cors
-from app.core.database import Base, engine
+from app.core.database import ensure_schema
 import app.models  # noqa: F401
 
 
 @asynccontextmanager
 async def lifespan(_: FastAPI):
-    Base.metadata.create_all(engine)
+    ensure_schema()
     yield
 
 

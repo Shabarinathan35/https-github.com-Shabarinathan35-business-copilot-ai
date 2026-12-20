@@ -6,7 +6,7 @@ from fastapi import FastAPI, Request, Response
 
 from app.api import auth, automap, chat, data, invoices
 from app.core.cors import apply_localhost_cors
-from app.core.database import Base, engine
+from app.core.database import ensure_schema
 import app.models  # noqa: F401
 
 USE_HTTP_GATEWAY = os.getenv("USE_HTTP_GATEWAY", "false").lower() == "true"
@@ -23,7 +23,7 @@ SERVICE_ROUTES = (
 
 @asynccontextmanager
 async def lifespan(_: FastAPI):
-    Base.metadata.create_all(engine)
+    ensure_schema()
     yield
 
 

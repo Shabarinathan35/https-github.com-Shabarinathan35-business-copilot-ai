@@ -17,6 +17,7 @@ import {
 import {
   api,
   type AutoMapSummary,
+  type BusinessCategoryCount,
   type MasterItem,
   type OrgItemInput,
   type OrgItemMapping,
@@ -65,6 +66,8 @@ const SAMPLE_ITEMS_BY_TYPE: Record<string, OrgItemInput[]> = {
 };
 
 export function AutoMapPanel({ token }: AutoMapPanelProps) {
+  const [categories, setCategories] = useState<BusinessCategoryCount[]>([]);
+  const [businessCategory, setBusinessCategory] = useState<string>("Pharmacy");
   const [masters, setMasters] = useState<MasterItem[]>([]);
   const [masterTotal, setMasterTotal] = useState(0);
   const [masterQuery, setMasterQuery] = useState("");
@@ -91,9 +94,21 @@ export function AutoMapPanel({ token }: AutoMapPanelProps) {
   const [showMasters, setShowMasters] = useState(false);
   const [newMaster, setNewMaster] = useState({ master_code: "", name: "", category: "General", unit: "pcs" });
 
+  const loadCategories = useCallback(async () => {
+    try {
+      const res = await api.businessCategories(token);
+      setCategories(res.categories);
+      if (res.categories.length > 0 && !res.categories.some((c) => c.business_category === businessCategory)) {
+        setBusinessCategory(res.categories[0].business_category);
+      }
+    } catch {
+      // ignore
+    }
+  }, [token, businessCategory]);
+
   const loadMappings = useCallback(async () => {
     try {
-      const mapRes = await api.mappings(token, filter, searchQuery, PAGE_SIZE, page * PAGE_SIZE);
+      const mapRes = await api.mappings(token, filter, searchQuery, PAGE_SIZE, page * PAGE_SIZE, "");
       setMappings(mapRes.mappings);
       setFilteredTotal(mapRes.filtered_total);
       setSummary(mapRes.summary);
@@ -104,13 +119,17 @@ export function AutoMapPanel({ token }: AutoMapPanelProps) {
 
   const loadMasters = useCallback(async () => {
     try {
-      const mRes = await api.masterItems(token, masterQuery, 60);
+      const mRes = await api.masterItems(token, masterQuery, 60, businessCategory);
       setMasters(mRes.items);
       setMasterTotal(mRes.total);
     } catch (err) {
       setError(err instanceof Error ? err.message : "Failed to load master items");
     }
-  }, [token, masterQuery]);
+  }, [token, masterQuery, businessCategory]);
+
+  useEffect(() => {
+    loadCategories();
+  }, [loadCategories]);
 
   useEffect(() => {
     loadMappings();
@@ -127,12 +146,13 @@ export function AutoMapPanel({ token }: AutoMapPanelProps) {
     try {
       const sampleKey = businessType === "b2c" || businessType === "retail" ? "b2c" : "b2b";
       const res = await api.loadOrgItems(token, {
+        business_category: businessCategory,
         business_type: businessType,
         auto_run: true,
         items: SAMPLE_ITEMS_BY_TYPE[sampleKey],
       });
       setBanner(
-        `Loaded ${res.added} new & ${res.updated} updated ${businessType.toUpperCase()} items • Auto-mapped: ${res.mapping_summary.auto_mapped}, Needs review: ${res.mapping_summary.needs_review}`
+        `Loaded ${res.added} new & ${res.updated} updated ${res.business_category} items • Auto-mapped: ${res.mapping_summary.auto_mapped}, Needs review: ${res.mapping_summary.needs_review}`
       );
       setPage(0);
       await loadMappings();
@@ -149,9 +169,9 @@ export function AutoMapPanel({ token }: AutoMapPanelProps) {
     setError(null);
     setBanner(null);
     try {
-      const res = await api.uploadOrgItems(token, file, businessType, true);
+      const res = await api.uploadOrgItems(token, file, businessCategory, businessType, true);
       setBanner(
-        `Uploaded ${res.added} new & ${res.updated} updated items • Auto-mapped: ${res.mapping_summary.auto_mapped}`
+        `Uploaded ${res.added} new & ${res.updated} updated ${res.business_category} items • Auto-mapped: ${res.mapping_summary.auto_mapped}`
       );
       setPage(0);
       await loadMappings();
@@ -166,7 +186,7 @@ export function AutoMapPanel({ token }: AutoMapPanelProps) {
     setBusy(true);
     setError(null);
     try {
-      const res = await api.runAutoMap(token, true);
+      const res = await api.runAutoMap(token, true, "");
       setBanner(
         `AI Automapper processed ${res.processed} items: ${res.auto_mapped} auto-mapped, ${res.needs_review} needs review, ${res.unmapped} unmapped.`
       );
@@ -195,9 +215,13 @@ export function AutoMapPanel({ token }: AutoMapPanelProps) {
     e.preventDefault();
     setError(null);
     try {
-      await api.createMasterItem(token, { ...newMaster, description: newMaster.name });
+      await api.createMasterItem(token, {
+        business_category: businessCategory,
+        ...newMaster,
+        description: newMaster.name,
+      });
       setNewMaster({ master_code: "", name: "", category: "General", unit: "pcs" });
-      await loadMasters();
+      await Promise.all([loadMasters(), loadCategories()]);
     } catch (err) {
       setError(err instanceof Error ? err.message : "Could not add master item");
     }
@@ -271,6 +295,23 @@ export function AutoMapPanel({ token }: AutoMapPanelProps) {
         </div>
 
         <div className="flex flex-wrap items-center gap-3">
+          <select
+            value={businessCategory}
+            onChange={(e) => setBusinessCategory(e.target.value)}
+            aria-label="Business category"
+            className="px-3 py-2 rounded-xl border border-amber-400/40 bg-[#1B132D] text-xs font-semibold text-amber-200"
+          >
+            {categories.length === 0 ? (
+              <option value="General">General</option>
+            ) : (
+              categories.map((c) => (
+                <option key={c.business_category} value={c.business_category}>
+                  {c.business_category} ({c.count.toLocaleString()} master)
+                </option>
+              ))
+            )}
+          </select>
+
           <select
             value={businessType}
             onChange={(e) => setBusinessType(e.target.value as typeof businessType)}

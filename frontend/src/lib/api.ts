@@ -50,6 +50,7 @@ export interface UploadProductsResult {
 
 export interface MasterItem {
   id: number;
+  business_category: string;
   master_code: string;
   name: string;
   category: string;
@@ -57,8 +58,23 @@ export interface MasterItem {
   description: string;
 }
 
+export interface BusinessCategoryCount {
+  business_category: string;
+  count: number;
+}
+
+export interface AdminOverview {
+  total_masters: number;
+  total_orgs: number;
+  total_users: number;
+  total_mappings: number;
+  auto_mapped_total: number;
+  categories: BusinessCategoryCount[];
+}
+
 export interface OrgItemMapping {
   id: number;
+  business_category: string;
   business_type: string;
   source_sku: string;
   source_name: string;
@@ -115,6 +131,8 @@ export interface InvoiceRecord {
   source_filename: string;
   file_type: string;
   status: "extracted" | "verified";
+  extraction_engine?: string;
+  raw_text?: string;
   custom_data: Record<string, string>;
   validation_notes: string;
   created_at: string;
@@ -188,16 +206,50 @@ export const api = {
 
   history: (token: string) => request<ChatHistoryItem[]>("/ai/history", { method: "POST" }, token),
 
-  masterItems: (token: string, q = "", limit = 100) =>
+  businessCategories: (token: string) =>
+    request<{ categories: BusinessCategoryCount[] }>(
+      "/automap/categories/list",
+      { method: "POST" },
+      token
+    ),
+
+  adminOverview: (token: string) =>
+    request<AdminOverview>("/automap/admin/overview", { method: "POST" }, token),
+
+  adminSeedMultiBusiness: (token: string) =>
+    request<{ added: number; skipped: number; categories: BusinessCategoryCount[] }>(
+      "/automap/admin/master-items/seed-multi",
+      { method: "POST" },
+      token
+    ),
+
+  adminUploadMasterItems: (token: string, file: File, businessCategory: string) => {
+    const form = new FormData();
+    form.append("file", file);
+    return request<{ added: number; updated: number; business_category: string; categories: BusinessCategoryCount[] }>(
+      `/automap/admin/master-items/upload?business_category=${encodeURIComponent(businessCategory)}`,
+      { method: "POST", body: form },
+      token
+    );
+  },
+
+  adminDeleteCategory: (token: string, businessCategory: string) =>
+    request<{ deleted_count: number; business_category: string; categories: BusinessCategoryCount[] }>(
+      "/automap/admin/master-items/delete-category",
+      { method: "POST", body: JSON.stringify({ business_category: businessCategory }) },
+      token
+    ),
+
+  masterItems: (token: string, q = "", limit = 100, businessCategory = "") =>
     request<{ total: number; items: MasterItem[] }>(
       "/automap/master-items/list",
-      { method: "POST", body: JSON.stringify({ q, limit }) },
+      { method: "POST", body: JSON.stringify({ business_category: businessCategory, q, limit }) },
       token
     ),
 
   createMasterItem: (
     token: string,
-    payload: { master_code: string; name: string; category: string; unit: string; description: string }
+    payload: { business_category: string; master_code: string; name: string; category: string; unit: string; description: string }
   ) =>
     request<MasterItem>(
       "/automap/master-items/create",
@@ -205,37 +257,43 @@ export const api = {
       token
     ),
 
-  mappings: (token: string, status = "all", q = "", limit = 50, offset = 0) =>
+  mappings: (token: string, status = "all", q = "", limit = 50, offset = 0, businessCategory = "") =>
     request<{ summary: AutoMapSummary; filtered_total: number; mappings: OrgItemMapping[] }>(
       "/automap/mappings/list",
-      { method: "POST", body: JSON.stringify({ status, q, limit, offset }) },
+      { method: "POST", body: JSON.stringify({ business_category: businessCategory, status, q, limit, offset }) },
       token
     ),
 
   loadOrgItems: (
     token: string,
-    payload: { business_type: string; auto_run: boolean; items: OrgItemInput[] }
+    payload: { business_category: string; business_type: string; auto_run: boolean; items: OrgItemInput[] }
   ) =>
-    request<{ added: number; updated: number; mapping_summary: Record<string, number> }>(
+    request<{ added: number; updated: number; business_category: string; mapping_summary: Record<string, number> }>(
       "/automap/org-items",
       { method: "POST", body: JSON.stringify(payload) },
       token
     ),
 
-  uploadOrgItems: (token: string, file: File, businessType: string, autoRun = true) => {
+  uploadOrgItems: (
+    token: string,
+    file: File,
+    businessCategory: string,
+    businessType: string,
+    autoRun = true
+  ) => {
     const form = new FormData();
     form.append("file", file);
-    return request<{ added: number; updated: number; mapping_summary: Record<string, number> }>(
-      `/automap/org-items/upload?business_type=${encodeURIComponent(businessType)}&auto_run=${autoRun}`,
+    return request<{ added: number; updated: number; business_category: string; mapping_summary: Record<string, number> }>(
+      `/automap/org-items/upload?business_category=${encodeURIComponent(businessCategory)}&business_type=${encodeURIComponent(businessType)}&auto_run=${autoRun}`,
       { method: "POST", body: form },
       token
     );
   },
 
-  runAutoMap: (token: string, force = false) =>
+  runAutoMap: (token: string, force = false, businessCategory = "") =>
     request<{ processed: number; auto_mapped: number; needs_review: number; unmapped: number }>(
       "/automap/run",
-      { method: "POST", body: JSON.stringify({ force }) },
+      { method: "POST", body: JSON.stringify({ force, business_category: businessCategory || null }) },
       token
     ),
 

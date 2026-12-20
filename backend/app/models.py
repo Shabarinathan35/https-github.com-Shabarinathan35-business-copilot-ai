@@ -78,6 +78,7 @@ class AIUsageLog(Base):
 class MasterItem(Base):
     __tablename__ = "master_items"
     id: Mapped[int] = mapped_column(primary_key=True)
+    business_category: Mapped[str] = mapped_column(String(80), default="General", index=True)
     master_code: Mapped[str] = mapped_column(String(64), unique=True, index=True)
     name: Mapped[str] = mapped_column(String(200))
     category: Mapped[str] = mapped_column(String(100), default="General")
@@ -91,6 +92,7 @@ class OrgItemMapping(Base):
     __table_args__ = (UniqueConstraint("organization_id", "source_sku"),)
     id: Mapped[int] = mapped_column(primary_key=True)
     organization_id: Mapped[int] = mapped_column(ForeignKey("organizations.id"), index=True)
+    business_category: Mapped[str] = mapped_column(String(80), default="General", index=True)
     business_type: Mapped[str] = mapped_column(String(30), default="b2b")  # b2b | b2c | wholesale | retail
     source_sku: Mapped[str] = mapped_column(String(100))
     source_name: Mapped[str] = mapped_column(String(200))
@@ -129,6 +131,8 @@ class Invoice(Base):
     source_filename: Mapped[str] = mapped_column(String(255), default="")
     file_type: Mapped[str] = mapped_column(String(30), default="")
     status: Mapped[str] = mapped_column(String(30), default="extracted")  # extracted | verified
+    extraction_engine: Mapped[str] = mapped_column(String(60), default="")
+    raw_text: Mapped[str] = mapped_column(Text, default="")
     custom_data_json: Mapped[str] = mapped_column(Text, default="{}")
     validation_notes: Mapped[str] = mapped_column(Text, default="")
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_now)

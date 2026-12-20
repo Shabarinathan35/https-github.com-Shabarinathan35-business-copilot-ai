@@ -74,6 +74,8 @@ def _serialize_invoice(inv: Invoice, items: list[InvoiceLineItem]) -> dict:
         "source_filename": inv.source_filename,
         "file_type": inv.file_type,
         "status": inv.status,
+        "extraction_engine": inv.extraction_engine,
+        "raw_text": inv.raw_text,
         "custom_data": custom_data,
         "validation_notes": inv.validation_notes,
         "created_at": inv.created_at.isoformat(),
@@ -189,6 +191,8 @@ async def upload_invoice(
         source_filename=file.filename or "upload",
         file_type=extracted["file_type"],
         status="extracted",
+        extraction_engine=extracted.get("extraction_engine", ""),
+        raw_text=extracted.get("raw_text", ""),
         custom_data_json=json.dumps(extracted["custom_data"]),
         validation_notes=extracted["validation_notes"],
     )

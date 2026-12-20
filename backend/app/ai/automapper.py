@@ -13,19 +13,52 @@ from app.ai.llm import extract_json, get_provider
 from app.core.config import settings
 from app.models import MasterItem, OrgItemMapping
 
-DEFAULT_MASTER_ITEMS: list[tuple[str, str, str, str, str]] = [
-    ("MST-001", "Wireless Optical Mouse", "Peripherals", "pcs", "wireless mouse bluetooth ergonomic 2.4ghz optical"),
-    ("MST-002", "Mechanical Keyboard", "Peripherals", "pcs", "mechanical keyboard tactile switches backlit usb"),
-    ("MST-003", "USB-C Multiport Hub", "Accessories", "pcs", "usb-c hub dongle adapter hdmi ethernet pd"),
-    ("MST-004", "Adjustable Laptop Stand", "Furniture", "pcs", "aluminum laptop stand riser ergonomic desk"),
-    ("MST-005", "27-inch 4K IPS Monitor", "Displays", "unit", "27 inch 4k uhd ips monitor display screen"),
-    ("MST-006", "1080p HD Webcam", "Peripherals", "pcs", "webcam full hd 1080p camera microphone video"),
-    ("MST-007", "Noise-Cancelling Headphones", "Audio", "pcs", "anc wireless headphones over ear bluetooth mic"),
-    ("MST-008", "XL Desk Mat", "Accessories", "pcs", "extended desk mat mouse pad microfiber"),
-    ("MST-009", "HDMI 2.1 Cable 2m", "Cables", "pcs", "hdmi cable 2m 4k 8k braided cord"),
-    ("MST-010", "Ergonomic Mesh Office Chair", "Furniture", "unit", "ergonomic office chair mesh lumbar support"),
-    ("MST-011", "External NVMe SSD 1TB", "Storage", "pcs", "external ssd 1tb portable nvme usb-c drive"),
-    ("MST-012", "Smart LED Desk Lamp", "Lighting", "pcs", "led desk lamp dimmable usb eye care"),
+DEFAULT_MASTER_ITEMS: list[tuple[str, str, str, str, str, str]] = [
+    ("Electronics", "MST-001", "Wireless Optical Mouse", "Peripherals", "pcs", "wireless mouse bluetooth ergonomic 2.4ghz optical"),
+    ("Electronics", "MST-002", "Mechanical Keyboard", "Peripherals", "pcs", "mechanical keyboard tactile switches backlit usb"),
+    ("Electronics", "MST-003", "USB-C Multiport Hub", "Accessories", "pcs", "usb-c hub dongle adapter hdmi ethernet pd"),
+    ("Electronics", "MST-004", "Adjustable Laptop Stand", "Furniture", "pcs", "aluminum laptop stand riser ergonomic desk"),
+    ("Electronics", "MST-005", "27-inch 4K IPS Monitor", "Displays", "unit", "27 inch 4k uhd ips monitor display screen"),
+    ("Electronics", "MST-006", "1080p HD Webcam", "Peripherals", "pcs", "webcam full hd 1080p camera microphone video"),
+    ("Electronics", "MST-007", "Noise-Cancelling Headphones", "Audio", "pcs", "anc wireless headphones over ear bluetooth mic"),
+    ("Electronics", "MST-008", "XL Desk Mat", "Accessories", "pcs", "extended desk mat mouse pad microfiber"),
+    ("Electronics", "MST-009", "HDMI 2.1 Cable 2m", "Cables", "pcs", "hdmi cable 2m 4k 8k braided cord"),
+    ("Electronics", "MST-010", "Ergonomic Mesh Office Chair", "Furniture", "unit", "ergonomic office chair mesh lumbar support"),
+    ("Electronics", "MST-011", "External NVMe SSD 1TB", "Storage", "pcs", "external ssd 1tb portable nvme usb-c drive"),
+    ("Electronics", "MST-012", "Smart LED Desk Lamp", "Lighting", "pcs", "led desk lamp dimmable usb eye care"),
+]
+
+MULTI_BUSINESS_SEED_ITEMS: list[tuple[str, str, str, str, str, str]] = [
+    *DEFAULT_MASTER_ITEMS,
+    # Pharmacy
+    ("Pharmacy", "PHM-S001", "Dolo 650mg Tablet", "Analgesic", "tablet", "dolo paracetamol 650mg tablet fever pain"),
+    ("Pharmacy", "PHM-S002", "Augmentin 625mg Tablet", "Antibiotic", "tablet", "augmentin amoxicillin clavulanate 625mg tablet"),
+    ("Pharmacy", "PHM-S003", "Azithral 500mg Tablet", "Antibiotic", "tablet", "azithral azithromycin 500mg tablet"),
+    ("Pharmacy", "PHM-S004", "Pan-D 40mg Capsule", "Gastro", "capsule", "pan-d pantoprazole domperidone 40mg capsule"),
+    ("Pharmacy", "PHM-S005", "Shelcal 500mg Tablet", "Supplement", "tablet", "shelcal calcium vitamin d3 500mg tablet"),
+    ("Pharmacy", "PHM-S006", "Allegra 120mg Tablet", "Antihistamine", "tablet", "allegra fexofenadine 120mg tablet allergy"),
+    ("Pharmacy", "PHM-S007", "Ascoril 100ml Syrup", "Respiratory", "syrup", "ascoril ambroxol terbutaline 100ml cough syrup"),
+    ("Pharmacy", "PHM-S008", "Thyronorm 50mcg Tablet", "Thyroid", "tablet", "thyronorm levothyroxine 50mcg tablet"),
+    # Grocery & FMCG
+    ("Grocery", "GRC-001", "Aashirvaad Whole Wheat Atta 5kg", "Staples", "bag", "aashirvaad atta wheat flour 5kg chakki fresh"),
+    ("Grocery", "GRC-002", "Tata Salt Vacuum Evaporated 1kg", "Staples", "pack", "tata salt iodized 1kg packet"),
+    ("Grocery", "GRC-003", "Fortune Sunlite Sunflower Oil 1L", "Oils", "pouch", "fortune sunflower refined cooking oil 1l litre"),
+    ("Grocery", "GRC-004", "Amul Taaza Toned Milk 1L", "Dairy", "tetra", "amul taaza toned milk 1l tetra pack"),
+    ("Grocery", "GRC-005", "Maggi 2-Minute Masala Noodles 70g", "Instant Food", "pack", "maggi noodles masala 70g instant"),
+    ("Grocery", "GRC-006", "Bru Instant Coffee Jar 100g", "Beverages", "jar", "bru instant coffee jar 100g"),
+    ("Grocery", "GRC-007", "Red Label Tea 500g", "Beverages", "pack", "brooke bond red label tea leaves 500g"),
+    ("Grocery", "GRC-008", "Colgate Strong Teeth Toothpaste 200g", "Personal Care", "tube", "colgate strong teeth toothpaste 200g"),
+    # Hardware & Industrial
+    ("Hardware", "HRD-001", "Bosch 13mm Impact Drill Kit", "Power Tools", "set", "bosch impact drill 13mm electric kit"),
+    ("Hardware", "HRD-002", "Taparia Combination Plier 8 inch", "Hand Tools", "pcs", "taparia combination plier 8 inch steel"),
+    ("Hardware", "HRD-003", "Asian Paints Apex Ultima 10L", "Paints", "bucket", "asian paints apex ultima exterior emulsion 10l"),
+    ("Hardware", "HRD-004", "Fevicol SH Synthetic Adhesive 1kg", "Adhesives", "jar", "fevicol sh wood glue adhesive 1kg"),
+    ("Hardware", "HRD-005", "Havells 1.5 sqmm Copper Wire 90m", "Electrical", "coil", "havells flame retardant copper wire 1.5sqmm 90m"),
+    # Apparel & Retail
+    ("Apparel", "APP-001", "Cotton Crew Neck T-Shirt Black L", "Tops", "pcs", "mens cotton crew neck tee tshirt black large"),
+    ("Apparel", "APP-002", "Slim Fit Indigo Denim Jeans 32", "Bottoms", "pcs", "denim jeans slim fit indigo blue waist 32"),
+    ("Apparel", "APP-003", "Oxford Button-Down Shirt White M", "Formal", "pcs", "oxford formal shirt white cotton medium"),
+    ("Apparel", "APP-004", "Running Mesh Sneakers Size 9", "Footwear", "pair", "sports running mesh shoes sneakers size 9"),
 ]
 
 _SYNONYMS = {
@@ -81,18 +114,31 @@ _NOISE_TOKENS = {"mg", "mcg", "ml", "gm", "g", "pcs", "strip", "pack", "1x10", "
 
 
 def ensure_default_master_items(db: Session) -> list[MasterItem]:
-    existing = list(db.scalars(select(MasterItem).order_by(MasterItem.master_code)))
+    existing = list(db.scalars(select(MasterItem).order_by(MasterItem.master_code).limit(1)))
     if existing:
-        return existing
+        return list(db.scalars(select(MasterItem).order_by(MasterItem.master_code)))
     created = [
-        MasterItem(master_code=code, name=name, category=cat, unit=unit, description=desc)
-        for code, name, cat, unit, desc in DEFAULT_MASTER_ITEMS
+        MasterItem(business_category=bcat, master_code=code, name=name, category=cat, unit=unit, description=desc)
+        for bcat, code, name, cat, unit, desc in DEFAULT_MASTER_ITEMS
     ]
     db.add_all(created)
     db.commit()
     for item in created:
         db.refresh(item)
     return created
+
+
+def seed_multi_business_catalog(db: Session) -> dict:
+    existing_codes = set(db.scalars(select(MasterItem.master_code)))
+    to_add = [
+        MasterItem(business_category=bcat, master_code=code, name=name, category=cat, unit=unit, description=desc)
+        for bcat, code, name, cat, unit, desc in MULTI_BUSINESS_SEED_ITEMS
+        if code not in existing_codes
+    ]
+    if to_add:
+        db.bulk_save_objects(to_add)
+        db.commit()
+    return {"added": len(to_add), "skipped": len(MULTI_BUSINESS_SEED_ITEMS) - len(to_add)}
 
 
 def _tokens(text: str) -> set[str]:
@@ -195,9 +241,33 @@ def _top_candidates(item: OrgItemMapping, master_items: list[MasterItem], index:
 
 def map_org_items(db: Session, org_items: Iterable[OrgItemMapping], master_items: list[MasterItem]) -> dict:
     auto_mapped = needs_review = unmapped = 0
-    index = _build_token_index(master_items)
-    for item in org_items:
-        candidates = _top_candidates(item, master_items, index)
+    items_list = list(org_items)
+    if not items_list:
+        return {"auto_mapped": 0, "needs_review": 0, "unmapped": 0}
+
+    # Build category-scoped inverted indices so items map strictly within their selected business category
+    by_bcat: dict[str, list[MasterItem]] = {}
+    for m in master_items:
+        key = (m.business_category or "General").strip().lower()
+        by_bcat.setdefault(key, []).append(m)
+
+    indices: dict[str, dict[str, list[int]]] = {}
+    all_index: dict[str, list[int]] | None = None
+
+    for item in items_list:
+        bcat_key = (item.business_category or "").strip().lower()
+        if bcat_key and bcat_key != "all" and bcat_key in by_bcat:
+            scoped_masters = by_bcat[bcat_key]
+            if bcat_key not in indices:
+                indices[bcat_key] = _build_token_index(scoped_masters)
+            index = indices[bcat_key]
+        else:
+            scoped_masters = master_items
+            if all_index is None:
+                all_index = _build_token_index(master_items)
+            index = all_index
+
+        candidates = _top_candidates(item, scoped_masters, index)
         scored = sorted(
             ((m, *score_candidate(item, m)) for m in candidates),
             key=lambda x: x[1],

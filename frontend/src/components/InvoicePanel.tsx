@@ -299,11 +299,16 @@ export function InvoicePanel({ token }: InvoicePanelProps) {
         <div className="rounded-2xl bg-[#130D21]/95 border border-purple-400/35 p-6 shadow-xl space-y-5 text-white">
           <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 pb-4">
             <div>
-              <div className="flex items-center gap-2">
+              <div className="flex flex-wrap items-center gap-2">
                 <span className="px-2 py-0.5 rounded-md bg-purple-500/20 border border-purple-400/30 text-purple-200 text-[10px] font-bold uppercase">
                   {active.invoice_type}
                 </span>
                 <span className="text-sm font-bold text-white">{active.source_filename}</span>
+                {active.extraction_engine && (
+                  <span className="px-2 py-0.5 rounded-full bg-cyan-500/15 border border-cyan-400/30 text-cyan-200 text-[10px] font-mono">
+                    {active.extraction_engine}
+                  </span>
+                )}
                 <span
                   className={`px-2 py-0.5 rounded-full text-[11px] font-semibold ${
                     active.status === "verified"
@@ -495,6 +500,17 @@ export function InvoicePanel({ token }: InvoicePanelProps) {
               <span>GST Total: <strong className="text-white">{active.gst_total.toFixed(2)}</strong></span>
               <span className="text-amber-300">Grand Total: <strong>{active.grand_total.toFixed(2)}</strong></span>
             </div>
+
+            {active.raw_text && (
+              <details className="pt-2">
+                <summary className="text-xs font-semibold text-purple-300 cursor-pointer hover:text-amber-300">
+                  View Raw Extracted / OCR Text
+                </summary>
+                <pre className="mt-2 max-h-48 overflow-auto rounded-xl bg-black/50 border border-white/10 p-3 text-[11px] font-mono text-slate-300 whitespace-pre-wrap">
+                  {active.raw_text}
+                </pre>
+              </details>
+            )}
           </div>
         </div>
       )}
