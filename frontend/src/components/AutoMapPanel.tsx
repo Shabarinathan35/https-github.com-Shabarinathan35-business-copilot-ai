@@ -10,10 +10,9 @@ import {
   Layers,
   Pencil,
   Plus,
+  RefreshCw,
   Search,
-  Sparkles,
   Upload,
-  Wand2,
   X,
 } from "lucide-react";
 import {
@@ -81,8 +80,9 @@ const SAMPLE_ITEMS_BY_TYPE: Record<string, OrgItemInput[]> = {
   ],
 };
 
-// Interactive 3D Neural Energy Conduit Workspace (inspired by Reference Image 2)
-function Matching3DWorkspace({
+// Restrained interactive SKU-to-Master mapping diagram
+// Neutral graphite paths; only the hovered/selected path lights up in warm amber
+function MatchingDiagram({
   items,
   selectedId,
   onSelect,
@@ -94,199 +94,140 @@ function Matching3DWorkspace({
   const visible = items.slice(0, 3);
   if (visible.length === 0) {
     return (
-      <div className="rounded-2xl bg-[#130D21]/95 border border-white/15 p-6 h-full flex flex-col items-center justify-center text-center space-y-3 min-h-[380px]">
-        <Sparkles className="h-9 w-9 text-purple-300" />
-        <p className="text-sm font-bold text-white">3D Matching Workspace</p>
-        <p className="text-xs text-slate-400 max-w-xs">
-          Load supplier SKUs, scan an invoice, or upload a CSV/Excel file to visualize live semantic connections into your Master Catalog.
+      <div className="rounded-2xl bg-[#19191b] border border-white/[0.08] p-6 h-full flex flex-col items-center justify-center text-center space-y-2 min-h-[380px]">
+        <Layers className="h-6 w-6 text-[#85858b]" strokeWidth={1.5} />
+        <p className="text-[14px] font-medium text-[#ededed]">Matching map</p>
+        <p className="text-[12px] text-[#85858b] max-w-xs">
+          Load sample SKUs, scan a document, or upload a CSV to inspect live connections to your master catalog
         </p>
       </div>
     );
   }
 
-  // Order right-side targets with a subtle crossing curve for visual depth when >= 3 items
   const rightOrder =
     visible.length === 3 ? [visible[1], visible[0], visible[2]] : [...visible];
-
   const yCoords =
-    visible.length === 1
-      ? [180]
-      : visible.length === 2
-      ? [120, 240]
-      : [76, 180, 284];
+    visible.length === 1 ? [175] : visible.length === 2 ? [115, 235] : [72, 175, 278];
 
   const leftIndexById = new Map(visible.map((it, idx) => [it.id, idx]));
   const rightIndexById = new Map(rightOrder.map((it, idx) => [it.id, idx]));
 
   return (
-    <div className="rounded-2xl bg-gradient-to-br from-[#160F26] via-[#100A1D] to-[#1A102B] border border-white/15 p-5 sm:p-6 shadow-[0_0_40px_-12px_rgba(168,85,247,0.35)] flex flex-col justify-between min-h-[420px] relative overflow-hidden">
-      <div className="flex items-center justify-between gap-2 z-10">
-        <h3 className="text-xs sm:text-sm font-bold uppercase tracking-wider text-white flex items-center gap-2">
-          <Sparkles className="h-4 w-4 text-purple-300" /> 3D Matching Workspace
-        </h3>
-        <span className="text-[10px] font-mono text-amber-200 px-2.5 py-0.5 rounded-full bg-amber-500/15 border border-amber-400/30">
-          Hover or click a path
-        </span>
+    <div className="rounded-2xl bg-[#19191b] border border-white/[0.08] p-6 flex flex-col justify-between min-h-[420px]">
+      <div className="flex items-center justify-between gap-2">
+        <h2 className="text-[14px] font-medium text-[#ededed]">Mapping diagram</h2>
+        <span className="text-[12px] text-[#85858b]">Hover or click a path</span>
       </div>
 
-      {/* Interactive SVG Diagram with Curved Glowing Pipes */}
-      <div className="relative flex-1 flex items-center my-3">
+      <div className="relative flex-1 flex items-center my-4">
         <svg
-          viewBox="0 0 640 360"
-          className="w-full h-[330px] overflow-visible select-none"
+          viewBox="0 0 640 350"
+          className="w-full h-[320px] overflow-visible select-none"
           role="img"
-          aria-label="Interactive AI Item Matching Diagram"
+          aria-label="Supplier SKU to master catalog matching diagram"
         >
-          <defs>
-            <linearGradient id="pipeGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-              <stop offset="0%" stopColor="#A855F7" stopOpacity="0.95" />
-              <stop offset="50%" stopColor="#E879F9" stopOpacity="0.95" />
-              <stop offset="100%" stopColor="#F59E0B" stopOpacity="0.95" />
-            </linearGradient>
-            <filter id="glowSoft" x="-30%" y="-30%" width="160%" height="160%">
-              <feGaussianBlur stdDeviation="5" result="blur" />
-              <feMerge>
-                <feMergeNode in="blur" />
-                <feMergeNode in="SourceGraphic" />
-              </feMerge>
-            </filter>
-          </defs>
-
-          {/* Subtle ambient radial aura at center */}
-          <circle cx="320" cy="180" r="110" fill="rgba(168,85,247,0.12)" />
-
-          {/* Curved energy pipes connecting Left Source -> Right Master */}
+          {/* Connection Curves */}
           {visible.map((it) => {
             const li = leftIndexById.get(it.id) ?? 0;
             const ri = rightIndexById.get(it.id) ?? li;
             const y1 = yCoords[li];
             const y2 = yCoords[ri];
-            const active = selectedId === null || selectedId === it.id;
+            const isActive = selectedId === it.id;
+            const isDimmed = selectedId !== null && selectedId !== it.id;
             const pathD = `M 192 ${y1} C 300 ${y1}, 340 ${y2}, 448 ${y2}`;
             return (
               <g
                 key={`pipe-${it.id}`}
                 onClick={() => onSelect(it.id)}
-                className="cursor-pointer transition-opacity duration-200"
-                style={{ opacity: active ? 1 : 0.25 }}
+                className="cursor-pointer"
+                style={{ opacity: isDimmed ? 0.25 : 1, transition: "opacity 160ms ease" }}
               >
-                {/* Thick glassmorphic conduit glow */}
                 <path
                   d={pathD}
                   fill="none"
-                  stroke="url(#pipeGrad)"
-                  strokeWidth={selectedId === it.id ? 18 : 13}
-                  strokeLinecap="round"
-                  opacity={selectedId === it.id ? 0.42 : 0.2}
-                  filter="url(#glowSoft)"
-                />
-                {/* Core bright tube */}
-                <path
-                  d={pathD}
-                  fill="none"
-                  stroke="url(#pipeGrad)"
-                  strokeWidth={selectedId === it.id ? 4.5 : 3}
+                  stroke={isActive ? "#e5a93c" : "rgba(237,237,237,0.18)"}
+                  strokeWidth={isActive ? 2.5 : 1.5}
                   strokeLinecap="round"
                 />
-                {/* Animated pulsing energy line */}
-                <path
-                  d={pathD}
-                  fill="none"
-                  stroke="#FEF3C7"
-                  strokeWidth={selectedId === it.id ? 2.5 : 1.8}
-                  className="animate-energy-flow"
-                  strokeLinecap="round"
-                />
+                {isActive && (
+                  <path
+                    d={pathD}
+                    fill="none"
+                    stroke="#fef3c7"
+                    strokeWidth={1.5}
+                    className="animate-path-flow"
+                    strokeLinecap="round"
+                  />
+                )}
               </g>
             );
           })}
 
-          {/* Floating Engine Tag Badges */}
+          {/* Subtle Method Labels */}
           <g>
-            <rect x="260" y="34" width="120" height="26" rx="8" fill="#1C142B" stroke="rgba(192,132,252,0.5)" />
-            <text x="320" y="51" textAnchor="middle" fill="#E9D5FF" fontSize="11" fontWeight="600">
-              Semantic Score
+            <rect x="262" y="28" width="116" height="24" rx="6" fill="#141415" stroke="rgba(237,237,237,0.08)" />
+            <text x="320" y="44" textAnchor="middle" fill="#a1a1a6" fontSize="11">
+              Token match
             </text>
           </g>
           <g>
-            <rect x="255" y="102" width="130" height="26" rx="8" fill="#1C142B" stroke="rgba(251,191,36,0.45)" />
-            <text x="320" y="119" textAnchor="middle" fill="#FDE68A" fontSize="11" fontWeight="600">
-              AI Similarity Engine
-            </text>
-          </g>
-          <g>
-            <rect x="258" y="302" width="124" height="26" rx="8" fill="#1C142B" stroke="rgba(251,191,36,0.45)" />
-            <text x="320" y="319" textAnchor="middle" fill="#FDE68A" fontSize="11" fontWeight="600">
-              Synonym Mapping
+            <rect x="256" y="298" width="128" height="24" rx="6" fill="#141415" stroke="rgba(237,237,237,0.08)" />
+            <text x="320" y="314" textAnchor="middle" fill="#a1a1a6" fontSize="11">
+              Synonym rules
             </text>
           </g>
 
-          {/* Left Column: Incoming Org SKUs */}
+          {/* Left Column: Supplier Items */}
           {visible.map((it, idx) => {
             const y = yCoords[idx];
             const active = selectedId === it.id;
             return (
-              <g
-                key={`left-${it.id}`}
-                onClick={() => onSelect(it.id)}
-                className="cursor-pointer"
-              >
+              <g key={`left-${it.id}`} onClick={() => onSelect(it.id)} className="cursor-pointer">
                 <rect
                   x="12"
-                  y={y - 38}
+                  y={y - 36}
                   width="180"
-                  height="76"
-                  rx="14"
-                  fill={active ? "#261842" : "#1A122B"}
-                  stroke={active ? "#C084FC" : "rgba(168,85,247,0.55)"}
-                  strokeWidth={active ? 2.2 : 1.3}
+                  height="72"
+                  rx="10"
+                  fill={active ? "#232325" : "#141415"}
+                  stroke={active ? "#e5a93c" : "rgba(237,237,237,0.12)"}
+                  strokeWidth={active ? 1.5 : 1}
                 />
-                <circle cx="30" cy={y - 12} r="4" fill="#D8B4FE" />
-                <text x="42" y={y - 8} fill="#FFFFFF" fontSize="12" fontWeight="700">
+                <text x="26" y={y - 8} fill="#ededed" fontSize="12" fontWeight="500" fontFamily="var(--font-mono), monospace">
                   {it.source_sku.slice(0, 16)}
                 </text>
-                <text x="26" y={y + 12} fill="#CBD5E1" fontSize="10.5">
-                  ({it.source_name.slice(0, 22)}{it.source_name.length > 22 ? "…" : ""})
+                <text x="26" y={y + 13} fill="#a1a1a6" fontSize="11">
+                  {it.source_name.slice(0, 22)}{it.source_name.length > 22 ? "…" : ""}
                 </text>
               </g>
             );
           })}
 
-          {/* Right Column: Canonical Master Items */}
+          {/* Right Column: Master Catalog Items */}
           {rightOrder.map((it, idx) => {
             const y = yCoords[idx];
             const pct = Math.round(it.confidence * 100);
             const active = selectedId === it.id;
             return (
-              <g
-                key={`right-${it.id}`}
-                onClick={() => onSelect(it.id)}
-                className="cursor-pointer"
-              >
+              <g key={`right-${it.id}`} onClick={() => onSelect(it.id)} className="cursor-pointer">
                 <rect
                   x="448"
-                  y={y - 38}
+                  y={y - 36}
                   width="180"
-                  height="76"
-                  rx="14"
-                  fill={active ? "#2B2118" : "#1D1624"}
-                  stroke={active ? "#FBBF24" : "rgba(245,158,11,0.55)"}
-                  strokeWidth={active ? 2.2 : 1.3}
+                  height="72"
+                  rx="10"
+                  fill={active ? "#232325" : "#141415"}
+                  stroke={active ? "#e5a93c" : "rgba(237,237,237,0.12)"}
+                  strokeWidth={active ? 1.5 : 1}
                 />
-                <text x="462" y={y - 12} fill="#FDE68A" fontSize="11.5" fontWeight="700">
-                  → {it.master_item ? it.master_item.master_code.slice(0, 15) : "Unmapped"}
+                <text x="462" y={y - 10} fill="#e5a93c" fontSize="11" fontWeight="500" fontFamily="var(--font-mono), monospace">
+                  {it.master_item ? it.master_item.master_code.slice(0, 16) : "Unmapped"}
                 </text>
-                <text x="462" y={y + 6} fill="#E2E8F0" fontSize="10">
-                  ({(it.master_item?.name || "Needs review").slice(0, 22)})
+                <text x="462" y={y + 8} fill="#ededed" fontSize="11">
+                  {(it.master_item?.name || "Needs review").slice(0, 21)}
                 </text>
-                <rect x="462" y={y + 14} width="76" height="17" rx="6" fill="rgba(245,158,11,0.2)" stroke="rgba(251,191,36,0.4)" />
-                <text x="500" y={y + 26} textAnchor="middle" fill="#FDE68A" fontSize="9.5" fontWeight="700">
-                  {pct}% Match
-                </text>
-                {/* Check badge */}
-                <circle cx="614" cy={y - 26} r="9" fill="#1F1A2E" stroke="#FBBF24" strokeWidth="1.2" />
-                <text x="614" y={y - 22} textAnchor="middle" fill="#FDE68A" fontSize="10" fontWeight="700">
-                  {it.mapping_status === "approved" ? "✓" : "•"}
+                <text x="462" y={y + 24} fill="#85858b" fontSize="10" fontFamily="var(--font-mono), monospace">
+                  {pct}% confidence{it.mapping_status === "approved" ? " · approved" : ""}
                 </text>
               </g>
             );
@@ -294,8 +235,8 @@ function Matching3DWorkspace({
         </svg>
       </div>
 
-      <p className="text-[11px] text-slate-400 text-center">
-        Showing top {visible.length} active mappings • Full catalog of {items.length} loaded on this page
+      <p className="text-[12px] text-[#85858b]">
+        Showing top {visible.length} matches on this page
       </p>
     </div>
   );
@@ -393,7 +334,6 @@ export function AutoMapPanel({ token, initialCategory }: AutoMapPanelProps) {
     loadMasters();
   }, [loadMasters]);
 
-  // Search master items inside Reassign modal
   useEffect(() => {
     if (reassignItemId === null) return;
     let cancelled = false;
@@ -421,7 +361,7 @@ export function AutoMapPanel({ token, initialCategory }: AutoMapPanelProps) {
         items: SAMPLE_ITEMS_BY_TYPE[sampleKey],
       });
       setBanner(
-        `Loaded ${res.added} new & ${res.updated} updated ${res.business_category} items • Auto-mapped: ${res.mapping_summary.auto_mapped}, Needs review: ${res.mapping_summary.needs_review}`
+        `Loaded ${res.added} new and ${res.updated} updated items in ${res.business_category}`
       );
       setPage(0);
       await loadMappings();
@@ -440,7 +380,7 @@ export function AutoMapPanel({ token, initialCategory }: AutoMapPanelProps) {
     try {
       const res = await api.uploadOrgItems(token, file, businessCategory, businessType, true);
       setBanner(
-        `Uploaded ${res.added} new & ${res.updated} updated ${res.business_category} items • Auto-mapped: ${res.mapping_summary.auto_mapped}`
+        `Uploaded ${res.added} new and ${res.updated} updated items — ${res.mapping_summary.auto_mapped} auto-mapped`
       );
       setPage(0);
       await loadMappings();
@@ -457,7 +397,7 @@ export function AutoMapPanel({ token, initialCategory }: AutoMapPanelProps) {
     try {
       const res = await api.runAutoMap(token, true, "");
       setBanner(
-        `AI Automapper processed ${res.processed} items: ${res.auto_mapped} auto-mapped, ${res.needs_review} needs review, ${res.unmapped} unmapped.`
+        `Processed ${res.processed} items — ${res.auto_mapped} auto-mapped, ${res.needs_review} need review`
       );
       await loadMappings();
     } catch (err) {
@@ -473,11 +413,9 @@ export function AutoMapPanel({ token, initialCategory }: AutoMapPanelProps) {
     try {
       const res = await api.bulkApproveMappings(
         token,
-        approveAll
-          ? { approve_all_matched: true }
-          : { item_ids: Array.from(checkedIds) }
+        approveAll ? { approve_all_matched: true } : { item_ids: Array.from(checkedIds) }
       );
-      setBanner(`Approved & ingested ${res.approved_count} matched items into your Master Catalog list.`);
+      setBanner(`Approved ${res.approved_count} matched items`);
       await loadMappings();
     } catch (err) {
       setError(err instanceof Error ? err.message : "Bulk approve failed");
@@ -522,80 +460,76 @@ export function AutoMapPanel({ token, initialCategory }: AutoMapPanelProps) {
 
   return (
     <div className="space-y-6">
-      {/* Header matching Reference Image 2 */}
-      <div className="flex flex-wrap items-start justify-between gap-4">
-        <div className="space-y-1.5">
-          <div className="flex flex-wrap items-center gap-3">
-            <h1 className="text-xl sm:text-2xl font-bold tracking-tight text-white">
-              AI Item Automapping &amp; Master Catalog Matching
-            </h1>
-            <span className="px-3 py-1 rounded-full bg-white/5 border border-white/15 text-[11px] font-semibold text-purple-200">
-              {(summary.avg_confidence * 100).toFixed(1)}% Confidence • {unapprovedMatchedCount} Unapproved Matches
+      {/* Header */}
+      <div className="flex flex-wrap items-end justify-between gap-4">
+        <div className="space-y-1">
+          <h1 className="text-[28px] font-medium tracking-[-0.02em] text-[#ededed]">
+            Item mapping
+          </h1>
+          <p className="text-[13px] text-[#85858b]">
+            Align supplier SKUs to your master catalog ·{" "}
+            <span className="font-mono text-[#a1a1a6] tabular-nums">
+              {(summary.avg_confidence * 100).toFixed(1)}% avg confidence · {unapprovedMatchedCount} pending
             </span>
-          </div>
-          <p className="text-xs sm:text-sm text-slate-400">
-            Align newly extracted supplier SKUs to canonical Master Catalog items using 3D semantic matching, then approve directly to inventory.
           </p>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2.5">
+        <div className="flex flex-wrap items-center gap-2">
           <button
             type="button"
             disabled={busy || unapprovedMatchedCount === 0}
             onClick={() => handleBulkApprove(true)}
-            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-gradient-to-r from-purple-600 via-fuchsia-500 to-amber-400 hover:brightness-110 text-white text-xs font-bold shadow-[0_0_24px_-6px_rgba(168,85,247,0.7)] cursor-pointer disabled:opacity-45"
+            className="h-9 px-4 rounded-lg bg-[#ededed] text-[#141415] hover:bg-white text-[13px] font-medium transition-colors cursor-pointer disabled:opacity-45 active:scale-[0.98]"
           >
-            Approve All ({unapprovedMatchedCount} Mappings)
+            Approve all ({unapprovedMatchedCount})
           </button>
           <button
             type="button"
             onClick={() => setShowMasters((s) => !s)}
-            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl border border-white/15 bg-white/5 hover:bg-white/10 text-xs font-semibold text-slate-200 cursor-pointer"
+            className="inline-flex items-center gap-1.5 h-9 px-3.5 rounded-lg border border-white/[0.08] bg-[#19191b] hover:bg-[#232325] text-[13px] font-medium text-[#ededed] transition-colors cursor-pointer"
           >
-            <Database className="h-3.5 w-3.5 text-purple-300" />
-            Master Catalog Settings
+            <Database className="h-4 w-4 text-[#85858b]" strokeWidth={1.5} />
+            Master catalog
           </button>
         </div>
       </div>
 
       {banner && (
-        <div className="rounded-xl bg-emerald-500/15 border border-emerald-400/30 px-4 py-2.5 text-xs text-emerald-200">
+        <div className="rounded-lg bg-[#4cc38a]/10 border border-[#4cc38a]/25 px-3.5 py-2.5 text-[13px] text-[#7ed9ac]">
           {banner}
         </div>
       )}
       {error && (
-        <div className="rounded-xl bg-rose-500/15 border border-rose-400/30 px-4 py-2.5 text-xs text-rose-200">
+        <div className="rounded-lg bg-[#e5484d]/10 border border-[#e5484d]/25 px-3.5 py-2.5 text-[13px] text-[#f59c9f]">
           {error}
         </div>
       )}
 
-      {/* MAIN TWO-COLUMN 3D MATCHING WORKSPACE + INGESTION LIST (Reference Image 2!) */}
+      {/* Main Two-Column Matching Workspace */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
         <div className="lg:col-span-7">
-          <Matching3DWorkspace
+          <MatchingDiagram
             items={mappings}
             selectedId={selectedId}
             onSelect={(id) => setSelectedId((prev) => (prev === id ? null : id))}
           />
         </div>
 
-        <div className="lg:col-span-5 rounded-2xl bg-[#130D21]/95 border border-white/15 p-5 sm:p-6 flex flex-col justify-between shadow-xl">
-          <div className="space-y-3">
+        <div className="lg:col-span-5 rounded-2xl bg-[#19191b] border border-white/[0.08] p-6 flex flex-col justify-between">
+          <div className="space-y-4">
             <div>
-              <h2 className="text-sm font-bold uppercase tracking-wider text-white">
-                MASTER ITEM MATCHES &amp; INGESTION LIST
-              </h2>
-              <p className="text-[11px] text-slate-400 mt-0.5">
-                Review matched items to ingest into Master Catalog list
+              <h2 className="text-[14px] font-medium text-[#ededed]">Match queue</h2>
+              <p className="text-[12px] text-[#85858b] mt-0.5">
+                Approve or reassign top matches before ingesting
               </p>
             </div>
 
             {topSpotlight.length === 0 ? (
-              <p className="text-xs text-slate-400 py-10 text-center border border-dashed border-white/15 rounded-xl">
-                No supplier items yet. Upload CSV/Excel or load sample items below.
+              <p className="text-[13px] text-[#85858b] py-12 text-center border border-dashed border-white/[0.12] rounded-xl bg-[#141415]">
+                No items loaded yet
               </p>
             ) : (
-              <div className="space-y-3">
+              <div className="divide-y divide-white/[0.06] rounded-xl border border-white/[0.08] bg-[#141415]">
                 {topSpotlight.map((row) => {
                   const pct = Math.round(row.confidence * 100);
                   const isSelected = selectedId === row.id;
@@ -605,10 +539,8 @@ export function AutoMapPanel({ token, initialCategory }: AutoMapPanelProps) {
                       key={row.id}
                       onMouseEnter={() => setSelectedId(row.id)}
                       onMouseLeave={() => setSelectedId(null)}
-                      className={`rounded-xl p-4 border transition space-y-2 ${
-                        isSelected
-                          ? "bg-[#22173A] border-amber-300/60 shadow-[0_0_24px_-8px_rgba(245,158,11,0.5)]"
-                          : "bg-[#1A132B]/90 border-white/15 hover:border-purple-400/50"
+                      className={`p-4 space-y-2 transition-colors ${
+                        isSelected ? "bg-[#232325]" : "hover:bg-[#19191b]"
                       }`}
                     >
                       <div className="flex items-start justify-between gap-2">
@@ -622,48 +554,53 @@ export function AutoMapPanel({ token, initialCategory }: AutoMapPanelProps) {
                               else next.add(row.id);
                               setCheckedIds(next);
                             }}
-                            className="accent-purple-500 h-3.5 w-3.5 shrink-0"
+                            className="accent-[#e5a93c] h-3.5 w-3.5 shrink-0"
                           />
-                          <span className="text-xs font-bold text-white truncate">
-                            {row.source_sku} • {row.source_name}
+                          <span className="text-[13px] font-medium text-[#ededed] truncate">
+                            {row.source_name}
                           </span>
                         </label>
-                        <span className="shrink-0 px-2 py-0.5 rounded-full bg-amber-500/15 border border-amber-400/40 text-[10px] font-bold text-amber-200">
-                          {pct}% Match
+                        <span className="shrink-0 font-mono text-[12px] text-[#e5a93c] tabular-nums">
+                          {pct}%
                         </span>
                       </div>
 
-                      <p className="text-xs text-purple-100 flex items-center gap-1.5 pl-5 truncate">
-                        <ArrowRight className="h-3 w-3 text-amber-300 shrink-0" />
-                        {row.master_item
-                          ? `${row.master_item.master_code} • ${row.master_item.name}`
-                          : "No close master match yet"}
+                      <p className="text-[12px] text-[#a1a1a6] flex items-center gap-1.5 pl-5 truncate">
+                        <ArrowRight className="h-3 w-3 text-[#85858b] shrink-0" strokeWidth={1.5} />
+                        {row.master_item ? (
+                          <span>
+                            <span className="font-mono text-[#85858b] mr-1.5">{row.master_item.master_code}</span>
+                            {row.master_item.name}
+                          </span>
+                        ) : (
+                          "No close master match"
+                        )}
                       </p>
 
                       <div className="flex items-center justify-between gap-2 pl-5 pt-1">
-                        <span className="text-[10px] text-slate-400 truncate">
-                          Category: {row.business_category} • {row.source_unit}
+                        <span className="font-mono text-[11px] text-[#85858b] truncate">
+                          {row.source_sku}
                         </span>
-                        <div className="flex items-center gap-1.5 shrink-0">
+                        <div className="flex items-center gap-2 shrink-0">
                           {row.mapping_status === "approved" ? (
-                            <span className="px-2.5 py-1 rounded-lg bg-emerald-500/20 border border-emerald-400/30 text-[11px] font-semibold text-emerald-300">
-                              ✓ Approved
+                            <span className="inline-flex items-center gap-1 text-[12px] text-[#4cc38a]">
+                              <Check className="h-3.5 w-3.5" strokeWidth={1.75} /> Approved
                             </span>
                           ) : row.master_item ? (
                             <button
                               type="button"
                               onClick={() => handlePatch(row.id, { mapping_status: "approved" })}
-                              className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-gradient-to-r from-purple-600 to-amber-500 text-white text-[11px] font-bold cursor-pointer hover:brightness-110"
+                              className="h-7 px-2.5 rounded-md bg-[#ededed] text-[#141415] hover:bg-white text-[12px] font-medium cursor-pointer transition-colors"
                             >
-                              <Check className="h-3 w-3" /> Approve
+                              Approve
                             </button>
                           ) : (
                             <button
                               type="button"
                               onClick={() => handlePatch(row.id, { promote_to_master: true })}
-                              className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-purple-600 text-white text-[11px] font-bold cursor-pointer"
+                              className="h-7 px-2.5 rounded-md bg-[#232325] text-[#ededed] border border-white/[0.08] text-[12px] font-medium cursor-pointer"
                             >
-                              <Plus className="h-3 w-3" /> Promote
+                              Promote
                             </button>
                           )}
                           <button
@@ -672,9 +609,10 @@ export function AutoMapPanel({ token, initialCategory }: AutoMapPanelProps) {
                               setReassignItemId(row.id);
                               setReassignQuery(row.source_name.split(" ")[0] || "");
                             }}
-                            className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/20 border border-white/15 text-[11px] font-semibold text-slate-200 cursor-pointer"
+                            className="inline-flex items-center gap-1 h-7 px-2.5 rounded-md border border-white/[0.08] text-[12px] text-[#a1a1a6] hover:text-[#ededed] cursor-pointer transition-colors"
                           >
-                            <Pencil className="h-3 w-3" /> Reassign
+                            <Pencil className="h-3 w-3" strokeWidth={1.5} />
+                            Reassign
                           </button>
                         </div>
                       </div>
@@ -685,41 +623,41 @@ export function AutoMapPanel({ token, initialCategory }: AutoMapPanelProps) {
             )}
           </div>
 
-          <div className="mt-4 pt-4 border-t border-white/10 space-y-2">
-            <p className="text-[11px] text-center text-emerald-300 font-medium">
-              ✓ {checkedIds.size} item(s) selected for catalog ingestion
+          <div className="mt-4 pt-4 border-t border-white/[0.08] space-y-2">
+            <p className="text-[12px] text-center text-[#85858b] tabular-nums">
+              {checkedIds.size} selected
             </p>
             <button
               type="button"
               disabled={busy || checkedIds.size === 0}
               onClick={() => handleBulkApprove(false)}
-              className="w-full inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-gradient-to-r from-purple-600 via-fuchsia-500 to-amber-400 hover:brightness-110 text-white text-xs sm:text-sm font-bold shadow-[0_0_24px_-6px_rgba(168,85,247,0.7)] cursor-pointer disabled:opacity-45"
+              className="w-full h-10 rounded-lg bg-[#ededed] text-[#141415] hover:bg-white text-[13px] font-medium transition-colors cursor-pointer disabled:opacity-45 active:scale-[0.98]"
             >
-              <Sparkles className="h-4 w-4" /> Confirm &amp; Ingest Selected Items to Master Catalog List
+              Confirm selected matches
             </button>
           </div>
         </div>
       </div>
 
-      {/* Inline Reassign Master Item Picker */}
+      {/* Inline Reassign Picker */}
       {reassignItemId !== null && (
-        <div className="rounded-2xl bg-[#181029] border border-amber-300/45 p-5 space-y-3 shadow-2xl">
+        <div className="rounded-2xl bg-[#19191b] border border-[#e5a93c]/40 p-5 space-y-3">
           <div className="flex items-center justify-between">
-            <h3 className="text-sm font-bold text-white">Reassign to Different Master Catalog Item</h3>
+            <h3 className="text-[14px] font-medium text-[#ededed]">Reassign master item</h3>
             <button
               type="button"
               onClick={() => setReassignItemId(null)}
-              className="text-slate-400 hover:text-white cursor-pointer"
+              className="text-[#85858b] hover:text-[#ededed] cursor-pointer"
             >
-              <X className="h-4 w-4" />
+              <X className="h-4 w-4" strokeWidth={1.5} />
             </button>
           </div>
           <input
             type="text"
             value={reassignQuery}
             onChange={(e) => setReassignQuery(e.target.value)}
-            placeholder="Search Master Catalog..."
-            className="w-full px-3.5 py-2 rounded-xl bg-white/5 border border-white/15 text-xs text-white"
+            placeholder="Search master catalog"
+            className="w-full h-9 px-3 rounded-lg bg-[#141415] border border-white/[0.08] text-[13px] text-[#ededed] focus:border-[#e5a93c]/60 focus:outline-none"
           />
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2 max-h-48 overflow-y-auto">
             {reassignResults.map((m) => (
@@ -727,31 +665,31 @@ export function AutoMapPanel({ token, initialCategory }: AutoMapPanelProps) {
                 key={m.id}
                 type="button"
                 onClick={() => handlePatch(reassignItemId, { master_item_id: m.id, mapping_status: "approved" })}
-                className="text-left rounded-xl bg-white/5 hover:bg-purple-500/25 border border-white/10 p-2.5 text-xs cursor-pointer"
+                className="text-left rounded-lg bg-[#141415] hover:bg-[#232325] border border-white/[0.08] p-3 text-[12px] cursor-pointer transition-colors"
               >
-                <span className="font-mono text-amber-300 text-[10px] block">{m.master_code}</span>
-                <span className="font-semibold text-white truncate block">{m.name}</span>
+                <span className="font-mono text-[#e5a93c] text-[11px] block">{m.master_code}</span>
+                <span className="text-[#ededed] truncate block mt-0.5">{m.name}</span>
               </button>
             ))}
           </div>
         </div>
       )}
 
-      {/* Action Controls Bar (Dynamic Category + B2B/B2C + Upload + Re-run) */}
-      <div className="rounded-2xl bg-[#130D21]/90 border border-white/15 p-5 shadow-xl flex flex-wrap items-center justify-between gap-3">
-        <div className="flex flex-wrap items-center gap-2.5">
+      {/* Upload & Category Controls */}
+      <div className="rounded-xl bg-[#19191b] border border-white/[0.08] p-4 flex flex-wrap items-center justify-between gap-3">
+        <div className="flex flex-wrap items-center gap-2">
           <select
             value={businessCategory}
             onChange={(e) => setBusinessCategory(e.target.value)}
             aria-label="Business category"
-            className="px-3 py-2 rounded-xl border border-amber-400/40 bg-[#1B132D] text-xs font-semibold text-amber-200"
+            className="h-9 px-3 rounded-lg border border-white/[0.08] bg-[#141415] text-[13px] text-[#ededed]"
           >
             {categories.length === 0 ? (
               <option value="General">General</option>
             ) : (
               categories.map((c) => (
                 <option key={c.business_category} value={c.business_category}>
-                  {c.business_category} ({c.count.toLocaleString()} master)
+                  {c.business_category} ({c.count.toLocaleString()})
                 </option>
               ))
             )}
@@ -760,25 +698,27 @@ export function AutoMapPanel({ token, initialCategory }: AutoMapPanelProps) {
           <select
             value={businessType}
             onChange={(e) => setBusinessType(e.target.value as typeof businessType)}
-            className="px-3 py-2 rounded-xl border border-white/15 bg-[#1B132D] text-xs font-semibold text-white"
+            className="h-9 px-3 rounded-lg border border-white/[0.08] bg-[#141415] text-[13px] text-[#ededed]"
           >
-            <option value="b2b">B2B Supplier</option>
-            <option value="b2c">B2C Retail</option>
+            <option value="b2b">B2B supplier</option>
+            <option value="b2c">B2C retail</option>
             <option value="wholesale">Wholesale</option>
-            <option value="retail">Marketplace / Retail</option>
+            <option value="retail">Retail</option>
           </select>
 
           <button
             type="button"
             disabled={busy}
             onClick={handleLoadSample}
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-purple-500/20 hover:bg-purple-500/30 border border-purple-400/30 text-xs font-semibold text-purple-200 cursor-pointer"
+            className="inline-flex items-center gap-1.5 h-9 px-3 rounded-lg border border-white/[0.08] bg-[#232325] hover:bg-[#2c2c30] text-[13px] text-[#ededed] cursor-pointer transition-colors"
           >
-            <Layers className="h-3.5 w-3.5" /> Load Sample {businessType.toUpperCase()}
+            <Layers className="h-3.5 w-3.5 text-[#a1a1a6]" strokeWidth={1.5} />
+            Load sample
           </button>
 
-          <label className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 text-xs font-semibold text-slate-200 cursor-pointer">
-            <Upload className="h-3.5 w-3.5" /> Upload CSV / Excel
+          <label className="inline-flex items-center gap-1.5 h-9 px-3 rounded-lg border border-white/[0.08] bg-[#141415] hover:bg-[#232325] text-[13px] text-[#ededed] cursor-pointer transition-colors">
+            <Upload className="h-3.5 w-3.5 text-[#a1a1a6]" strokeWidth={1.5} />
+            Upload CSV / Excel
             <input
               type="file"
               accept=".csv,.xlsx,.xls"
@@ -792,24 +732,26 @@ export function AutoMapPanel({ token, initialCategory }: AutoMapPanelProps) {
           type="button"
           disabled={busy || summary.total === 0}
           onClick={handleRunAutoMap}
-          className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-white/10 hover:bg-white/20 border border-amber-300/30 text-white text-xs font-semibold cursor-pointer disabled:opacity-50"
+          className="inline-flex items-center gap-1.5 h-9 px-3.5 rounded-lg border border-white/[0.08] bg-[#141415] hover:bg-[#232325] text-[13px] text-[#ededed] cursor-pointer disabled:opacity-45 transition-colors"
         >
-          <Wand2 className={`h-3.5 w-3.5 text-amber-300 ${busy ? "animate-spin" : ""}`} />
-          Re-run AI Automap
+          <RefreshCw className={`h-3.5 w-3.5 text-[#a1a1a6] ${busy ? "animate-spin" : ""}`} strokeWidth={1.5} />
+          Re-run matching
         </button>
       </div>
 
       {/* Master Catalog Drawer */}
       {showMasters && (
-        <div className="rounded-2xl bg-[#100A1C] text-white p-5 border border-purple-400/25 space-y-4">
+        <div className="rounded-2xl bg-[#19191b] border border-white/[0.08] p-5 space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <h3 className="text-sm font-semibold">Canonical Master Catalog ({masterTotal.toLocaleString()} items)</h3>
+            <h3 className="text-[14px] font-medium text-[#ededed]">
+              Master catalog <span className="font-mono text-[#85858b] ml-1">{masterTotal.toLocaleString()}</span>
+            </h3>
             <input
               type="text"
               value={masterQuery}
               onChange={(e) => setMasterQuery(e.target.value)}
-              placeholder="Search master catalog..."
-              className="px-3 py-1.5 rounded-lg bg-white/5 border border-white/15 text-xs text-white w-64"
+              placeholder="Search master catalog"
+              className="h-8 px-3 rounded-lg bg-[#141415] border border-white/[0.08] text-[12px] text-[#ededed] w-60"
             />
           </div>
 
@@ -819,52 +761,53 @@ export function AutoMapPanel({ token, initialCategory }: AutoMapPanelProps) {
               placeholder="MST-10001"
               value={newMaster.master_code}
               onChange={(e) => setNewMaster({ ...newMaster, master_code: e.target.value })}
-              className="px-3 py-1.5 rounded-lg bg-white/5 border border-white/15 text-xs text-white"
+              className="h-8 px-3 rounded-lg bg-[#141415] border border-white/[0.08] text-[12px] text-[#ededed]"
             />
             <input
               required
-              placeholder="Master Item Name"
+              placeholder="Master item name"
               value={newMaster.name}
               onChange={(e) => setNewMaster({ ...newMaster, name: e.target.value })}
-              className="sm:col-span-2 px-3 py-1.5 rounded-lg bg-white/5 border border-white/15 text-xs text-white"
+              className="sm:col-span-2 h-8 px-3 rounded-lg bg-[#141415] border border-white/[0.08] text-[12px] text-[#ededed]"
             />
             <input
               placeholder="Category"
               value={newMaster.category}
               onChange={(e) => setNewMaster({ ...newMaster, category: e.target.value })}
-              className="px-3 py-1.5 rounded-lg bg-white/5 border border-white/15 text-xs text-white"
+              className="h-8 px-3 rounded-lg bg-[#141415] border border-white/[0.08] text-[12px] text-[#ededed]"
             />
             <button
               type="submit"
-              className="inline-flex items-center justify-center gap-1 px-3 py-1.5 rounded-lg bg-amber-400 text-slate-950 text-xs font-semibold cursor-pointer"
+              className="inline-flex items-center justify-center gap-1 h-8 px-3 rounded-lg bg-[#ededed] text-[#141415] text-[12px] font-medium cursor-pointer"
             >
-              <Plus className="h-3.5 w-3.5" /> Add Master
+              <Plus className="h-3.5 w-3.5" strokeWidth={1.75} />
+              Add
             </button>
           </form>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5 max-h-60 overflow-y-auto">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2 max-h-60 overflow-y-auto">
             {masters.map((m) => (
-              <div key={m.id} className="rounded-xl bg-white/5 border border-white/10 p-3 text-xs">
-                <div className="flex items-center justify-between">
-                  <span className="font-mono text-amber-300">{m.master_code}</span>
-                  <span className="text-[10px] px-2 py-0.5 rounded-full bg-white/10 text-slate-300">{m.category}</span>
+              <div key={m.id} className="rounded-lg bg-[#141415] border border-white/[0.08] p-3 text-[12px]">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="font-mono text-[#e5a93c]">{m.master_code}</span>
+                  <span className="text-[11px] text-[#85858b]">{m.category}</span>
                 </div>
-                <p className="font-semibold text-white mt-1">{m.name}</p>
+                <p className="text-[#ededed] mt-1">{m.name}</p>
               </div>
             ))}
           </div>
         </div>
       )}
 
-      {/* Filter Pills + Search + Paginated Full Catalog (50/page for 1,000+ speed) */}
+      {/* Filters & Search */}
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <div className="flex flex-wrap gap-2">
+        <div className="flex flex-wrap gap-1.5">
           {[
-            { key: "all", label: `All (${summary.total})` },
-            { key: "auto_mapped", label: `Auto-Mapped (${summary.auto_mapped})` },
-            { key: "needs_review", label: `Needs Review (${summary.needs_review})` },
-            { key: "approved", label: `Approved (${summary.approved})` },
-            { key: "unmapped", label: `Unmapped (${summary.unmapped})` },
+            { key: "all", label: "All", count: summary.total },
+            { key: "auto_mapped", label: "Auto-mapped", count: summary.auto_mapped },
+            { key: "needs_review", label: "Review", count: summary.needs_review },
+            { key: "approved", label: "Approved", count: summary.approved },
+            { key: "unmapped", label: "Unmapped", count: summary.unmapped },
           ].map((f) => (
             <button
               key={f.key}
@@ -873,19 +816,19 @@ export function AutoMapPanel({ token, initialCategory }: AutoMapPanelProps) {
                 setFilter(f.key);
                 setPage(0);
               }}
-              className={`px-3 py-1.5 rounded-full text-xs font-semibold transition cursor-pointer ${
+              className={`h-8 px-3 rounded-lg text-[12px] font-medium transition-colors cursor-pointer ${
                 filter === f.key
-                  ? "bg-gradient-to-r from-purple-600 to-amber-500 text-white shadow-sm"
-                  : "bg-white/5 border border-white/15 text-slate-300 hover:bg-white/10"
+                  ? "bg-[#232325] text-[#ededed] border border-white/[0.12]"
+                  : "bg-transparent border border-white/[0.06] text-[#85858b] hover:text-[#ededed]"
               }`}
             >
-              {f.label}
+              {f.label} <span className="font-mono ml-1 tabular-nums opacity-80">{f.count}</span>
             </button>
           ))}
         </div>
 
         <div className="relative">
-          <Search className="h-3.5 w-3.5 text-slate-400 absolute left-3 top-2.5" />
+          <Search className="h-3.5 w-3.5 text-[#85858b] absolute left-3 top-2.5" strokeWidth={1.5} />
           <input
             type="text"
             value={searchQuery}
@@ -893,51 +836,52 @@ export function AutoMapPanel({ token, initialCategory }: AutoMapPanelProps) {
               setSearchQuery(e.target.value);
               setPage(0);
             }}
-            placeholder="Filter org items (e.g. dolo, mouse)..."
-            className="pl-8 pr-3 py-1.5 rounded-xl bg-white/5 border border-white/15 text-xs text-white placeholder:text-slate-400 w-60 focus:border-purple-400 focus:outline-none"
+            placeholder="Filter items"
+            className="h-8 pl-8 pr-3 rounded-lg bg-[#19191b] border border-white/[0.08] text-[12px] text-[#ededed] placeholder:text-[#85858b] w-56 focus:border-[#e5a93c]/60 focus:outline-none"
           />
         </div>
       </div>
 
+      {/* Paginated Catalog Table */}
       {mappings.length > 0 && (
-        <div className="rounded-2xl bg-[#130D21]/90 border border-white/15 p-4 space-y-3">
+        <div className="rounded-2xl bg-[#19191b] border border-white/[0.08] p-5 space-y-4">
           <div className="overflow-x-auto">
-            <table className="w-full text-xs text-left">
+            <table className="w-full text-[13px] text-left">
               <thead>
-                <tr className="border-b border-white/10 text-slate-400">
-                  <th className="pb-2">Source SKU</th>
-                  <th className="pb-2">Incoming Item</th>
-                  <th className="pb-2">Master Match</th>
-                  <th className="pb-2 text-right">Score</th>
-                  <th className="pb-2 text-right">Action</th>
+                <tr className="border-b border-white/[0.08] text-[12px] text-[#85858b]">
+                  <th className="pb-2.5 font-normal">Source SKU</th>
+                  <th className="pb-2.5 font-normal">Incoming item</th>
+                  <th className="pb-2.5 font-normal">Master match</th>
+                  <th className="pb-2.5 font-normal text-right">Score</th>
+                  <th className="pb-2.5 font-normal text-right">Action</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-white/10">
+              <tbody className="divide-y divide-white/[0.06]">
                 {mappings.map((row) => {
                   const pct = Math.round(row.confidence * 100);
                   return (
-                    <tr key={row.id} className="hover:bg-white/5">
-                      <td className="py-2 font-mono text-purple-300 whitespace-nowrap">{row.source_sku}</td>
-                      <td className="py-2 font-medium text-white">{row.source_name}</td>
-                      <td className="py-2 text-slate-300">
+                    <tr key={row.id} className="hover:bg-[#232325]/60 transition-colors">
+                      <td className="py-2.5 font-mono text-[12px] text-[#85858b] whitespace-nowrap">{row.source_sku}</td>
+                      <td className="py-2.5 text-[#ededed]">{row.source_name}</td>
+                      <td className="py-2.5 text-[#a1a1a6]">
                         {row.master_item ? (
                           <span>
-                            <strong className="text-amber-300 font-mono mr-1.5">{row.master_item.master_code}</strong>
+                            <span className="font-mono text-[12px] text-[#e5a93c] mr-2">{row.master_item.master_code}</span>
                             {row.master_item.name}
                           </span>
                         ) : (
-                          <span className="text-slate-500">Unmapped</span>
+                          <span className="text-[#85858b]">Unmapped</span>
                         )}
                       </td>
-                      <td className="py-2 text-right font-mono tabular-nums text-white">{pct}%</td>
-                      <td className="py-2 text-right space-x-2 whitespace-nowrap">
+                      <td className="py-2.5 text-right font-mono text-[12px] tabular-nums text-[#ededed]">{pct}%</td>
+                      <td className="py-2.5 text-right space-x-3 whitespace-nowrap text-[12px]">
                         {row.mapping_status === "approved" ? (
-                          <span className="text-emerald-300 font-semibold">Approved</span>
+                          <span className="text-[#4cc38a]">Approved</span>
                         ) : row.master_item ? (
                           <button
                             type="button"
                             onClick={() => handlePatch(row.id, { mapping_status: "approved" })}
-                            className="text-emerald-300 hover:underline font-semibold cursor-pointer"
+                            className="text-[#ededed] hover:text-[#4cc38a] cursor-pointer"
                           >
                             Approve
                           </button>
@@ -945,7 +889,7 @@ export function AutoMapPanel({ token, initialCategory }: AutoMapPanelProps) {
                           <button
                             type="button"
                             onClick={() => handlePatch(row.id, { promote_to_master: true })}
-                            className="text-purple-300 hover:underline font-semibold cursor-pointer"
+                            className="text-[#ededed] hover:text-[#e5a93c] cursor-pointer"
                           >
                             Promote
                           </button>
@@ -956,7 +900,7 @@ export function AutoMapPanel({ token, initialCategory }: AutoMapPanelProps) {
                             setReassignItemId(row.id);
                             setReassignQuery(row.source_name.split(" ")[0] || "");
                           }}
-                          className="text-amber-300 hover:underline cursor-pointer"
+                          className="text-[#85858b] hover:text-[#ededed] cursor-pointer"
                         >
                           Reassign
                         </button>
@@ -968,30 +912,29 @@ export function AutoMapPanel({ token, initialCategory }: AutoMapPanelProps) {
             </table>
           </div>
 
-          <div className="flex items-center justify-between pt-2 text-xs text-slate-300">
-            <span>
-              Showing {page * PAGE_SIZE + 1}–{Math.min((page + 1) * PAGE_SIZE, filteredTotal)} of{" "}
-              {filteredTotal.toLocaleString()} items
+          <div className="flex items-center justify-between pt-2 text-[12px] text-[#85858b]">
+            <span className="tabular-nums">
+              {page * PAGE_SIZE + 1}–{Math.min((page + 1) * PAGE_SIZE, filteredTotal)} of {filteredTotal.toLocaleString()}
             </span>
             <div className="flex items-center gap-2">
               <button
                 type="button"
                 disabled={page === 0}
                 onClick={() => setPage((p) => Math.max(0, p - 1))}
-                className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-white/5 border border-white/15 disabled:opacity-40 cursor-pointer"
+                className="inline-flex items-center gap-1 h-8 px-3 rounded-lg bg-[#141415] border border-white/[0.08] text-[#ededed] disabled:opacity-40 cursor-pointer"
               >
-                <ChevronLeft className="h-3.5 w-3.5" /> Prev
+                <ChevronLeft className="h-3.5 w-3.5" strokeWidth={1.5} /> Prev
               </button>
-              <span className="font-mono">
-                Page {page + 1} / {totalPages}
+              <span className="font-mono tabular-nums">
+                {page + 1} / {totalPages}
               </span>
               <button
                 type="button"
                 disabled={page + 1 >= totalPages}
                 onClick={() => setPage((p) => p + 1)}
-                className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-white/5 border border-white/15 disabled:opacity-40 cursor-pointer"
+                className="inline-flex items-center gap-1 h-8 px-3 rounded-lg bg-[#141415] border border-white/[0.08] text-[#ededed] disabled:opacity-40 cursor-pointer"
               >
-                Next <ChevronRight className="h-3.5 w-3.5" />
+                Next <ChevronRight className="h-3.5 w-3.5" strokeWidth={1.5} />
               </button>
             </div>
           </div>

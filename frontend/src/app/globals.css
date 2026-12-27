@@ -1,23 +1,25 @@
 @import "tailwindcss";
 
-:where(html:not([data-theme])) {
-  color-scheme: light;
-}
-
 :root {
-  --color-primary: #2563EB;
-  --color-secondary: #38BDF8;
-  --color-accent: #F59E0B;
-  --color-bg: #F8FAFC;
-  --color-fg: #0F172A;
-  --color-muted: #E9EEF6;
-  --color-muted-fg: #475569;
-  --color-border: #DBEAFE;
+  color-scheme: dark;
+  --surface-deep: #0f0f10;
+  --surface-page: #141415;
+  --surface-card: #19191b;
+  --surface-raised: #232325;
+  --hairline: rgba(237, 237, 237, 0.08);
+  --hairline-strong: rgba(237, 237, 237, 0.14);
+  --ink-primary: #ededed;
+  --ink-secondary: #a1a1a6;
+  --ink-muted: #85858b;
+  --accent: #e5a93c;
+  --positive: #4cc38a;
+  --negative: #e5484d;
+  --ease-ui: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 body {
-  background: var(--color-bg);
-  color: var(--color-fg);
+  background: var(--surface-page);
+  color: var(--ink-primary);
   font-family: var(--font-sans), ui-sans-serif, system-ui, -apple-system, sans-serif;
 }
 
@@ -30,99 +32,53 @@ code, pre, .font-mono {
 }
 
 :focus-visible {
-  outline: 2px solid var(--color-primary);
+  outline: 2px solid var(--accent);
   outline-offset: 2px;
 }
 
-.perspective-1200 {
-  perspective: 1200px;
-}
-
-.preserve-3d {
-  transform-style: preserve-3d;
-}
-
-@keyframes float3d {
+/* Intentional functional scan motion (optical scanner bar only) */
+@keyframes scanSweep {
   0%, 100% {
-    transform: translate3d(0, 0px, 0) rotateX(0deg) rotateY(0deg);
+    transform: translateY(0%);
+    opacity: 0.75;
   }
   50% {
-    transform: translate3d(0, -10px, 14px) rotateX(2deg) rotateY(-2deg);
-  }
-}
-
-@keyframes orbitSlow {
-  0% {
-    transform: rotate(0deg);
-  }
-  100% {
-    transform: rotate(360deg);
-  }
-}
-
-@keyframes beamSlide {
-  0% {
-    transform: translateX(-100%);
-  }
-  100% {
-    transform: translateX(220%);
-  }
-}
-
-@keyframes pulseGlow {
-  0%, 100% {
-    opacity: 0.45;
-    transform: scale(1);
-  }
-  50% {
-    opacity: 0.85;
-    transform: scale(1.06);
-  }
-}
-
-@keyframes scanLaser {
-  0%, 100% {
-    top: 10%;
-    opacity: 0.92;
-  }
-  50% {
-    top: 84%;
+    transform: translateY(240px);
     opacity: 1;
   }
 }
 
-@keyframes energyFlow {
+@keyframes pathFlow {
   0% {
-    stroke-dashoffset: 48;
+    stroke-dashoffset: 32;
   }
   100% {
     stroke-dashoffset: 0;
   }
 }
 
-.animate-float-3d {
-  animation: float3d 6s ease-in-out infinite;
+@keyframes enterRise {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
-.animate-orbit-slow {
-  animation: orbitSlow 22s linear infinite;
+.animate-scan-bar {
+  animation: scanSweep 3.2s var(--ease-ui) infinite;
 }
 
-.animate-beam {
-  animation: beamSlide 2.2s ease-in-out infinite;
+.animate-path-flow {
+  stroke-dasharray: 6 6;
+  animation: pathFlow 1.4s linear infinite;
 }
 
-.animate-pulse-glow {
-  animation: pulseGlow 4s ease-in-out infinite;
-}
-
-.animate-scan-laser {
-  animation: scanLaser 3.6s ease-in-out infinite;
-}
-
-.animate-energy-flow {
-  stroke-dasharray: 8 8;
-  animation: energyFlow 1.6s linear infinite;
+.animate-enter {
+  animation: enterRise 360ms var(--ease-ui) both;
 }
 
 @media (prefers-reduced-motion: reduce) {

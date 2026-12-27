@@ -7,10 +7,12 @@ import {
   Layers,
   LogOut,
   MessageSquareText,
+  Plus,
   Receipt,
   RefreshCw,
+  Search,
   ShieldCheck,
-  Sparkles,
+  Table2,
   Upload,
 } from "lucide-react";
 import { AdminPanel } from "@/components/AdminPanel";
@@ -21,7 +23,6 @@ import { DashboardView } from "@/components/DashboardView";
 import { InvoicePanel } from "@/components/InvoicePanel";
 import { InvoiceScannerWorkspace } from "@/components/InvoiceScannerWorkspace";
 import { LandingPage } from "@/components/LandingPage";
-import { Neural3DCanvas } from "@/components/Scene3D";
 import { SmartExtractorPanel } from "@/components/SmartExtractorPanel";
 import { UploadPanel } from "@/components/UploadPanel";
 import {
@@ -38,7 +39,6 @@ export default function HomePage() {
   const [token, setToken] = useState<string | null>(null);
   const [email, setEmail] = useState<string | null>(null);
   const [authView, setAuthView] = useState<"landing" | "login" | "register">("landing");
-  // Default to 01 • Invoice & File Scanner immediately after login (per reference design)
   const [tab, setTab] = useState<Tab>("scanner");
   const [automapCategory, setAutomapCategory] = useState<string | undefined>(undefined);
   const [uploadTrigger, setUploadTrigger] = useState(0);
@@ -129,21 +129,10 @@ export default function HomePage() {
   }
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#0B0713] text-white relative overflow-x-hidden">
-      <Neural3DCanvas className="fixed inset-0 w-full h-full opacity-30 pointer-events-none" />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none fixed -top-24 left-1/4 h-80 w-80 rounded-full bg-purple-600/20 blur-3xl"
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none fixed bottom-0 right-10 h-80 w-80 rounded-full bg-amber-500/10 blur-3xl"
-      />
-
-      {/* Unified Top Workflow Navigation Bar (matching Reference Images 1 & 2) */}
-      <header className="sticky top-0 z-30 bg-[#0E091A]/90 backdrop-blur-xl border-b border-white/10">
-        <div className="max-w-[1440px] mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
-          {/* Logo */}
+    <div className="min-h-screen flex flex-col bg-[#141415] text-[#ededed]">
+      {/* Primary Top Bar */}
+      <header className="sticky top-0 z-30 bg-[#0f0f10]/95 backdrop-blur-md border-b border-white/[0.08]">
+        <div className="max-w-[1440px] mx-auto px-4 sm:px-6 h-14 flex items-center justify-between gap-4">
           <button
             type="button"
             onClick={() => setTab("scanner")}
@@ -151,40 +140,38 @@ export default function HomePage() {
           >
             <img
               src="/logo.png"
-              alt="Business Copilot AI Logo"
-              className="h-9 w-9 rounded-xl object-cover ring-1 ring-white/20 shadow-lg"
+              alt="Business Copilot AI"
+              className="h-7 w-7 rounded-md object-cover border border-white/[0.12]"
             />
-            <div className="text-left">
-              <span className="font-bold tracking-tight text-sm sm:text-base block leading-none text-white">
-                Business Copilot AI
-              </span>
-              <span className="text-[10px] text-purple-300/80">3D Operations &amp; Automation Suite</span>
-            </div>
+            <span className="font-medium tracking-tight text-[15px] text-[#ededed] leading-none">
+              Business Copilot AI
+            </span>
           </button>
 
-          {/* Primary Workflow Step Tabs */}
-          <nav className="hidden md:flex items-center gap-1 lg:gap-2">
+          <nav className="hidden md:flex items-center gap-1" aria-label="Primary workflow">
             <StepTab
               active={tab === "scanner"}
               onClick={() => setTab("scanner")}
-              label="01 • Invoice & File Scanner"
-              icon={<FileSearch className="h-3.5 w-3.5" />}
+              label="File scanner"
+              index="01"
+              icon={<FileSearch className="h-4 w-4" strokeWidth={1.5} />}
             />
             <StepTab
               active={tab === "automap"}
               onClick={() => setTab("automap")}
-              label="02 • AI Item Automapping"
-              icon={<Layers className="h-3.5 w-3.5" />}
+              label="Item mapping"
+              index="02"
+              icon={<Layers className="h-4 w-4" strokeWidth={1.5} />}
             />
             <StepTab
               active={tab === "chat"}
               onClick={() => setTab("chat")}
-              label="Business Copilot Answer"
-              icon={<MessageSquareText className="h-3.5 w-3.5" />}
+              label="Copilot answer"
+              index="03"
+              icon={<MessageSquareText className="h-4 w-4" strokeWidth={1.5} />}
             />
           </nav>
 
-          {/* Right Action CTAs */}
           <div className="flex items-center gap-2 shrink-0">
             <button
               type="button"
@@ -192,60 +179,61 @@ export default function HomePage() {
                 setTab("scanner");
                 setUploadTrigger((n) => n + 1);
               }}
-              className="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-gradient-to-r from-purple-600 via-fuchsia-500 to-amber-400 hover:brightness-110 text-white text-xs font-bold shadow-[0_0_20px_-6px_rgba(168,85,247,0.75)] cursor-pointer transition"
+              className="hidden sm:inline-flex items-center gap-1.5 h-8 px-3 rounded-lg bg-[#ededed] text-[#141415] hover:bg-white text-[13px] font-medium transition-colors cursor-pointer active:scale-[0.98]"
             >
-              + Upload New Document
+              <Plus className="h-4 w-4" strokeWidth={1.75} />
+              Upload file
             </button>
             <button
               type="button"
               onClick={() => refreshAll(token)}
               title="Refresh data"
-              className="inline-flex items-center justify-center h-9 w-9 rounded-xl border border-white/15 bg-white/5 hover:bg-white/10 text-amber-300 cursor-pointer transition"
+              className="inline-flex items-center justify-center h-8 w-8 rounded-lg border border-white/[0.08] bg-[#19191b] hover:bg-[#232325] text-[#a1a1a6] hover:text-[#ededed] transition-colors cursor-pointer"
             >
-              <RefreshCw className={`h-3.5 w-3.5 ${loading ? "animate-spin" : ""}`} />
+              <RefreshCw className={`h-4 w-4 ${loading ? "animate-spin" : ""}`} strokeWidth={1.5} />
             </button>
             <button
               type="button"
               onClick={handleLogout}
               title={email ? `Sign out (${email})` : "Sign out"}
-              className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border border-white/15 bg-white/5 hover:bg-white/10 text-xs font-medium text-slate-200 cursor-pointer transition"
+              className="inline-flex items-center gap-1.5 h-8 px-3 rounded-lg border border-white/[0.08] bg-[#19191b] hover:bg-[#232325] text-[13px] font-normal text-[#a1a1a6] hover:text-[#ededed] transition-colors cursor-pointer"
             >
-              <LogOut className="h-3.5 w-3.5" />
-              <span className="hidden xl:inline">Sign Out</span>
+              <LogOut className="h-4 w-4" strokeWidth={1.5} />
+              <span className="hidden xl:inline">Sign out</span>
             </button>
           </div>
         </div>
 
-        {/* Secondary Compact Workspace Strip (keeps all modules 1 click away + mobile tabs) */}
-        <div className="border-t border-white/5 bg-[#0B0713]/75">
-          <div className="max-w-[1440px] mx-auto px-4 sm:px-6 py-1.5 flex items-center justify-between gap-3 overflow-x-auto">
-            <div className="flex items-center gap-1.5 text-[11px] shrink-0">
-              <MiniTab active={tab === "scanner"} onClick={() => setTab("scanner")} icon={<FileSearch className="h-3 w-3" />} label="Scanner" className="md:hidden" />
-              <MiniTab active={tab === "automap"} onClick={() => setTab("automap")} icon={<Layers className="h-3 w-3" />} label="Automap" className="md:hidden" />
-              <MiniTab active={tab === "chat"} onClick={() => setTab("chat")} icon={<MessageSquareText className="h-3 w-3" />} label="Copilot" className="md:hidden" />
-              <MiniTab active={tab === "dashboard"} onClick={() => setTab("dashboard")} icon={<BarChart3 className="h-3 w-3" />} label="3D Overview" />
-              <MiniTab active={tab === "extractor"} onClick={() => setTab("extractor")} icon={<Sparkles className="h-3 w-3" />} label="Smart Extractor" />
-              <MiniTab active={tab === "invoices"} onClick={() => setTab("invoices")} icon={<Receipt className="h-3 w-3" />} label="Invoice Ledger" />
-              <MiniTab active={tab === "upload"} onClick={() => setTab("upload")} icon={<Upload className="h-3 w-3" />} label="Data Upload" />
-              <MiniTab active={tab === "admin"} onClick={() => setTab("admin")} icon={<ShieldCheck className="h-3 w-3" />} label="Admin Master" />
+        {/* Secondary Navigation Strip */}
+        <div className="border-t border-white/[0.06] bg-[#141415]">
+          <div className="max-w-[1440px] mx-auto px-4 sm:px-6 h-10 flex items-center justify-between gap-4 overflow-x-auto">
+            <div className="flex items-center gap-1 shrink-0">
+              <MiniTab active={tab === "scanner"} onClick={() => setTab("scanner")} icon={<FileSearch className="h-3.5 w-3.5" strokeWidth={1.5} />} label="Scanner" className="md:hidden" />
+              <MiniTab active={tab === "automap"} onClick={() => setTab("automap")} icon={<Layers className="h-3.5 w-3.5" strokeWidth={1.5} />} label="Mapping" className="md:hidden" />
+              <MiniTab active={tab === "chat"} onClick={() => setTab("chat")} icon={<MessageSquareText className="h-3.5 w-3.5" strokeWidth={1.5} />} label="Copilot" className="md:hidden" />
+              <MiniTab active={tab === "dashboard"} onClick={() => setTab("dashboard")} icon={<BarChart3 className="h-3.5 w-3.5" strokeWidth={1.5} />} label="Overview" />
+              <MiniTab active={tab === "extractor"} onClick={() => setTab("extractor")} icon={<Table2 className="h-3.5 w-3.5" strokeWidth={1.5} />} label="Extractor" />
+              <MiniTab active={tab === "invoices"} onClick={() => setTab("invoices")} icon={<Receipt className="h-3.5 w-3.5" strokeWidth={1.5} />} label="Invoices" />
+              <MiniTab active={tab === "upload"} onClick={() => setTab("upload")} icon={<Upload className="h-3.5 w-3.5" strokeWidth={1.5} />} label="Data upload" />
+              <MiniTab active={tab === "admin"} onClick={() => setTab("admin")} icon={<ShieldCheck className="h-3.5 w-3.5" strokeWidth={1.5} />} label="Admin catalog" />
             </div>
 
-            <form onSubmit={handleQuickAsk} className="hidden lg:flex items-center relative w-72">
-              <Sparkles className="h-3 w-3 text-purple-300 absolute left-2.5 pointer-events-none" />
+            <form onSubmit={handleQuickAsk} className="hidden lg:flex items-center relative w-64">
+              <Search className="h-3.5 w-3.5 text-[#85858b] absolute left-2.5 pointer-events-none" strokeWidth={1.5} />
               <input
                 type="text"
                 value={quickPrompt}
                 onChange={(e) => setQuickPrompt(e.target.value)}
-                placeholder="Ask Business Copilot..."
-                className="w-full pl-7 pr-2 py-1 text-[11px] border border-white/10 rounded-lg bg-white/5 text-white placeholder:text-slate-500 focus:border-purple-400 focus:outline-none"
+                placeholder="Ask about sales or stock"
+                className="w-full h-7 pl-8 pr-2.5 text-[12px] border border-white/[0.08] rounded-md bg-[#19191b] text-[#ededed] placeholder:text-[#85858b] focus:border-[#e5a93c]/60 focus:outline-none transition-colors"
               />
             </form>
           </div>
         </div>
       </header>
 
-      {/* Main Content Area */}
-      <main className="relative z-10 flex-1 max-w-[1440px] w-full mx-auto p-4 sm:p-6">
+      {/* Main Content */}
+      <main className="flex-1 max-w-[1440px] w-full mx-auto px-4 sm:px-6 py-6 animate-enter">
         {tab === "scanner" && (
           <InvoiceScannerWorkspace
             token={token}
@@ -289,27 +277,30 @@ function StepTab({
   active,
   onClick,
   label,
+  index,
   icon,
 }: {
   active: boolean;
   onClick: () => void;
   label: string;
+  index: string;
   icon: React.ReactNode;
 }) {
   return (
     <button
       type="button"
       onClick={onClick}
-      className={`relative inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold transition cursor-pointer ${
+      className={`relative inline-flex items-center gap-2 h-9 px-3 rounded-lg text-[13px] font-medium transition-colors cursor-pointer ${
         active
-          ? "bg-purple-500/20 text-amber-100 border border-purple-400/40 shadow-[0_0_20px_-8px_rgba(168,85,247,0.8)]"
-          : "text-slate-300 hover:text-white hover:bg-white/5 border border-transparent"
+          ? "bg-[#232325] text-[#ededed]"
+          : "text-[#a1a1a6] hover:text-[#ededed] hover:bg-[#19191b]"
       }`}
     >
-      {icon}
+      <span className="font-mono text-[11px] text-[#85858b] tabular-nums">{index}</span>
+      <span className={active ? "text-[#ededed]" : "text-[#85858b]"}>{icon}</span>
       <span>{label}</span>
       {active && (
-        <span className="absolute -bottom-[11px] inset-x-3 h-[2px] rounded-full bg-gradient-to-r from-purple-400 via-fuchsia-400 to-amber-300" />
+        <span className="absolute -bottom-[10px] inset-x-3 h-[2px] rounded-full bg-[#e5a93c]" />
       )}
     </button>
   );
@@ -332,8 +323,10 @@ function MiniTab({
     <button
       type="button"
       onClick={onClick}
-      className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-lg font-medium transition cursor-pointer ${className} ${
-        active ? "bg-white/15 text-amber-200" : "text-slate-400 hover:text-white hover:bg-white/5"
+      className={`inline-flex items-center gap-1.5 h-7 px-2.5 rounded-md text-[12px] font-medium transition-colors cursor-pointer ${className} ${
+        active
+          ? "bg-[#232325] text-[#ededed]"
+          : "text-[#85858b] hover:text-[#ededed] hover:bg-[#19191b]"
       }`}
     >
       {icon}

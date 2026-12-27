@@ -1,20 +1,8 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
-import {
-  Building2,
-  Database,
-  Download,
-  Layers,
-  Plus,
-  Search,
-  ShieldCheck,
-  Sparkles,
-  Trash2,
-  Upload,
-} from "lucide-react";
+import { Download, Plus, Search, Trash2, Upload } from "lucide-react";
 import { api, type AdminOverview, type MasterItem } from "@/lib/api";
-import { Tilt3DCard } from "@/components/Scene3D";
 
 interface AdminPanelProps {
   token: string;
@@ -91,9 +79,7 @@ export function AdminPanel({ token }: AdminPanelProps) {
     setBanner(null);
     try {
       const res = await api.adminSeedMultiBusiness(token);
-      setBanner(
-        `Seeded multi-business master catalog: ${res.added} new items added (${res.skipped} already existed).`
-      );
+      setBanner(`Seeded multi-business catalog — ${res.added} added, ${res.skipped} already existed`);
       await Promise.all([loadOverview(), loadMasters()]);
     } catch (err) {
       setError(err instanceof Error ? err.message : "Failed to seed catalog");
@@ -110,9 +96,7 @@ export function AdminPanel({ token }: AdminPanelProps) {
     try {
       const cat = uploadCategory.trim() || "General";
       const res = await api.adminUploadMasterItems(token, file, cat);
-      setBanner(
-        `Uploaded master data: ${res.added} added, ${res.updated} updated (default business category: ${res.business_category}).`
-      );
+      setBanner(`Uploaded master data — ${res.added} added, ${res.updated} updated`);
       await Promise.all([loadOverview(), loadMasters()]);
     } catch (err) {
       setError(err instanceof Error ? err.message : "Master upload failed");
@@ -130,7 +114,7 @@ export function AdminPanel({ token }: AdminPanelProps) {
         ...newItem,
         description: newItem.description || newItem.name,
       });
-      setBanner(`Added Master Item ${newItem.master_code} under ${newItem.business_category}.`);
+      setBanner(`Added ${newItem.master_code} under ${newItem.business_category}`);
       setNewItem({ ...newItem, master_code: "", name: "", description: "" });
       await Promise.all([loadOverview(), loadMasters()]);
     } catch (err) {
@@ -143,7 +127,7 @@ export function AdminPanel({ token }: AdminPanelProps) {
     setBanner(null);
     try {
       const res = await api.adminDeleteCategory(token, bcat);
-      setBanner(`Removed category "${res.business_category}" (${res.deleted_count} master items deleted).`);
+      setBanner(`Removed ${res.business_category} (${res.deleted_count} items)`);
       if (selectedCategory === bcat) setSelectedCategory("");
       await Promise.all([loadOverview(), loadMasters()]);
     } catch (err) {
@@ -153,109 +137,62 @@ export function AdminPanel({ token }: AdminPanelProps) {
 
   return (
     <div className="space-y-6">
-      {/* KPI Strip */}
-      <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-        <Tilt3DCard>
-          <div className="rounded-2xl bg-gradient-to-br from-[#19112B] to-[#130D21] p-5 border border-purple-400/35 shadow-lg">
-            <p className="text-[11px] uppercase tracking-wider text-purple-300 flex items-center gap-1.5">
-              <Database className="h-3.5 w-3.5" /> Master Items
-            </p>
-            <p className="text-3xl font-bold tabular-nums text-white mt-1">
-              {(overview?.total_masters ?? 0).toLocaleString()}
-            </p>
-            <p className="text-xs text-slate-400 mt-1">
-              {overview?.categories.length ?? 0} business categories
-            </p>
-          </div>
-        </Tilt3DCard>
-
-        <Tilt3DCard>
-          <div className="rounded-2xl bg-[#130D21]/90 p-5 border border-amber-400/25 shadow-xl">
-            <p className="text-[11px] uppercase tracking-wider text-amber-300 flex items-center gap-1.5">
-              <Building2 className="h-3.5 w-3.5" /> Organizations
-            </p>
-            <p className="text-3xl font-bold tabular-nums text-amber-300 mt-1">
-              {overview?.total_orgs ?? 0}
-            </p>
-            <p className="text-xs text-slate-400 mt-1">{overview?.total_users ?? 0} registered users</p>
-          </div>
-        </Tilt3DCard>
-
-        <Tilt3DCard>
-          <div className="rounded-2xl bg-[#130D21]/90 p-5 border border-emerald-400/25 shadow-xl">
-            <p className="text-[11px] uppercase tracking-wider text-emerald-300 flex items-center gap-1.5">
-              <ShieldCheck className="h-3.5 w-3.5" /> Total Mappings
-            </p>
-            <p className="text-3xl font-bold tabular-nums text-emerald-300 mt-1">
-              {(overview?.total_mappings ?? 0).toLocaleString()}
-            </p>
-            <p className="text-xs text-slate-400 mt-1">Across all organizations</p>
-          </div>
-        </Tilt3DCard>
-
-        <Tilt3DCard>
-          <div className="rounded-2xl bg-[#130D21]/90 p-5 border border-purple-400/25 shadow-xl">
-            <p className="text-[11px] uppercase tracking-wider text-purple-300 flex items-center gap-1.5">
-              <Sparkles className="h-3.5 w-3.5" /> Auto-Mapped
-            </p>
-            <p className="text-3xl font-bold tabular-nums text-purple-200 mt-1">
-              {(overview?.auto_mapped_total ?? 0).toLocaleString()}
-            </p>
-            <p className="text-xs text-slate-400 mt-1">AI matched &amp; approved</p>
-          </div>
-        </Tilt3DCard>
-      </div>
-
-      {/* Bulk Master Data Upload */}
-      <div className="rounded-2xl bg-[#130D21]/90 border border-white/15 p-6 shadow-xl space-y-4">
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <div>
-            <h2 className="text-base font-bold text-white flex items-center gap-2">
-              <Layers className="h-4 w-4 text-amber-300" /> Admin Master Data Upload
-            </h2>
-            <p className="text-xs text-slate-400 mt-0.5">
-              Upload master catalogs for any business vertical (Pharmacy, Grocery, Electronics, Hardware, Apparel, or custom).
-              Users automatically see these categories and map items within their chosen vertical.
-            </p>
-          </div>
-
-          <div className="flex items-center gap-2">
-            <button
-              type="button"
-              onClick={downloadMasterTemplate}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-white/15 bg-white/5 hover:bg-white/10 text-xs font-semibold text-amber-300 cursor-pointer"
-            >
-              <Download className="h-3.5 w-3.5" /> Template CSV
-            </button>
-            <button
-              type="button"
-              disabled={busy}
-              onClick={handleSeedMulti}
-              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-gradient-to-r from-purple-600 via-fuchsia-600 to-amber-500 hover:brightness-110 text-white text-xs font-semibold cursor-pointer disabled:opacity-50"
-            >
-              <Sparkles className="h-3.5 w-3.5" /> Seed 5 Business Categories
-            </button>
-          </div>
+      <div className="flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <h1 className="text-[28px] font-medium tracking-[-0.02em] text-[#ededed]">Admin catalog</h1>
+          <p className="text-[13px] text-[#85858b] mt-1">
+            Manage canonical master items across business categories
+          </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-3 items-center">
-          <div className="md:col-span-4">
-            <label className="block text-[11px] font-semibold text-slate-400 mb-1">
-              Default Business Category (if CSV has no business_category column)
-            </label>
+        <div className="flex items-center gap-2">
+          <button
+            type="button"
+            onClick={downloadMasterTemplate}
+            className="inline-flex items-center gap-1.5 h-9 px-3 rounded-lg border border-white/[0.08] bg-[#19191b] hover:bg-[#232325] text-[13px] text-[#ededed] cursor-pointer transition-colors"
+          >
+            <Download className="h-4 w-4 text-[#85858b]" strokeWidth={1.5} />
+            Template CSV
+          </button>
+          <button
+            type="button"
+            disabled={busy}
+            onClick={handleSeedMulti}
+            className="h-9 px-3.5 rounded-lg bg-[#ededed] text-[#141415] hover:bg-white text-[13px] font-medium cursor-pointer disabled:opacity-45 transition-colors"
+          >
+            Seed categories
+          </button>
+        </div>
+      </div>
+
+      {/* Stats Strip */}
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+        <AdminStat label="Master items" value={(overview?.total_masters ?? 0).toLocaleString()} note={`${overview?.categories.length ?? 0} categories`} />
+        <AdminStat label="Organizations" value={String(overview?.total_orgs ?? 0)} note={`${overview?.total_users ?? 0} users`} />
+        <AdminStat label="Total mappings" value={(overview?.total_mappings ?? 0).toLocaleString()} note="Across all orgs" />
+        <AdminStat label="Auto-mapped" value={(overview?.auto_mapped_total ?? 0).toLocaleString()} note="Matched or approved" accent />
+      </div>
+
+      {/* Upload Section */}
+      <div className="rounded-2xl bg-[#19191b] border border-white/[0.08] p-6 space-y-4">
+        <h2 className="text-[14px] font-medium text-[#ededed]">Upload master catalog</h2>
+
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-3 items-end">
+          <div className="md:col-span-4 space-y-1.5">
+            <label className="block text-[12px] text-[#85858b]">Default category</label>
             <input
               type="text"
               value={uploadCategory}
               onChange={(e) => setUploadCategory(e.target.value)}
-              placeholder="e.g. Pharmacy, Grocery, AutoParts"
-              className="w-full px-3 py-2 rounded-xl bg-[#1B132D] border border-white/15 text-xs text-white focus:border-purple-400 focus:outline-none"
+              placeholder="Pharmacy"
+              className="w-full h-10 px-3 rounded-lg bg-[#141415] border border-white/[0.08] text-[13px] text-[#ededed] focus:border-[#e5a93c]/60 focus:outline-none"
             />
           </div>
 
-          <div className="md:col-span-8 pt-4">
-            <label className="flex items-center justify-center gap-2.5 rounded-xl border-2 border-dashed border-purple-400/40 hover:border-purple-400 bg-white/5 px-4 py-3 cursor-pointer transition text-xs font-semibold text-white">
-              <Upload className="h-4 w-4 text-amber-300" />
-              {busy ? "Uploading Master Data..." : "Upload Master CSV / Excel (up to 15 MB)"}
+          <div className="md:col-span-8">
+            <label className="flex items-center justify-center gap-2 h-10 rounded-lg border border-dashed border-white/[0.14] hover:border-[#e5a93c]/60 bg-[#141415] px-4 cursor-pointer transition-colors text-[13px] text-[#ededed]">
+              <Upload className="h-4 w-4 text-[#85858b]" strokeWidth={1.5} />
+              {busy ? "Uploading" : "Select master CSV or Excel (max 15 MB)"}
               <input
                 type="file"
                 accept=".csv,.xlsx,.xls"
@@ -271,28 +208,28 @@ export function AdminPanel({ token }: AdminPanelProps) {
         </div>
 
         {banner && (
-          <div className="rounded-xl bg-emerald-500/15 border border-emerald-400/30 px-3.5 py-2.5 text-xs text-emerald-200">
+          <div className="rounded-lg bg-[#4cc38a]/10 border border-[#4cc38a]/25 px-3.5 py-2.5 text-[13px] text-[#7ed9ac]">
             {banner}
           </div>
         )}
         {error && (
-          <div className="rounded-xl bg-rose-500/15 border border-rose-400/30 px-3.5 py-2.5 text-xs text-rose-200">
+          <div className="rounded-lg bg-[#e5484d]/10 border border-[#e5484d]/25 px-3.5 py-2.5 text-[13px] text-[#f59c9f]">
             {error}
           </div>
         )}
       </div>
 
       {/* Category Cards */}
-      <div className="rounded-2xl bg-[#130D21]/90 border border-white/15 p-5 shadow-xl space-y-4">
+      <div className="rounded-2xl bg-[#19191b] border border-white/[0.08] p-6 space-y-4">
         <div className="flex items-center justify-between">
-          <h3 className="text-sm font-bold text-white">Active Business Categories</h3>
+          <h2 className="text-[14px] font-medium text-[#ededed]">Business categories</h2>
           {selectedCategory && (
             <button
               type="button"
               onClick={() => setSelectedCategory("")}
-              className="text-xs text-amber-300 hover:underline cursor-pointer"
+              className="text-[12px] text-[#a1a1a6] hover:text-[#e5a93c] cursor-pointer"
             >
-              Show All Categories
+              Show all
             </button>
           )}
         </div>
@@ -303,10 +240,10 @@ export function AdminPanel({ token }: AdminPanelProps) {
             return (
               <div
                 key={cat.business_category}
-                className={`rounded-xl p-4 border transition flex items-center justify-between gap-2 ${
+                className={`rounded-xl p-4 border transition-colors flex items-center justify-between gap-2 ${
                   active
-                    ? "bg-purple-500/25 border-amber-300/50"
-                    : "bg-white/5 border-white/10 hover:border-purple-400/40"
+                    ? "bg-[#232325] border-[#e5a93c]/60"
+                    : "bg-[#141415] border-white/[0.08] hover:border-white/[0.16]"
                 }`}
               >
                 <button
@@ -314,18 +251,18 @@ export function AdminPanel({ token }: AdminPanelProps) {
                   onClick={() => setSelectedCategory(cat.business_category)}
                   className="text-left flex-1 cursor-pointer"
                 >
-                  <p className="text-sm font-bold text-white">{cat.business_category}</p>
-                  <p className="text-xs text-slate-400 tabular-nums mt-0.5">
-                    {cat.count.toLocaleString()} master items
+                  <p className="text-[14px] font-medium text-[#ededed]">{cat.business_category}</p>
+                  <p className="text-[12px] text-[#85858b] font-mono tabular-nums mt-0.5">
+                    {cat.count.toLocaleString()} items
                   </p>
                 </button>
                 <button
                   type="button"
                   title={`Delete ${cat.business_category}`}
                   onClick={() => handleDeleteCategory(cat.business_category)}
-                  className="p-1.5 rounded-lg text-slate-400 hover:text-rose-400 hover:bg-rose-500/15 cursor-pointer"
+                  className="p-1.5 rounded-md text-[#85858b] hover:text-[#e5484d] hover:bg-[#e5484d]/10 cursor-pointer transition-colors"
                 >
-                  <Trash2 className="h-3.5 w-3.5" />
+                  <Trash2 className="h-3.5 w-3.5" strokeWidth={1.5} />
                 </button>
               </div>
             );
@@ -333,21 +270,20 @@ export function AdminPanel({ token }: AdminPanelProps) {
         </div>
       </div>
 
-      {/* Add Single Master Item + Browse Table */}
-      <div className="rounded-2xl bg-[#130D21]/90 border border-white/15 p-5 shadow-xl space-y-4">
+      {/* Add Single Master Item & Table */}
+      <div className="rounded-2xl bg-[#19191b] border border-white/[0.08] p-6 space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <h3 className="text-sm font-bold text-white">
-            Browse Master Items ({masterTotal.toLocaleString()}
-            {selectedCategory ? ` in ${selectedCategory}` : ""})
-          </h3>
+          <h2 className="text-[14px] font-medium text-[#ededed]">
+            Master items <span className="font-mono text-[#85858b] ml-1">{masterTotal.toLocaleString()}</span>
+          </h2>
           <div className="relative">
-            <Search className="h-3.5 w-3.5 text-slate-400 absolute left-3 top-2.5" />
+            <Search className="h-3.5 w-3.5 text-[#85858b] absolute left-3 top-2.5" strokeWidth={1.5} />
             <input
               type="text"
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              placeholder="Search code, name, category..."
-              className="pl-8 pr-3 py-1.5 rounded-xl bg-white/5 border border-white/15 text-xs text-white w-64"
+              placeholder="Search items"
+              className="h-8 pl-8 pr-3 rounded-lg bg-[#141415] border border-white/[0.08] text-[12px] text-[#ededed] w-56"
             />
           </div>
         </div>
@@ -355,68 +291,77 @@ export function AdminPanel({ token }: AdminPanelProps) {
         <form onSubmit={handleAddSingle} className="grid grid-cols-1 sm:grid-cols-6 gap-2">
           <input
             required
-            placeholder="Business Category"
+            placeholder="Category"
             value={newItem.business_category}
             onChange={(e) => setNewItem({ ...newItem, business_category: e.target.value })}
-            className="px-3 py-1.5 rounded-lg bg-white/5 border border-white/15 text-xs text-white"
+            className="h-9 px-3 rounded-lg bg-[#141415] border border-white/[0.08] text-[12px] text-[#ededed]"
           />
           <input
             required
-            placeholder="Code (e.g. GRC-201)"
+            placeholder="Code"
             value={newItem.master_code}
             onChange={(e) => setNewItem({ ...newItem, master_code: e.target.value })}
-            className="px-3 py-1.5 rounded-lg bg-white/5 border border-white/15 text-xs text-white"
+            className="h-9 px-3 rounded-lg bg-[#141415] border border-white/[0.08] text-[12px] text-[#ededed]"
           />
           <input
             required
-            placeholder="Master Item Name"
+            placeholder="Item name"
             value={newItem.name}
             onChange={(e) => setNewItem({ ...newItem, name: e.target.value })}
-            className="sm:col-span-2 px-3 py-1.5 rounded-lg bg-white/5 border border-white/15 text-xs text-white"
+            className="sm:col-span-2 h-9 px-3 rounded-lg bg-[#141415] border border-white/[0.08] text-[12px] text-[#ededed]"
           />
           <input
             placeholder="Sub-category"
             value={newItem.category}
             onChange={(e) => setNewItem({ ...newItem, category: e.target.value })}
-            className="px-3 py-1.5 rounded-lg bg-white/5 border border-white/15 text-xs text-white"
+            className="h-9 px-3 rounded-lg bg-[#141415] border border-white/[0.08] text-[12px] text-[#ededed]"
           />
           <button
             type="submit"
-            className="inline-flex items-center justify-center gap-1 px-3 py-1.5 rounded-lg bg-amber-400 text-slate-950 text-xs font-semibold cursor-pointer"
+            className="inline-flex items-center justify-center gap-1.5 h-9 px-3 rounded-lg bg-[#ededed] text-[#141415] text-[12px] font-medium cursor-pointer"
           >
-            <Plus className="h-3.5 w-3.5" /> Add Item
+            <Plus className="h-3.5 w-3.5" strokeWidth={1.75} />
+            Add item
           </button>
         </form>
 
         <div className="overflow-x-auto max-h-80 overflow-y-auto">
-          <table className="w-full text-xs text-left">
+          <table className="w-full text-[13px] text-left">
             <thead>
-              <tr className="border-b border-white/10 text-slate-400">
-                <th className="pb-2">Business Category</th>
-                <th className="pb-2">Code</th>
-                <th className="pb-2">Name</th>
-                <th className="pb-2">Sub-Category</th>
-                <th className="pb-2">Unit</th>
+              <tr className="border-b border-white/[0.08] text-[12px] text-[#85858b]">
+                <th className="pb-2 font-normal">Category</th>
+                <th className="pb-2 font-normal">Code</th>
+                <th className="pb-2 font-normal">Name</th>
+                <th className="pb-2 font-normal">Sub-category</th>
+                <th className="pb-2 font-normal">Unit</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-white/10">
+            <tbody className="divide-y divide-white/[0.06]">
               {masters.map((m) => (
-                <tr key={m.id} className="hover:bg-white/5">
-                  <td className="py-2">
-                    <span className="px-2 py-0.5 rounded-full bg-purple-500/20 border border-purple-400/30 text-purple-200 text-[10px] font-semibold">
-                      {m.business_category}
-                    </span>
-                  </td>
-                  <td className="py-2 font-mono text-amber-300">{m.master_code}</td>
-                  <td className="py-2 font-medium text-white">{m.name}</td>
-                  <td className="py-2 text-slate-300">{m.category}</td>
-                  <td className="py-2 text-slate-400">{m.unit}</td>
+                <tr key={m.id} className="hover:bg-[#232325]/60 transition-colors">
+                  <td className="py-2.5 text-[12px] text-[#a1a1a6]">{m.business_category}</td>
+                  <td className="py-2.5 font-mono text-[12px] text-[#e5a93c]">{m.master_code}</td>
+                  <td className="py-2.5 text-[#ededed]">{m.name}</td>
+                  <td className="py-2.5 text-[#a1a1a6]">{m.category}</td>
+                  <td className="py-2.5 text-[#85858b]">{m.unit}</td>
                 </tr>
               ))}
             </tbody>
           </table>
         </div>
       </div>
+    </div>
+  );
+}
+
+function AdminStat({ label, value, note, accent = false }: { label: string; value: string; note: string; accent?: boolean }) {
+  return (
+    <div className="rounded-xl bg-[#19191b] border border-white/[0.08] p-5 space-y-2">
+      <p className="text-[12px] text-[#85858b]">{label}</p>
+      <p className={`text-[30px] leading-none font-medium tabular-nums tracking-[-0.02em] ${accent ? "text-[#e5a93c]" : "text-[#ededed]"}`}>
+        {value}
+      </p>
+      <p className="text-[12px] text-[#a1a1a6]">{note}</p>
     </div>
   );
 }

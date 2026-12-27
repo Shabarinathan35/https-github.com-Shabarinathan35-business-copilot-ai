@@ -1,23 +1,13 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
-import {
-  Download,
-  FileSearch,
-  Plus,
-  Send,
-  Sparkles,
-  Table2,
-  Upload,
-  X,
-} from "lucide-react";
+import { Download, Plus, Send, Table2, Upload, X } from "lucide-react";
 import {
   api,
   type ExtractionOutputResult,
   type ExtractionSessionItem,
   type ExtractionUploadResult,
 } from "@/lib/api";
-import { Tilt3DCard } from "@/components/Scene3D";
 
 interface SmartExtractorPanelProps {
   token: string;
@@ -38,8 +28,8 @@ export function SmartExtractorPanel({ token }: SmartExtractorPanelProps) {
   const [fields, setFields] = useState<string[]>(DEFAULT_STOCK_FIELDS);
   const [customField, setCustomField] = useState("");
   const [result, setResult] = useState<ExtractionOutputResult | null>(null);
-  const [ragQ, setRagQ] = useState("");
-  const [ragAnswer, setRagAnswer] = useState<{ answer: string; retrieved_chunks: string[] } | null>(null);
+  const [query, setQuery] = useState("");
+  const [answer, setAnswer] = useState<{ answer: string; engine?: string } | null>(null);
   const [busy, setBusy] = useState(false);
   const [banner, setBanner] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -63,14 +53,12 @@ export function SmartExtractorPanel({ token }: SmartExtractorPanelProps) {
     setError(null);
     setBanner(null);
     setResult(null);
-    setRagAnswer(null);
+    setAnswer(null);
     try {
       const res = await api.extractorUpload(token, file);
       setActiveSession(res);
       setFields(res.suggested_fields.length > 0 ? res.suggested_fields : DEFAULT_STOCK_FIELDS);
-      setBanner(
-        `Uploaded "${res.filename}" • Engine: ${res.extraction_engine} • Detected ${res.row_count} rows & ${res.detected_columns.length} columns. Confirm the data you need below!`
-      );
+      setBanner(`Uploaded ${res.filename} — ${res.row_count} rows and ${res.detected_columns.length} columns detected`);
       await loadSessions();
     } catch (err) {
       setError(err instanceof Error ? err.message : "Upload failed");
@@ -109,16 +97,16 @@ export function SmartExtractorPanel({ token }: SmartExtractorPanelProps) {
     }
   }
 
-  async function handleAskRag(e: React.FormEvent) {
+  async function handleAsk(e: React.FormEvent) {
     e.preventDefault();
-    if (!activeSession || !ragQ.trim()) return;
+    if (!activeSession || !query.trim()) return;
     setBusy(true);
     setError(null);
     try {
-      const res = await api.extractorAsk(token, activeSession.session_id, ragQ.trim());
-      setRagAnswer(res);
+      const res = await api.extractorAsk(token, activeSession.session_id, query.trim(), "non_rag");
+      setAnswer(res);
     } catch (err) {
-      setError(err instanceof Error ? err.message : "RAG query failed");
+      setError(err instanceof Error ? err.message : "Query failed");
     } finally {
       setBusy(false);
     }
@@ -138,77 +126,63 @@ export function SmartExtractorPanel({ token }: SmartExtractorPanelProps) {
 
   return (
     <div className="space-y-6">
-      {/* Step 1: Upload Any Business File */}
-      <Tilt3DCard intensity={3}>
-        <div className="rounded-2xl bg-[#130D21]/90 border border-white/15 p-6 shadow-xl space-y-4">
-          <div className="flex flex-wrap items-center justify-between gap-3">
-            <div>
-              <h2 className="text-base font-bold text-white flex items-center gap-2">
-                <FileSearch className="h-4 w-4 text-amber-300" /> Dynamic RAG Document Extractor
-              </h2>
-              <p className="text-xs text-slate-400 mt-0.5">
-                Step 1: Upload ANY business file (PDF, JPG, PNG, CSV, XLSX, legacy XLS, or fixed-width TXT).
-                Step 2: Tell the AI exactly what columns you need — works for every business vertical.
-              </p>
-            </div>
+      <div>
+        <h1 className="text-[28px] font-medium tracking-[-0.02em] text-[#ededed]">Extractor</h1>
+        <p className="text-[13px] text-[#85858b] mt-1">
+          Upload any PDF, image, CSV, Excel, or fixed-width TXT file and choose the exact output columns you need
+        </p>
+      </div>
+
+      {/* Step 1: Upload */}
+      <div className="rounded-2xl bg-[#19191b] border border-white/[0.08] p-6 space-y-4">
+        <label className="flex flex-col items-center justify-center rounded-xl border border-dashed border-white/[0.14] hover:border-[#e5a93c]/60 bg-[#141415] p-8 cursor-pointer transition-colors text-center">
+          <Upload className="h-5 w-5 text-[#85858b] mb-2" strokeWidth={1.5} />
+          <p className="text-[13px] font-medium text-[#ededed]">
+            {busy ? "Parsing document" : "Select PDF, JPG, PNG, CSV, XLSX, XLS, or TXT"}
+          </p>
+          <p className="text-[12px] text-[#85858b] mt-0.5">Maximum 20 MB</p>
+          <input
+            type="file"
+            accept=".pdf,.jpg,.jpeg,.png,.webp,.csv,.xlsx,.xls,.txt,.tsv"
+            disabled={busy}
+            className="hidden"
+            onChange={(e) => {
+              handleUpload(e.target.files?.[0] ?? null);
+              e.target.value = "";
+            }}
+          />
+        </label>
+
+        {banner && (
+          <div className="rounded-lg bg-[#4cc38a]/10 border border-[#4cc38a]/25 px-3.5 py-2.5 text-[13px] text-[#7ed9ac]">
+            {banner}
           </div>
+        )}
+        {error && (
+          <div className="rounded-lg bg-[#e5484d]/10 border border-[#e5484d]/25 px-3.5 py-2.5 text-[13px] text-[#f59c9f]">
+            {error}
+          </div>
+        )}
+      </div>
 
-          <label className="flex items-center justify-center gap-3 rounded-2xl border-2 border-dashed border-purple-400/40 hover:border-purple-400 bg-white/5 p-6 cursor-pointer transition">
-            <Upload className="h-6 w-6 text-amber-300 shrink-0" />
-            <div className="text-xs">
-              <p className="font-semibold text-white">
-                {busy ? "Parsing & indexing RAG chunks..." : "Drop or select PDF, JPG, PNG, CSV, XLSX, XLS, or TXT (max 20 MB)"}
-              </p>
-              <p className="text-slate-400 mt-0.5">
-                Auto-detects banner rows, fixed-width spaces, tables, and scanned images via RapidOCR &amp; pdfplumber
-              </p>
-            </div>
-            <input
-              type="file"
-              accept=".pdf,.jpg,.jpeg,.png,.webp,.csv,.xlsx,.xls,.txt,.tsv"
-              disabled={busy}
-              className="hidden"
-              onChange={(e) => {
-                handleUpload(e.target.files?.[0] ?? null);
-                e.target.value = "";
-              }}
-            />
-          </label>
-
-          {banner && (
-            <div className="rounded-xl bg-emerald-500/15 border border-emerald-400/30 px-3.5 py-2.5 text-xs text-emerald-200">
-              {banner}
-            </div>
-          )}
-          {error && (
-            <div className="rounded-xl bg-rose-500/15 border border-rose-400/30 px-3.5 py-2.5 text-xs text-rose-200">
-              {error}
-            </div>
-          )}
-        </div>
-      </Tilt3DCard>
-
-      {/* Step 2: Ask What Data Is Needed */}
+      {/* Step 2: Field Selection */}
       {activeSession && (
-        <div className="rounded-2xl bg-[#130D21]/95 border border-purple-400/35 p-6 shadow-xl space-y-5">
-          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-3">
+        <div className="rounded-2xl bg-[#19191b] border border-white/[0.08] p-6 space-y-5">
+          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/[0.08] pb-4">
             <div>
-              <h3 className="text-sm font-bold text-white flex items-center gap-2">
-                <Sparkles className="h-4 w-4 text-amber-300" /> Step 2: What data do you need from &ldquo;{activeSession.filename}&rdquo;?
-              </h3>
-              <p className="text-xs text-slate-400 mt-0.5">
-                Detected {activeSession.row_count} rows • Engine:{" "}
-                <span className="font-mono text-cyan-300">{activeSession.extraction_engine}</span>
+              <h2 className="text-[14px] font-medium text-[#ededed]">{activeSession.filename}</h2>
+              <p className="text-[12px] text-[#85858b] font-mono mt-0.5">
+                {activeSession.row_count} rows · {activeSession.extraction_engine}
               </p>
             </div>
 
-            <div className="flex flex-wrap gap-2">
+            <div className="flex flex-wrap gap-1.5">
               {Object.entries(activeSession.presets).map(([key, presetFields]) => (
                 <button
                   key={key}
                   type="button"
                   onClick={() => setFields(presetFields)}
-                  className="px-3 py-1.5 rounded-lg bg-white/5 hover:bg-purple-500/25 border border-white/15 text-[11px] font-semibold text-purple-200 capitalize cursor-pointer"
+                  className="h-8 px-3 rounded-lg bg-[#141415] hover:bg-[#232325] border border-white/[0.08] text-[12px] text-[#a1a1a6] hover:text-[#ededed] capitalize cursor-pointer transition-colors"
                 >
                   {key.replace(/_/g, " ")}
                 </button>
@@ -216,18 +190,15 @@ export function SmartExtractorPanel({ token }: SmartExtractorPanelProps) {
             </div>
           </div>
 
-          {/* Detected Columns from File */}
-          <div className="space-y-1.5">
-            <p className="text-[11px] font-semibold uppercase tracking-wider text-slate-400">
-              Detected Columns in File (click to add)
-            </p>
+          <div className="space-y-2">
+            <p className="text-[12px] text-[#85858b]">Detected columns (click to add)</p>
             <div className="flex flex-wrap gap-1.5">
               {activeSession.detected_columns.map((c) => (
                 <button
                   key={c}
                   type="button"
                   onClick={() => addField(c)}
-                  className="px-2.5 py-1 rounded-full bg-white/5 hover:bg-white/15 border border-white/10 text-[11px] font-mono text-slate-300 cursor-pointer"
+                  className="h-7 px-2.5 rounded-md bg-[#141415] hover:bg-[#232325] border border-white/[0.08] text-[12px] font-mono text-[#a1a1a6] hover:text-[#ededed] cursor-pointer transition-colors"
                 >
                   + {c}
                 </button>
@@ -235,30 +206,28 @@ export function SmartExtractorPanel({ token }: SmartExtractorPanelProps) {
             </div>
           </div>
 
-          {/* Selected Output Fields */}
-          <div className="space-y-2">
-            <p className="text-[11px] font-semibold uppercase tracking-wider text-amber-300">
-              Requested Output Fields ({fields.length})
-            </p>
-            <div className="flex flex-wrap gap-2">
+          <div className="space-y-3">
+            <p className="text-[12px] text-[#85858b]">Output columns ({fields.length})</p>
+            <div className="flex flex-wrap gap-1.5">
               {fields.map((f, idx) => (
                 <span
                   key={f}
-                  className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-purple-500/20 border border-purple-400/40 text-xs font-semibold text-white"
+                  className="inline-flex items-center gap-1.5 h-8 px-3 rounded-lg bg-[#232325] border border-white/[0.1] text-[12px] text-[#ededed]"
                 >
-                  <span className="text-amber-300 font-mono text-[10px]">{idx + 1}.</span> {f}
+                  <span className="text-[#85858b] font-mono text-[11px]">{idx + 1}</span>
+                  {f}
                   <button
                     type="button"
                     onClick={() => removeField(f)}
-                    className="text-slate-300 hover:text-rose-400 cursor-pointer"
+                    className="text-[#85858b] hover:text-[#e5484d] cursor-pointer"
                   >
-                    <X className="h-3 w-3" />
+                    <X className="h-3 w-3" strokeWidth={1.5} />
                   </button>
                 </span>
               ))}
             </div>
 
-            <div className="flex flex-wrap items-center gap-2 pt-2">
+            <div className="flex flex-wrap items-center gap-2 pt-1">
               <form
                 onSubmit={(e) => {
                   e.preventDefault();
@@ -270,14 +239,15 @@ export function SmartExtractorPanel({ token }: SmartExtractorPanelProps) {
                   type="text"
                   value={customField}
                   onChange={(e) => setCustomField(e.target.value)}
-                  placeholder="Add custom field (e.g. Batch No, Rate)..."
-                  className="px-3 py-2 rounded-xl bg-white/5 border border-white/15 text-xs text-white w-64"
+                  placeholder="Add custom column"
+                  className="h-9 px-3 rounded-lg bg-[#141415] border border-white/[0.08] text-[13px] text-[#ededed] w-56"
                 />
                 <button
                   type="submit"
-                  className="inline-flex items-center gap-1 px-3 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-semibold text-white cursor-pointer"
+                  className="inline-flex items-center gap-1 h-9 px-3 rounded-lg bg-[#232325] hover:bg-[#2c2c30] border border-white/[0.08] text-[13px] text-[#ededed] cursor-pointer"
                 >
-                  <Plus className="h-3.5 w-3.5" /> Add
+                  <Plus className="h-3.5 w-3.5" strokeWidth={1.5} />
+                  Add
                 </button>
               </form>
 
@@ -285,30 +255,28 @@ export function SmartExtractorPanel({ token }: SmartExtractorPanelProps) {
                 type="button"
                 disabled={busy}
                 onClick={() => handleExtract()}
-                className="inline-flex items-center gap-1.5 px-5 py-2 rounded-xl bg-gradient-to-r from-purple-600 via-fuchsia-600 to-amber-500 hover:brightness-110 text-white text-xs font-semibold shadow-lg cursor-pointer disabled:opacity-50"
+                className="inline-flex items-center gap-1.5 h-9 px-4 rounded-lg bg-[#ededed] text-[#141415] hover:bg-white text-[13px] font-medium cursor-pointer disabled:opacity-45"
               >
-                <Table2 className="h-3.5 w-3.5" /> {busy ? "Extracting..." : "Extract Requested Data"}
+                <Table2 className="h-4 w-4" strokeWidth={1.5} />
+                {busy ? "Extracting" : "Extract rows"}
               </button>
             </div>
           </div>
         </div>
       )}
 
-      {/* Step 3: Extracted Table + Export + RAG Q&A */}
+      {/* Step 3: Output Table + Export + Exact Analytics */}
       {result && (
-        <div className="rounded-2xl bg-[#130D21]/90 border border-white/15 p-6 shadow-xl space-y-5">
+        <div className="rounded-2xl bg-[#19191b] border border-white/[0.08] p-6 space-y-5">
           <div className="flex flex-wrap items-center justify-between gap-3">
-            <div>
-              <h3 className="text-sm font-bold text-white">
-                Extracted Output ({result.total_rows.toLocaleString()} rows)
-              </h3>
-              <div className="flex flex-wrap gap-2 mt-1.5">
+            <div className="space-y-1">
+              <h2 className="text-[14px] font-medium text-[#ededed]">
+                Output <span className="font-mono text-[#85858b] ml-1 tabular-nums">{result.total_rows.toLocaleString()} rows</span>
+              </h2>
+              <div className="flex flex-wrap gap-2">
                 {result.fields.map((f) => (
-                  <span
-                    key={f}
-                    className="text-[10px] font-mono px-2 py-0.5 rounded bg-white/5 border border-white/10 text-slate-300"
-                  >
-                    {f} ← <strong className="text-amber-300">{result.field_mapping[f] || "auto/split"}</strong>
+                  <span key={f} className="text-[11px] font-mono text-[#85858b]">
+                    {f} ← <span className="text-[#a1a1a6]">{result.field_mapping[f] || "auto"}</span>
                   </span>
                 ))}
               </div>
@@ -318,48 +286,50 @@ export function SmartExtractorPanel({ token }: SmartExtractorPanelProps) {
               <button
                 type="button"
                 onClick={() => handleExport("csv")}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-xs font-semibold text-white cursor-pointer"
+                className="inline-flex items-center gap-1.5 h-8 px-3 rounded-lg bg-[#141415] hover:bg-[#232325] border border-white/[0.08] text-[12px] text-[#ededed] cursor-pointer"
               >
-                <Download className="h-3.5 w-3.5 text-amber-300" /> CSV
+                <Download className="h-3.5 w-3.5" strokeWidth={1.5} />
+                CSV
               </button>
               <button
                 type="button"
                 onClick={() => handleExport("xlsx")}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-xs font-semibold text-white cursor-pointer"
+                className="inline-flex items-center gap-1.5 h-8 px-3 rounded-lg bg-[#ededed] text-[#141415] hover:bg-white text-[12px] font-medium cursor-pointer"
               >
-                <Download className="h-3.5 w-3.5" /> Excel (.xlsx)
+                <Download className="h-3.5 w-3.5" strokeWidth={1.75} />
+                Excel
               </button>
             </div>
           </div>
 
           {Object.keys(result.totals).length > 0 && (
-            <div className="flex flex-wrap gap-3 text-xs font-mono bg-white/5 border border-white/10 rounded-xl p-3">
+            <div className="flex flex-wrap gap-x-6 gap-y-2 text-[12px] font-mono border-y border-white/[0.06] py-3 tabular-nums">
               {Object.entries(result.totals).map(([k, v]) => (
-                <span key={k} className="text-slate-300">
-                  {k}: <strong className="text-amber-300">{v.toLocaleString()}</strong>
+                <span key={k} className="text-[#85858b]">
+                  {k} <strong className="text-[#ededed] font-medium ml-1">{v.toLocaleString()}</strong>
                 </span>
               ))}
             </div>
           )}
 
-          <div className="overflow-x-auto max-h-96 overflow-y-auto rounded-xl border border-white/10">
-            <table className="w-full text-xs text-left">
-              <thead className="sticky top-0 bg-[#1B132D] text-purple-200 border-b border-white/10">
+          <div className="overflow-x-auto max-h-96 overflow-y-auto rounded-xl border border-white/[0.08] bg-[#141415]">
+            <table className="w-full text-[13px] text-left">
+              <thead className="sticky top-0 bg-[#19191b] text-[12px] text-[#85858b] border-b border-white/[0.08]">
                 <tr>
-                  <th className="px-3 py-2">#</th>
+                  <th className="px-3 py-2 font-normal">#</th>
                   {result.fields.map((f) => (
-                    <th key={f} className="px-3 py-2 font-semibold whitespace-nowrap">
+                    <th key={f} className="px-3 py-2 font-normal whitespace-nowrap">
                       {f}
                     </th>
                   ))}
                 </tr>
               </thead>
-              <tbody className="divide-y divide-white/10">
+              <tbody className="divide-y divide-white/[0.06]">
                 {result.rows.slice(0, 100).map((r, i) => (
-                  <tr key={i} className="hover:bg-white/5">
-                    <td className="px-3 py-2 font-mono text-slate-500">{i + 1}</td>
+                  <tr key={i} className="hover:bg-[#19191b] transition-colors">
+                    <td className="px-3 py-2 font-mono text-[12px] text-[#85858b] tabular-nums">{i + 1}</td>
                     {result.fields.map((f) => (
-                      <td key={f} className="px-3 py-2 text-slate-100 whitespace-nowrap tabular-nums">
+                      <td key={f} className="px-3 py-2 text-[#ededed] whitespace-nowrap tabular-nums">
                         {String(r[f] ?? "")}
                       </td>
                     ))}
@@ -369,38 +339,37 @@ export function SmartExtractorPanel({ token }: SmartExtractorPanelProps) {
             </table>
           </div>
 
-          {/* RAG Q&A over Uploaded Document */}
-          <form onSubmit={handleAskRag} className="flex gap-2 pt-2 border-t border-white/10">
+          <form onSubmit={handleAsk} className="flex gap-2 pt-2 border-t border-white/[0.08]">
             <input
               type="text"
-              value={ragQ}
-              onChange={(e) => setRagQ(e.target.value)}
-              placeholder="Ask RAG question about this file (e.g. closing stock for ACITROM)..."
-              className="flex-1 px-3 py-2 rounded-xl bg-white/5 border border-white/15 text-xs text-white"
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+              placeholder="Ask about totals, mismatches, or a product"
+              className="flex-1 h-9 px-3 rounded-lg bg-[#141415] border border-white/[0.08] text-[13px] text-[#ededed]"
             />
             <button
               type="submit"
-              disabled={busy || !ragQ.trim()}
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-purple-600 hover:bg-purple-500 text-xs font-semibold text-white cursor-pointer disabled:opacity-50"
+              disabled={busy || !query.trim()}
+              className="inline-flex items-center gap-1.5 h-9 px-4 rounded-lg bg-[#232325] hover:bg-[#2c2c30] border border-white/[0.08] text-[13px] text-[#ededed] cursor-pointer disabled:opacity-45"
             >
-              <Send className="h-3.5 w-3.5" /> Ask File
+              <Send className="h-3.5 w-3.5" strokeWidth={1.5} />
+              Ask
             </button>
           </form>
 
-          {ragAnswer && (
-            <div className="rounded-xl bg-black/40 border border-purple-400/30 p-3.5 text-xs text-slate-200 whitespace-pre-wrap">
-              {ragAnswer.answer}
+          {answer && (
+            <div className="rounded-xl bg-[#141415] border border-white/[0.08] p-4 space-y-1">
+              {answer.engine && <p className="font-mono text-[11px] text-[#85858b]">{answer.engine}</p>}
+              <p className="text-[13px] text-[#ededed] whitespace-pre-wrap">{answer.answer}</p>
             </div>
           )}
         </div>
       )}
 
-      {/* Previous Uploaded Sessions */}
+      {/* Recent Sessions */}
       {sessions.length > 0 && (
-        <div className="rounded-2xl bg-[#130D21]/80 border border-white/10 p-5 space-y-3">
-          <h3 className="text-xs font-bold uppercase tracking-wider text-slate-400">
-            Recent Uploaded Documents ({sessions.length})
-          </h3>
+        <div className="rounded-2xl bg-[#19191b] border border-white/[0.08] p-5 space-y-3">
+          <h2 className="text-[14px] font-medium text-[#ededed]">Recent documents</h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
             {sessions.slice(0, 6).map((s) => (
               <button
@@ -423,14 +392,15 @@ export function SmartExtractorPanel({ token }: SmartExtractorPanelProps) {
                     preview_rows: [],
                     raw_text_preview: "",
                   });
-                  setFields(s.suggested_fields.length ? s.suggested_fields : DEFAULT_STOCK_FIELDS);
-                  handleExtract(s.session_id, s.suggested_fields.length ? s.suggested_fields : DEFAULT_STOCK_FIELDS);
+                  const nextFields = s.suggested_fields.length ? s.suggested_fields : DEFAULT_STOCK_FIELDS;
+                  setFields(nextFields);
+                  handleExtract(s.session_id, nextFields);
                 }}
-                className="text-left rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 p-3 text-xs cursor-pointer transition"
+                className="text-left rounded-xl bg-[#141415] hover:bg-[#232325] border border-white/[0.08] p-3.5 text-[12px] cursor-pointer transition-colors"
               >
-                <p className="font-semibold text-white truncate">{s.filename}</p>
-                <p className="text-[11px] text-slate-400 mt-0.5 font-mono">
-                  {s.extraction_engine} • {s.row_count} rows
+                <p className="font-medium text-[#ededed] truncate">{s.filename}</p>
+                <p className="text-[11px] text-[#85858b] mt-0.5 font-mono tabular-nums">
+                  {s.extraction_engine} · {s.row_count} rows
                 </p>
               </button>
             ))}

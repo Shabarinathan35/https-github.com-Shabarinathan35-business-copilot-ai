@@ -2,15 +2,13 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import {
-  AlertTriangle,
   ArrowRight,
-  CheckCircle2,
+  Check,
   Download,
   FileSearch,
   RefreshCw,
   Send,
   Settings2,
-  Sparkles,
   Trash2,
   Upload,
 } from "lucide-react";
@@ -125,7 +123,6 @@ export function InvoiceScannerWorkspace({
     }
   }, [externalUploadTrigger]);
 
-  // Smooth simulated progress bar while scanning
   useEffect(() => {
     if (!scanning) return;
     setScanProgress(12);
@@ -156,18 +153,14 @@ export function InvoiceScannerWorkspace({
         const extracted = await api.extractorExtract(token, uploaded.session_id, targetFields);
         setDocOutput(extracted);
         setScanProgress(100);
-        setBanner(
-          `Scanned "${uploaded.filename}" • ${extracted.total_rows} items extracted via ${uploaded.extraction_engine}`
-        );
+        setBanner(`Scanned "${uploaded.filename}" — ${extracted.total_rows} rows parsed`);
       } else {
         const created = await api.uploadInvoice(token, file, invoiceType);
         setActiveInvoice(created);
         setActiveDoc(null);
         setDocOutput(null);
         setScanProgress(100);
-        setBanner(
-          `Scanned "${created.source_filename}" • ${created.items.length} line items extracted & MRP/GST checked.`
-        );
+        setBanner(`Scanned "${created.source_filename}" — ${created.items.length} line items extracted`);
       }
       await loadWorkspace();
     } catch (err) {
@@ -197,8 +190,8 @@ export function InvoiceScannerWorkspace({
     window.setTimeout(() => {
       setScanProgress(100);
       setScanning(false);
-      setBanner("Re-scan complete. All extracted fields verified.");
-    }, 900);
+      setBanner("Re-scan complete");
+    }, 600);
   }
 
   async function handleProceedToAutomap() {
@@ -227,7 +220,7 @@ export function InvoiceScannerWorkspace({
         onProceedToAutomap(targetCategory);
       }
     } catch (err) {
-      setError(err instanceof Error ? err.message : "Could not send items to AI Automapping");
+      setError(err instanceof Error ? err.message : "Could not send items to mapping");
     } finally {
       setSendingToMap(false);
     }
@@ -268,14 +261,13 @@ export function InvoiceScannerWorkspace({
     }
   }
 
-  // Unified preview items for right-side card stack
   const previewItems = activeInvoice
     ? activeInvoice.items.map((it, idx) => ({
         index: idx + 1,
         sku: it.sku || `ITEM-${String(idx + 1).padStart(2, "0")}`,
         title: it.item_name,
-        line1: `Qty: ${it.quantity} units  |  Unit Price: $${it.unit_price.toFixed(2)}  |  Total: $${it.line_total.toFixed(2)}`,
-        badge: it.mrp_ok && it.gst_ok ? "Extracted • Ready to Map" : "Check MRP / GST • Ready",
+        meta: `Qty ${it.quantity}  ·  Unit $${it.unit_price.toFixed(2)}  ·  Total $${it.line_total.toFixed(2)}`,
+        status: it.mrp_ok && it.gst_ok ? "Ready to map" : "Check MRP / GST",
         ok: it.mrp_ok && it.gst_ok,
       }))
     : (docOutput?.rows ?? []).slice(0, 6).map((row, idx) => {
@@ -285,35 +277,33 @@ export function InvoiceScannerWorkspace({
         const pu = row["Purchase quantity"];
         const sa = row["Sales quantity"];
         const cl = row["Closing quantity"];
-        const details =
+        const meta =
           op !== undefined
-            ? `Open: ${op}  |  Pur: ${pu}  |  Sale: ${sa}  |  Close: ${cl}`
+            ? `Open ${op}  ·  Pur ${pu}  ·  Sale ${sa}  ·  Close ${cl}`
             : Object.entries(row)
                 .slice(1, 4)
                 .map(([k, v]) => `${k}: ${v}`)
-                .join("  |  ");
+                .join("  ·  ");
         return {
           index: idx + 1,
           sku: pack || `DOC-${String(idx + 1).padStart(2, "0")}`,
           title: name,
-          line1: details,
-          badge: "Extracted • Ready to Map",
+          meta,
+          status: "Ready to map",
           ok: true,
         };
       });
 
-  const activeFilename = activeInvoice?.source_filename || activeDoc?.filename || "Drop invoice or document to scan";
-  const activeVendor = activeInvoice?.party_name || activeDoc?.profile?.document_type || "Auto-Detecting Vendor";
+  const activeFilename = activeInvoice?.source_filename || activeDoc?.filename || "No file selected";
+  const activeVendor = activeInvoice?.party_name || activeDoc?.profile?.document_type || "Pending";
   const activeRef = activeInvoice
-    ? `Inv #${activeInvoice.invoice_number || "Auto"} • ${activeInvoice.invoice_date || "Live"}`
-    : activeDoc
-    ? `Engine: ${activeDoc.extraction_engine}`
-    : "Inv #Pending • Auto Date";
+    ? `${activeInvoice.invoice_number || "Auto"} · ${activeInvoice.invoice_date || "Today"}`
+    : activeDoc?.extraction_engine || "Pending";
   const activeTaxOrQual = activeInvoice
-    ? `GSTIN: ${activeInvoice.gstin || "Verifying..."}`
+    ? activeInvoice.gstin || "No GSTIN"
     : activeDoc?.profile?.quality.balance_audit?.balanced_pct !== undefined
-    ? `Balanced: ${activeDoc.profile.quality.balance_audit.balanced_pct}%`
-    : `Cols: ${activeDoc?.detected_columns.length ?? 0}`;
+    ? `${activeDoc.profile.quality.balance_audit.balanced_pct}% balanced`
+    : `${activeDoc?.detected_columns.length ?? 0} columns`;
   const totalParsedCount = activeInvoice ? activeInvoice.items.length : docOutput?.total_rows ?? activeDoc?.row_count ?? 0;
 
   const docsProcessed = invoices.length + sessions.length;
@@ -323,7 +313,7 @@ export function InvoiceScannerWorkspace({
     ? `${docOutput.schema_accuracy_pct}%`
     : invoices.length > 0
     ? "99.1%"
-    : "Ready";
+    : "—";
 
   return (
     <div className="space-y-6">
@@ -338,90 +328,80 @@ export function InvoiceScannerWorkspace({
         }}
       />
 
-      {/* Top Title + Status Metric Pills (matching Reference Image 1) */}
-      <div className="space-y-3">
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <div className="flex flex-wrap items-center gap-3">
-            <h1 className="text-xl sm:text-2xl font-bold tracking-tight text-white">
-              Invoice &amp; Document File Scanner
-            </h1>
-            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-500/15 border border-amber-400/35 text-[11px] font-semibold text-amber-200">
-              <span className="h-1.5 w-1.5 rounded-full bg-amber-300 animate-pulse" />
-              Live AI OCR &amp; Line-Item Extraction • Active
-            </span>
-          </div>
-
-          <div className="flex flex-wrap items-center gap-2">
-            <div className="inline-flex rounded-xl bg-white/5 border border-white/10 p-1 text-xs">
-              <button
-                type="button"
-                onClick={() => setScanMode("invoice")}
-                className={`px-3 py-1.5 rounded-lg font-semibold transition cursor-pointer ${
-                  scanMode === "invoice"
-                    ? "bg-purple-600/50 text-white border border-purple-400/40"
-                    : "text-slate-400 hover:text-white"
-                }`}
-              >
-                Invoice (MRP &amp; GST)
-              </button>
-              <button
-                type="button"
-                onClick={() => setScanMode("document")}
-                className={`px-3 py-1.5 rounded-lg font-semibold transition cursor-pointer ${
-                  scanMode === "document"
-                    ? "bg-amber-500/30 text-amber-100 border border-amber-400/40"
-                    : "text-slate-400 hover:text-white"
-                }`}
-              >
-                Any File (AI Profiler)
-              </button>
-            </div>
-            <button
-              type="button"
-              onClick={downloadSampleInvoice}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/15 text-xs font-semibold text-amber-200 cursor-pointer"
-            >
-              <Download className="h-3.5 w-3.5" /> Sample
-            </button>
-          </div>
+      {/* Page Header */}
+      <div className="flex flex-wrap items-end justify-between gap-4">
+        <div className="space-y-1">
+          <h1 className="text-[28px] font-medium tracking-[-0.02em] text-[#ededed]">
+            File scanner
+          </h1>
+          <p className="text-[13px] text-[#85858b]">
+            Upload invoices, stock statements, PDFs, images, or spreadsheets to extract line items before mapping
+          </p>
         </div>
 
-        <p className="text-xs sm:text-sm text-slate-400">
-          Upload invoices, stock statements, receipts, and order sheets (PDF, JPG, PNG, CSV, Excel, TXT) to extract line items, quantities, prices, and vendor data automatically.
-        </p>
-
-        {/* Status Pill Bar */}
-        <div className="flex flex-wrap items-center gap-2.5 text-[11px]">
-          <span className="px-3 py-1.5 rounded-full bg-[#160F26] border border-white/15 text-slate-300">
-            Documents Processed: <strong className="text-white">{docsProcessed}</strong>
-          </span>
-          <span className="px-3 py-1.5 rounded-full bg-[#160F26] border border-purple-400/30 text-purple-200">
-            Extraction Confidence: <strong className="text-white">{confidencePct}</strong>
-          </span>
-          <span className="px-3 py-1.5 rounded-full bg-[#160F26] border border-white/15 text-slate-300">
-            Processing Queue: <strong className="text-amber-300">{scanning ? "Scanning..." : "Idle"}</strong>
-          </span>
-          <span className="px-3 py-1.5 rounded-full bg-[#160F26] border border-emerald-400/30 text-emerald-300">
-            <CheckCircle2 className="h-3 w-3 inline mr-1" />
-            Ready for Mapping: <strong className="text-white">{totalParsedCount} Items</strong>
-          </span>
+        <div className="flex flex-wrap items-center gap-2">
+          <div className="inline-flex rounded-lg bg-[#19191b] border border-white/[0.08] p-1 text-[12px]">
+            <button
+              type="button"
+              onClick={() => setScanMode("invoice")}
+              className={`h-7 px-3 rounded-md font-medium transition-colors cursor-pointer ${
+                scanMode === "invoice" ? "bg-[#232325] text-[#ededed]" : "text-[#85858b] hover:text-[#ededed]"
+              }`}
+            >
+              Invoice
+            </button>
+            <button
+              type="button"
+              onClick={() => setScanMode("document")}
+              className={`h-7 px-3 rounded-md font-medium transition-colors cursor-pointer ${
+                scanMode === "document" ? "bg-[#232325] text-[#ededed]" : "text-[#85858b] hover:text-[#ededed]"
+              }`}
+            >
+              Any document
+            </button>
+          </div>
+          <button
+            type="button"
+            onClick={downloadSampleInvoice}
+            className="inline-flex items-center gap-1.5 h-9 px-3 rounded-lg border border-white/[0.08] bg-[#19191b] hover:bg-[#232325] text-[13px] text-[#a1a1a6] hover:text-[#ededed] transition-colors cursor-pointer"
+          >
+            <Download className="h-4 w-4" strokeWidth={1.5} />
+            Sample CSV
+          </button>
         </div>
       </div>
 
+      {/* Quiet Inline Summary Strip */}
+      <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-[12px] text-[#85858b] border-y border-white/[0.06] py-3">
+        <span>
+          Documents processed <strong className="font-mono font-medium text-[#ededed] tabular-nums ml-1">{docsProcessed}</strong>
+        </span>
+        <span>
+          Confidence <strong className="font-mono font-medium text-[#ededed] tabular-nums ml-1">{confidencePct}</strong>
+        </span>
+        <span>
+          Queue <strong className="font-medium text-[#ededed] ml-1">{scanning ? "Scanning" : "Idle"}</strong>
+        </span>
+        <span className="inline-flex items-center gap-1.5">
+          <span className="h-1.5 w-1.5 rounded-full bg-[#4cc38a]" />
+          Ready to map <strong className="font-mono font-medium text-[#ededed] tabular-nums ml-0.5">{totalParsedCount}</strong>
+        </span>
+      </div>
+
       {banner && (
-        <div className="rounded-xl bg-emerald-500/15 border border-emerald-400/30 px-4 py-2.5 text-xs text-emerald-200">
+        <div className="rounded-lg bg-[#4cc38a]/10 border border-[#4cc38a]/25 px-3.5 py-2.5 text-[13px] text-[#7ed9ac]">
           {banner}
         </div>
       )}
       {error && (
-        <div className="rounded-xl bg-rose-500/15 border border-rose-400/30 px-4 py-2.5 text-xs text-rose-200">
+        <div className="rounded-lg bg-[#e5484d]/10 border border-[#e5484d]/25 px-3.5 py-2.5 text-[13px] text-[#f59c9f]">
           {error}
         </div>
       )}
 
-      {/* MAIN TWO-COLUMN SCANNER & PREVIEW */}
+      {/* Primary Two-Column Inspection Desk */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
-        {/* LEFT: Animated 3D Active File Scanner Clipboard */}
+        {/* Left: Optical Document Inspection Moment */}
         <div
           onDragOver={(e) => {
             e.preventDefault();
@@ -434,166 +414,158 @@ export function InvoiceScannerWorkspace({
             processFile(e.dataTransfer.files?.[0] ?? null);
           }}
           onClick={() => fileInputRef.current?.click()}
-          className={`lg:col-span-6 relative rounded-2xl bg-gradient-to-br from-[#160F25] via-[#110B1E] to-[#1A112A] border p-5 sm:p-6 flex flex-col justify-between cursor-pointer transition overflow-hidden shadow-[0_0_40px_-12px_rgba(168,85,247,0.35)] ${
-            dragOver ? "border-amber-400 ring-2 ring-amber-400/40" : "border-white/15 hover:border-purple-400/50"
+          className={`lg:col-span-6 rounded-2xl bg-[#19191b] border p-6 flex flex-col justify-between cursor-pointer transition-colors ${
+            dragOver ? "border-[#e5a93c]" : "border-white/[0.08] hover:border-white/[0.16]"
           }`}
         >
-          <div className="flex items-center justify-between gap-2 mb-4 z-10">
-            <span className="text-[11px] font-bold uppercase tracking-wider text-slate-200 truncate">
-              ACTIVE FILE SCANNING: <span className="text-amber-300 font-mono">{activeFilename}</span>
-            </span>
-            <span className="text-[11px] text-purple-300 shrink-0 inline-flex items-center gap-1">
-              <Upload className="h-3.5 w-3.5" /> Drop / Click
+          <div className="flex items-center justify-between gap-2 text-[12px]">
+            <span className="font-mono text-[#ededed] truncate">{activeFilename}</span>
+            <span className="inline-flex items-center gap-1.5 text-[#85858b] shrink-0">
+              <Upload className="h-3.5 w-3.5" strokeWidth={1.5} />
+              Drop or click
             </span>
           </div>
 
-          {/* 3D Clipboard Visual + Golden Laser Sweep */}
-          <div className="relative mx-auto w-full max-w-[360px] h-[340px] flex items-center justify-center my-2">
-            {/* Soft ambient back glow */}
-            <div className="absolute inset-x-6 top-12 bottom-6 rounded-3xl bg-gradient-to-b from-purple-600/20 via-amber-400/15 to-transparent blur-2xl pointer-events-none" />
-
-            {/* Clipboard outer shell */}
-            <div className="relative w-[225px] h-[300px] rounded-2xl bg-[#27203A]/95 border border-white/25 shadow-[0_20px_50px_rgba(0,0,0,0.65)] p-3 flex flex-col">
-              {/* Top metal clip */}
-              <div className="absolute -top-3 left-1/2 -translate-x-1/2 w-20 h-6 rounded-lg bg-gradient-to-b from-slate-200 via-slate-400 to-slate-600 border border-white/40 shadow-md flex items-center justify-center">
-                <div className="w-8 h-1.5 rounded-full bg-slate-800/70" />
+          {/* Paper Document Sheet + Amber Hairline Scan Bar */}
+          <div className="relative mx-auto w-full max-w-[400px] py-8 flex items-center justify-center">
+            <div className="relative w-[220px] h-[288px] rounded-xl bg-[#f4f3ef] border border-black/10 p-4 overflow-hidden text-[#1f1f22]">
+              <div className="flex items-center justify-between pb-3 border-b border-black/10">
+                <span className="text-[11px] font-semibold tracking-tight text-[#171717]">
+                  {scanMode === "document" ? "Stock statement" : "Tax invoice"}
+                </span>
+                <span className="font-mono text-[10px] text-[#737373]">
+                  {activeInvoice?.invoice_number || "DOC"}
+                </span>
               </div>
 
-              {/* Inner white paper invoice */}
-              <div className="relative flex-1 rounded-xl bg-gradient-to-b from-[#F4F1FA] via-[#EDE9F5] to-[#DFD9EC] p-3.5 overflow-hidden text-slate-800">
-                <p className="text-[11px] font-black tracking-wider text-slate-700">
-                  {scanMode === "document" ? "STATEMENT" : "INVOICE"}
-                </p>
-                <div className="mt-2 flex gap-2">
-                  <div className="flex-1 h-7 rounded bg-slate-300/80 border border-slate-400/30" />
-                  <div className="w-12 h-7 rounded bg-amber-300/30 border border-amber-500/40" />
-                </div>
+              <div className="mt-3 space-y-1.5">
+                <div className="h-2 w-28 rounded-sm bg-black/15" />
+                <div className="h-1.5 w-20 rounded-sm bg-black/10" />
+              </div>
 
-                {/* Fake line-item table skeleton */}
-                <div className="mt-4 space-y-1.5 border border-slate-400/35 rounded p-2 bg-white/55">
-                  <div className="grid grid-cols-4 gap-1">
-                    <div className="h-1.5 bg-slate-400/70 rounded col-span-2" />
-                    <div className="h-1.5 bg-slate-400/50 rounded" />
-                    <div className="h-1.5 bg-slate-400/50 rounded" />
+              <div className="mt-5 space-y-2 border-t border-b border-black/10 py-3">
+                {[0, 1, 2, 3, 4].map((r) => (
+                  <div key={r} className="grid grid-cols-4 gap-2 items-center">
+                    <div className="h-2 bg-black/12 rounded-sm col-span-2" />
+                    <div className="h-2 bg-black/8 rounded-sm" />
+                    <div className="h-2 bg-black/15 rounded-sm" />
                   </div>
-                  {[0, 1, 2, 3].map((r) => (
-                    <div key={r} className="grid grid-cols-4 gap-1">
-                      <div className="h-2 bg-slate-300 rounded col-span-2" />
-                      <div className="h-2 bg-purple-300/60 rounded" />
-                      <div className="h-2 bg-amber-300/70 rounded" />
-                    </div>
-                  ))}
-                </div>
+                ))}
+              </div>
 
-                <div className="mt-3 ml-auto w-24 space-y-1">
-                  <div className="h-1.5 bg-slate-400/50 rounded" />
-                  <div className="h-1.5 bg-amber-500/50 rounded" />
-                  <div className="h-2 bg-slate-600/60 rounded" />
-                </div>
+              <div className="mt-4 ml-auto w-24 space-y-1.5">
+                <div className="h-1.5 bg-black/10 rounded-sm" />
+                <div className="h-2 bg-black/25 rounded-sm" />
+              </div>
 
-                {/* Golden laser scan line & glow cone */}
-                <div className="animate-scan-laser pointer-events-none absolute inset-x-[-20px] h-0.5 bg-gradient-to-r from-transparent via-amber-200 to-transparent shadow-[0_0_24px_8px_rgba(251,191,36,0.75)]">
-                  <div className="w-full h-16 -mt-0.5 bg-gradient-to-b from-amber-300/40 via-purple-400/15 to-transparent" />
-                </div>
+              {/* Single restrained amber scan bar */}
+              <div
+                aria-hidden="true"
+                className="animate-scan-bar pointer-events-none absolute top-4 inset-x-0 h-[2px] bg-[#e5a93c]"
+              >
+                <div className="w-full h-12 bg-gradient-to-b from-[#e5a93c]/25 to-transparent" />
               </div>
             </div>
 
-            {/* Floating Extracted Callout Badges */}
-            <div className="hidden sm:block absolute top-14 -right-2 max-w-[165px] px-2.5 py-1 rounded-md bg-[#1C142B]/95 border border-amber-300/45 text-[10px] font-mono text-amber-200 shadow-lg truncate">
-              [Vendor: {activeVendor}]
-            </div>
-            <div className="hidden sm:block absolute top-28 -right-4 max-w-[180px] px-2.5 py-1 rounded-md bg-[#1C142B]/95 border border-amber-300/45 text-[10px] font-mono text-amber-100 shadow-lg truncate">
-              [{activeRef}]
-            </div>
-            <div className="hidden sm:block absolute top-44 -right-4 max-w-[185px] px-2.5 py-1 rounded-md bg-[#1C142B]/95 border border-purple-400/50 text-[10px] font-mono text-purple-200 shadow-lg truncate">
-              [{activeTaxOrQual}]
-            </div>
-            <div className="absolute bottom-14 right-2 px-2.5 py-1 rounded-md bg-[#1C142B]/95 border border-amber-300/45 text-[10px] font-mono text-amber-200 shadow-lg">
-              [Line Items Detected: {totalParsedCount}]
+            {/* Clean Monospace Callout Tags */}
+            <div className="hidden sm:flex flex-col gap-2 absolute -right-2 top-1/2 -translate-y-1/2 w-[164px]">
+              <Callout label="Party" value={activeVendor} />
+              <Callout label="Ref" value={activeRef} />
+              <Callout label={activeInvoice ? "GSTIN" : "Audit"} value={activeTaxOrQual} />
+              <Callout label="Rows" value={`${totalParsedCount} detected`} highlight />
             </div>
           </div>
 
-          {/* Optical Progress Bar */}
-          <div className="space-y-2 z-10 mt-2">
-            <div className="flex items-center justify-between text-xs">
-              <span className="font-medium text-slate-200">
+          {/* Progress Footer */}
+          <div className="space-y-2">
+            <div className="flex items-center justify-between text-[12px]">
+              <span className="text-[#a1a1a6]">
                 {scanning
-                  ? `AI Optical Parsing & OCR... ${scanProgress}% Complete`
+                  ? `Parsing document · ${scanProgress}%`
                   : totalParsedCount > 0
-                  ? `AI Optical Parsing & OCR... 100% Complete`
-                  : "Waiting for file upload (PDF, JPG, PNG, CSV, Excel, TXT)"}
+                  ? "Extraction complete"
+                  : "Accepts PDF, JPG, PNG, CSV, XLSX, XLS, and TXT"}
               </span>
-              <span className="text-[11px] font-mono text-amber-300">
-                {scanning ? "Analyzing..." : `${totalParsedCount} items`}
+              <span className="font-mono text-[#85858b] tabular-nums">
+                {scanning ? `${scanProgress}%` : `${totalParsedCount} items`}
               </span>
             </div>
-            <div className="h-2 w-full rounded-full bg-white/10 overflow-hidden">
+            <div className="h-1 w-full rounded-full bg-[#232325] overflow-hidden">
               <div
-                className="h-full rounded-full bg-gradient-to-r from-purple-600 via-fuchsia-500 to-amber-300 transition-all duration-300 shadow-[0_0_16px_rgba(245,158,11,0.55)]"
-                style={{ width: `${Math.max(scanning ? scanProgress : totalParsedCount > 0 ? 100 : 8, 6)}%` }}
+                className="h-full rounded-full bg-[#e5a93c] transition-[width] duration-300"
+                style={{ width: `${Math.max(scanning ? scanProgress : totalParsedCount > 0 ? 100 : 0, 0)}%` }}
               />
             </div>
           </div>
         </div>
 
-        {/* RIGHT: Extracted Line-Item Preview Card Stack */}
-        <div className="lg:col-span-6 rounded-2xl bg-[#130D21]/95 border border-white/15 p-5 sm:p-6 flex flex-col justify-between shadow-xl">
+        {/* Right: Extracted Line-Item Preview */}
+        <div className="lg:col-span-6 rounded-2xl bg-[#19191b] border border-white/[0.08] p-6 flex flex-col justify-between">
           <div className="space-y-4">
-            <div className="space-y-2">
-              <h2 className="text-sm font-bold uppercase tracking-wider text-white">
-                EXTRACTED LINE-ITEM PREVIEW <span className="normal-case font-normal text-slate-400">(Auto-Extracted from Document)</span>
-              </h2>
-              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-500/15 border border-amber-400/35 text-[11px] font-semibold text-amber-200">
-                {totalParsedCount} Line Items Parsed • Waiting for Catalog Mapping <ArrowRight className="h-3 w-3" />
+            <div className="flex items-center justify-between gap-2">
+              <h2 className="text-[14px] font-medium text-[#ededed]">Extracted line items</h2>
+              <span className="font-mono text-[12px] text-[#85858b] tabular-nums">
+                {totalParsedCount} parsed
               </span>
             </div>
 
             {previewItems.length === 0 ? (
-              <div className="rounded-xl border border-dashed border-white/20 bg-white/5 p-10 text-center space-y-2">
-                <FileSearch className="h-8 w-8 text-purple-300 mx-auto" />
-                <p className="text-xs font-semibold text-white">No scanned line items yet</p>
-                <p className="text-[11px] text-slate-400">
-                  Click the clipboard scanner on the left or upload a CSV / PDF / JPG / Excel / TXT file to see extracted items live.
+              <div className="rounded-xl border border-dashed border-white/[0.12] bg-[#141415] p-12 text-center space-y-2">
+                <FileSearch className="h-5 w-5 text-[#85858b] mx-auto" strokeWidth={1.5} />
+                <p className="text-[13px] font-medium text-[#ededed]">No extracted items yet</p>
+                <p className="text-[12px] text-[#85858b]">
+                  Drop an invoice or document on the left to inspect its parsed rows
                 </p>
               </div>
             ) : (
-              <div className="space-y-3 max-h-[325px] overflow-y-auto pr-1">
+              <div className="divide-y divide-white/[0.06] rounded-xl border border-white/[0.08] bg-[#141415] max-h-[340px] overflow-y-auto">
                 {previewItems.map((item) => (
                   <div
                     key={item.index}
-                    className="rounded-xl bg-gradient-to-r from-[#1A132B] to-[#161024] border border-amber-300/25 hover:border-amber-300/60 p-4 space-y-1.5 transition shadow-md"
+                    className="p-4 flex items-start justify-between gap-4 hover:bg-[#19191b] transition-colors"
                   >
-                    <div className="flex items-center justify-between gap-2">
-                      <span className="inline-flex px-2 py-0.5 rounded-full bg-amber-500/15 border border-amber-400/35 text-[10px] font-bold uppercase tracking-wider text-amber-200">
-                        LINE ITEM {String(item.index).padStart(2, "0")}
-                      </span>
-                      <span className="text-[10px] font-mono text-purple-300">{item.sku}</span>
+                    <div className="min-w-0 space-y-1">
+                      <div className="flex items-center gap-2 text-[12px]">
+                        <span className="font-mono text-[#85858b] tabular-nums">
+                          {String(item.index).padStart(2, "0")}
+                        </span>
+                        <span className="font-medium text-[#ededed] truncate">{item.title}</span>
+                      </div>
+                      <p className="font-mono text-[12px] text-[#a1a1a6] tabular-nums pl-6">
+                        {item.meta}
+                      </p>
                     </div>
-                    <p className="text-sm font-bold text-white truncate">{item.title}</p>
-                    <p className="text-xs text-slate-300 font-mono">{item.line1}</p>
-                    <p className={`text-[11px] font-semibold flex items-center gap-1 ${item.ok ? "text-emerald-300" : "text-amber-300"}`}>
-                      {item.ok ? <CheckCircle2 className="h-3.5 w-3.5" /> : <AlertTriangle className="h-3.5 w-3.5" />}
-                      {item.badge}
-                    </p>
+                    <div className="text-right shrink-0 space-y-1">
+                      <span className="font-mono text-[11px] text-[#85858b] block">{item.sku}</span>
+                      <span className="inline-flex items-center gap-1.5 text-[11px] text-[#a1a1a6]">
+                        <span
+                          className="h-1.5 w-1.5 rounded-full"
+                          style={{ backgroundColor: item.ok ? "#4cc38a" : "#e5a93c" }}
+                        />
+                        {item.status}
+                      </span>
+                    </div>
                   </div>
                 ))}
                 {totalParsedCount > previewItems.length && (
-                  <p className="text-[11px] text-center text-slate-400">
-                    + {totalParsedCount - previewItems.length} more items parsed and ready for automapping
+                  <p className="py-2.5 text-[12px] text-center text-[#85858b]">
+                    {totalParsedCount - previewItems.length} additional rows ready for mapping
                   </p>
                 )}
               </div>
             )}
           </div>
 
-          {/* Bottom Action Buttons (matching Reference Image 1) */}
-          <div className="mt-5 pt-4 border-t border-white/10 space-y-3">
-            <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
-              <span className="text-slate-400">Target Master Category:</span>
+          <div className="mt-5 pt-4 border-t border-white/[0.08] space-y-3">
+            <div className="flex items-center justify-between gap-2 text-[12px]">
+              <label htmlFor="target-cat" className="text-[#85858b]">
+                Target catalog category
+              </label>
               <select
+                id="target-cat"
                 value={targetCategory}
                 onChange={(e) => setTargetCategory(e.target.value)}
-                className="px-2.5 py-1 rounded-lg bg-[#1B132D] border border-purple-400/40 text-amber-200 font-semibold text-xs"
+                className="h-8 px-2.5 rounded-lg bg-[#141415] border border-white/[0.08] text-[#ededed] text-[12px] focus:border-[#e5a93c]/60 focus:outline-none"
               >
                 {categories.length === 0 ? (
                   <option value="Pharmacy">Pharmacy</option>
@@ -607,61 +579,59 @@ export function InvoiceScannerWorkspace({
               </select>
             </div>
 
-            <div className="flex flex-col sm:flex-row gap-2.5">
+            <div className="flex flex-col sm:flex-row gap-2">
               <button
                 type="button"
                 disabled={sendingToMap || totalParsedCount === 0}
                 onClick={handleProceedToAutomap}
-                className="flex-1 inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-gradient-to-r from-purple-600 via-fuchsia-500 to-amber-400 hover:brightness-110 text-white text-xs sm:text-sm font-bold shadow-[0_0_24px_-6px_rgba(168,85,247,0.7)] cursor-pointer disabled:opacity-50 transition"
+                className="flex-1 inline-flex items-center justify-center gap-2 h-10 px-4 rounded-lg bg-[#ededed] text-[#141415] hover:bg-white text-[13px] font-medium transition-colors cursor-pointer disabled:opacity-45 active:scale-[0.98]"
               >
-                {sendingToMap ? "Sending to Automapper..." : `Proceed to AI Item Automapping (${totalParsedCount} Items)`}
-                <ArrowRight className="h-4 w-4" />
+                {sendingToMap ? "Sending to mapping" : `Send ${totalParsedCount} items to mapping`}
+                <ArrowRight className="h-4 w-4" strokeWidth={1.75} />
               </button>
               <button
                 type="button"
                 disabled={scanning}
                 onClick={handleRescanAnimation}
-                className="inline-flex items-center justify-center gap-1.5 px-4 py-3 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-xs font-semibold text-white cursor-pointer"
+                className="inline-flex items-center justify-center gap-1.5 h-10 px-4 rounded-lg border border-white/[0.08] bg-[#232325] hover:bg-[#2c2c30] text-[13px] font-medium text-[#ededed] transition-colors cursor-pointer"
               >
-                <RefreshCw className={`h-3.5 w-3.5 ${scanning ? "animate-spin" : ""}`} /> Re-Scan File
+                <RefreshCw className={`h-3.5 w-3.5 ${scanning ? "animate-spin" : ""}`} strokeWidth={1.5} />
+                Re-scan
               </button>
             </div>
           </div>
         </div>
       </div>
 
-      {/* PROACTIVE AI SUGGESTION & EXACT DUCKDB ANALYTICS (when Any Document is scanned) */}
+      {/* Proactive Document Analysis Panel */}
       {activeDoc?.profile && (
-        <div className="rounded-2xl bg-gradient-to-r from-[#19112A] via-[#140E22] to-[#1B1228] border border-purple-400/35 p-5 space-y-4 shadow-xl">
+        <div className="rounded-2xl bg-[#19191b] border border-white/[0.08] p-6 space-y-4">
           <div className="flex flex-wrap items-start justify-between gap-3">
             <div className="space-y-1 max-w-3xl">
-              <div className="flex items-center gap-2">
-                <Sparkles className="h-4 w-4 text-amber-300" />
-                <h3 className="text-sm font-bold text-white">
-                  Proactive AI Assistant • Detected: <span className="text-amber-300">{activeDoc.profile.document_type}</span>
-                </h3>
-              </div>
-              <p className="text-xs text-slate-300">{activeDoc.profile.clarifying_question}</p>
+              <h3 className="text-[14px] font-medium text-[#ededed]">
+                Detected: <span className="text-[#e5a93c]">{activeDoc.profile.document_type}</span>
+              </h3>
+              <p className="text-[13px] text-[#a1a1a6]">{activeDoc.profile.clarifying_question}</p>
             </div>
 
-            <div className="inline-flex rounded-lg bg-white/5 border border-white/10 p-0.5 text-[11px]">
+            <div className="inline-flex rounded-lg bg-[#141415] border border-white/[0.08] p-0.5 text-[12px]">
               <button
                 type="button"
                 onClick={() => setAskEngineMode("non_rag")}
-                className={`px-2.5 py-1 rounded font-semibold cursor-pointer ${
-                  askEngineMode === "non_rag" ? "bg-emerald-500/25 text-emerald-200" : "text-slate-400"
+                className={`h-7 px-2.5 rounded-md font-medium cursor-pointer transition-colors ${
+                  askEngineMode === "non_rag" ? "bg-[#232325] text-[#ededed]" : "text-[#85858b]"
                 }`}
               >
-                Exact Analytics
+                Exact analytics
               </button>
               <button
                 type="button"
                 onClick={() => setAskEngineMode("rag")}
-                className={`px-2.5 py-1 rounded font-semibold cursor-pointer ${
-                  askEngineMode === "rag" ? "bg-purple-500/25 text-purple-200" : "text-slate-400"
+                className={`h-7 px-2.5 rounded-md font-medium cursor-pointer transition-colors ${
+                  askEngineMode === "rag" ? "bg-[#232325] text-[#ededed]" : "text-[#85858b]"
                 }`}
               >
-                Classic Chunks
+                Chunk retrieval
               </button>
             </div>
           </div>
@@ -676,10 +646,10 @@ export function InvoiceScannerWorkspace({
                     setAskQuestion(pill.query);
                     handleAskDoc(pill.query);
                   } else if (docOutput) {
-                    setBanner(`Extracted ${docOutput.total_rows} rows cleanly.`);
+                    setBanner(`Extracted ${docOutput.total_rows} rows`);
                   }
                 }}
-                className="px-3 py-1.5 rounded-full bg-white/5 hover:bg-purple-500/25 border border-amber-300/30 text-xs font-semibold text-amber-100 cursor-pointer transition"
+                className="h-8 px-3 rounded-lg bg-[#141415] hover:bg-[#232325] border border-white/[0.08] text-[12px] text-[#ededed] transition-colors cursor-pointer"
               >
                 {pill.label}
               </button>
@@ -697,56 +667,56 @@ export function InvoiceScannerWorkspace({
               type="text"
               value={askQuestion}
               onChange={(e) => setAskQuestion(e.target.value)}
-              placeholder="Ask anything about this file (e.g. total closing quantity, mismatched items, zero stock)..."
-              className="flex-1 px-3.5 py-2 rounded-xl bg-white/5 border border-white/15 text-xs text-white focus:border-purple-400 focus:outline-none"
+              placeholder="Ask about totals, mismatches, or a product"
+              className="flex-1 h-9 px-3 rounded-lg bg-[#141415] border border-white/[0.08] text-[13px] text-[#ededed] placeholder:text-[#85858b] focus:border-[#e5a93c]/60 focus:outline-none"
             />
             <button
               type="submit"
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-purple-600 hover:bg-purple-500 text-xs font-semibold text-white cursor-pointer"
+              className="inline-flex items-center gap-1.5 h-9 px-4 rounded-lg bg-[#232325] hover:bg-[#2c2c30] border border-white/[0.08] text-[13px] font-medium text-[#ededed] cursor-pointer transition-colors"
             >
-              <Send className="h-3.5 w-3.5" /> Ask
+              <Send className="h-3.5 w-3.5" strokeWidth={1.5} />
+              Ask
             </button>
           </form>
 
           {askAnswer && (
-            <div className="rounded-xl bg-black/45 border border-purple-400/30 p-3.5 space-y-1">
-              <p className="text-[10px] font-mono uppercase text-amber-300">
-                Engine: {askAnswer.engine || askEngineMode}
-              </p>
-              <p className="text-xs text-slate-200 whitespace-pre-wrap">{askAnswer.answer}</p>
+            <div className="rounded-xl bg-[#141415] border border-white/[0.08] p-4 space-y-1.5">
+              <p className="font-mono text-[11px] text-[#85858b]">{askAnswer.engine || askEngineMode}</p>
+              <p className="text-[13px] text-[#ededed] whitespace-pre-wrap leading-relaxed">{askAnswer.answer}</p>
             </div>
           )}
         </div>
       )}
 
-      {/* Lower Controls: Org Field Settings + Recent Scanned Invoices/Documents */}
+      {/* Lower Controls: Recent Scans + Formats */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
-        <div className="lg:col-span-8 rounded-2xl bg-[#130D21]/90 border border-white/15 p-5 space-y-3">
-          <div className="flex items-center justify-between">
-            <h3 className="text-sm font-bold text-white">Recent Scanned Invoices &amp; Documents</h3>
-            <div className="flex items-center gap-2 text-xs">
+        <div className="lg:col-span-8 rounded-2xl bg-[#19191b] border border-white/[0.08] p-6 space-y-4">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <h3 className="text-[14px] font-medium text-[#ededed]">Recent documents</h3>
+            <div className="flex items-center gap-2 text-[12px]">
               <button
                 type="button"
                 onClick={() => setInvoiceType(invoiceType === "purchase" ? "sales" : "purchase")}
-                className="px-2.5 py-1 rounded-lg bg-white/5 border border-white/10 text-purple-200 capitalize cursor-pointer"
+                className="h-7 px-2.5 rounded-md bg-[#141415] border border-white/[0.08] text-[#a1a1a6] hover:text-[#ededed] capitalize cursor-pointer transition-colors"
               >
-                Mode: {invoiceType}
+                {invoiceType}
               </button>
               <button
                 type="button"
                 onClick={() => setShowOrgFields((s) => !s)}
-                className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-white/5 border border-white/10 text-slate-200 cursor-pointer"
+                className="inline-flex items-center gap-1.5 h-7 px-2.5 rounded-md bg-[#141415] border border-white/[0.08] text-[#a1a1a6] hover:text-[#ededed] cursor-pointer transition-colors"
               >
-                <Settings2 className="h-3.5 w-3.5 text-amber-300" /> Fields ({fields.length})
+                <Settings2 className="h-3.5 w-3.5" strokeWidth={1.5} />
+                Fields ({fields.length})
               </button>
             </div>
           </div>
 
           {showOrgFields && (
-            <div className="rounded-xl bg-black/35 border border-white/10 p-3 space-y-2">
+            <div className="rounded-xl bg-[#141415] border border-white/[0.08] p-3 space-y-2.5">
               <div className="flex flex-wrap gap-1.5">
                 {fields.map((f) => (
-                  <span key={f} className="px-2.5 py-0.5 rounded-full bg-purple-500/20 text-[11px] font-mono text-purple-200">
+                  <span key={f} className="px-2 py-0.5 rounded-md bg-[#232325] text-[11px] font-mono text-[#a1a1a6]">
                     {f}
                   </span>
                 ))}
@@ -755,10 +725,13 @@ export function InvoiceScannerWorkspace({
                 <input
                   value={newField}
                   onChange={(e) => setNewField(e.target.value)}
-                  placeholder="Add custom org field (e.g. batch_no)"
-                  className="px-2.5 py-1 rounded-lg bg-white/5 border border-white/15 text-xs text-white flex-1"
+                  placeholder="Add field name (e.g. batch_no)"
+                  className="h-8 px-2.5 rounded-lg bg-[#19191b] border border-white/[0.08] text-[12px] text-[#ededed] flex-1"
                 />
-                <button type="submit" className="px-3 py-1 rounded-lg bg-amber-500 text-slate-950 text-xs font-bold cursor-pointer">
+                <button
+                  type="submit"
+                  className="h-8 px-3 rounded-lg bg-[#ededed] text-[#141415] text-[12px] font-medium cursor-pointer"
+                >
                   Save
                 </button>
               </form>
@@ -766,25 +739,25 @@ export function InvoiceScannerWorkspace({
           )}
 
           {invoices.length === 0 && sessions.length === 0 ? (
-            <p className="text-xs text-slate-400 py-4">No scanned documents yet.</p>
+            <p className="text-[13px] text-[#85858b] py-4">No scanned documents yet</p>
           ) : (
             <div className="overflow-x-auto max-h-56 overflow-y-auto">
-              <table className="w-full text-xs text-left">
+              <table className="w-full text-[13px] text-left">
                 <thead>
-                  <tr className="border-b border-white/10 text-slate-400">
-                    <th className="pb-2">File</th>
-                    <th className="pb-2">Type</th>
-                    <th className="pb-2">Items</th>
-                    <th className="pb-2 text-right">Action</th>
+                  <tr className="border-b border-white/[0.08] text-[12px] text-[#85858b]">
+                    <th className="pb-2 font-normal">File</th>
+                    <th className="pb-2 font-normal">Type</th>
+                    <th className="pb-2 font-normal text-right">Items</th>
+                    <th className="pb-2 font-normal text-right">Action</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-white/10">
+                <tbody className="divide-y divide-white/[0.06]">
                   {invoices.slice(0, 5).map((inv) => (
-                    <tr key={`inv-${inv.id}`} className="hover:bg-white/5">
-                      <td className="py-2 font-medium text-white">{inv.source_filename}</td>
-                      <td className="py-2 uppercase text-[10px] text-purple-300">{inv.invoice_type} invoice</td>
-                      <td className="py-2 tabular-nums text-slate-300">{inv.items.length}</td>
-                      <td className="py-2 text-right space-x-2">
+                    <tr key={`inv-${inv.id}`} className="hover:bg-[#232325]/60 transition-colors">
+                      <td className="py-2.5 font-medium text-[#ededed]">{inv.source_filename}</td>
+                      <td className="py-2.5 text-[12px] text-[#85858b] capitalize">{inv.invoice_type} invoice</td>
+                      <td className="py-2.5 font-mono text-[12px] text-right tabular-nums text-[#a1a1a6]">{inv.items.length}</td>
+                      <td className="py-2.5 text-right space-x-3">
                         <button
                           type="button"
                           onClick={() => {
@@ -792,26 +765,27 @@ export function InvoiceScannerWorkspace({
                             setActiveDoc(null);
                             setDocOutput(null);
                           }}
-                          className="text-amber-300 hover:underline font-semibold cursor-pointer"
+                          className="text-[12px] text-[#ededed] hover:text-[#e5a93c] cursor-pointer"
                         >
-                          View
+                          Open
                         </button>
                         <button
                           type="button"
                           onClick={() => handleDeleteInvoice(inv.id)}
-                          className="text-slate-400 hover:text-rose-400 cursor-pointer"
+                          aria-label="Delete invoice"
+                          className="text-[#85858b] hover:text-[#e5484d] cursor-pointer align-middle"
                         >
-                          <Trash2 className="h-3.5 w-3.5 inline" />
+                          <Trash2 className="h-3.5 w-3.5 inline" strokeWidth={1.5} />
                         </button>
                       </td>
                     </tr>
                   ))}
                   {sessions.slice(0, 5).map((s) => (
-                    <tr key={`doc-${s.session_id}`} className="hover:bg-white/5">
-                      <td className="py-2 font-medium text-white">{s.filename}</td>
-                      <td className="py-2 font-mono text-[10px] text-cyan-300">{s.extraction_engine}</td>
-                      <td className="py-2 tabular-nums text-slate-300">{s.row_count}</td>
-                      <td className="py-2 text-right">
+                    <tr key={`doc-${s.session_id}`} className="hover:bg-[#232325]/60 transition-colors">
+                      <td className="py-2.5 font-medium text-[#ededed]">{s.filename}</td>
+                      <td className="py-2.5 font-mono text-[11px] text-[#85858b]">{s.extraction_engine}</td>
+                      <td className="py-2.5 font-mono text-[12px] text-right tabular-nums text-[#a1a1a6]">{s.row_count}</td>
+                      <td className="py-2.5 text-right">
                         <button
                           type="button"
                           onClick={async () => {
@@ -835,7 +809,7 @@ export function InvoiceScannerWorkspace({
                             });
                             setDocOutput(out);
                           }}
-                          className="text-amber-300 hover:underline font-semibold cursor-pointer"
+                          className="text-[12px] text-[#ededed] hover:text-[#e5a93c] cursor-pointer"
                         >
                           Open
                         </button>
@@ -848,25 +822,48 @@ export function InvoiceScannerWorkspace({
           )}
         </div>
 
-        <div className="lg:col-span-4 rounded-2xl bg-[#130D21]/90 border border-white/15 p-5 flex flex-col justify-between gap-3">
-          <div>
-            <h3 className="text-sm font-bold text-white">Supported Business Formats</h3>
-            <ul className="mt-3 space-y-2 text-xs text-slate-300">
-              <li>• Digital &amp; scanned <strong className="text-white">PDFs</strong> (Layout + OCR)</li>
-              <li>• Photos &amp; scans (<strong className="text-white">JPG, PNG, WebP</strong>)</li>
-              <li>• Spreadsheets (<strong className="text-white">CSV, XLSX, legacy XLS</strong>)</li>
-              <li>• Fixed-width stock statements (<strong className="text-white">TXT</strong>)</li>
+        <div className="lg:col-span-4 rounded-2xl bg-[#19191b] border border-white/[0.08] p-6 flex flex-col justify-between gap-4">
+          <div className="space-y-3">
+            <h3 className="text-[14px] font-medium text-[#ededed]">Supported formats</h3>
+            <ul className="space-y-2 text-[13px] text-[#a1a1a6]">
+              <li className="flex items-center gap-2"><Check className="h-3.5 w-3.5 text-[#4cc38a]" strokeWidth={1.75} />Digital and scanned PDFs</li>
+              <li className="flex items-center gap-2"><Check className="h-3.5 w-3.5 text-[#4cc38a]" strokeWidth={1.75} />JPG, PNG, and WebP scans</li>
+              <li className="flex items-center gap-2"><Check className="h-3.5 w-3.5 text-[#4cc38a]" strokeWidth={1.75} />CSV, XLSX, and legacy XLS</li>
+              <li className="flex items-center gap-2"><Check className="h-3.5 w-3.5 text-[#4cc38a]" strokeWidth={1.75} />Fixed-width TXT statements</li>
             </ul>
           </div>
           <button
             type="button"
             onClick={() => fileInputRef.current?.click()}
-            className="w-full py-2.5 rounded-xl bg-white/10 hover:bg-white/15 border border-purple-400/35 text-xs font-semibold text-white cursor-pointer"
+            className="w-full h-9 rounded-lg border border-white/[0.08] bg-[#232325] hover:bg-[#2c2c30] text-[13px] font-medium text-[#ededed] transition-colors cursor-pointer"
           >
-            + Upload Another Document
+            Upload document
           </button>
         </div>
       </div>
+    </div>
+  );
+}
+
+function Callout({
+  label,
+  value,
+  highlight = false,
+}: {
+  label: string;
+  value: string;
+  highlight?: boolean;
+}) {
+  return (
+    <div
+      className={`rounded-md px-2.5 py-1.5 border text-[11px] bg-[#0f0f10]/95 ${
+        highlight ? "border-[#e5a93c]/50" : "border-white/[0.1]"
+      }`}
+    >
+      <span className="text-[#85858b] block leading-none">{label}</span>
+      <span className={`font-mono block truncate mt-1 ${highlight ? "text-[#e5a93c]" : "text-[#ededed]"}`}>
+        {value}
+      </span>
     </div>
   );
 }
